@@ -1,7 +1,7 @@
 {
   "slug": "examediacoverage",
   "company": "Exa",
-  "generatedAt": "2026-12-08T21:09:40.683Z",
+  "generatedAt": "2026-12-08T21:24:51.059Z",
   "list": {
     "id": "examediacoverage",
     "name": "Media coverage",
@@ -31,7 +31,7 @@
           "publishedDate": "2026-12-08T15:21:37Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-45d61d2b9024.jpg"
         },
         {
           "title": "Parallel launches Lookback for point-in-time model training",
@@ -39,7 +39,7 @@
           "publishedDate": "2026-12-08T15:00:00Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-6908ba9ef2a5.jpg"
         },
         {
           "title": "How Web Time Travel Helps Post-Train Models in Forecasting",
@@ -47,7 +47,7 @@
           "publishedDate": "2026-12-08T15:00:00Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-ac4ab569d43a.jpg"
         },
         {
           "title": "Exa says eligible startups can get up to $15,000 in credits—not all upfront",
@@ -55,7 +55,7 @@
           "publishedDate": "2026-12-08T14:08:27Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-04d5500f5f54.jpg"
         }
       ]
     },
@@ -74,7 +74,7 @@
           "publishedDate": "2026-12-07T22:41:36Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-bd4d4a2fc60e.jpg"
         },
         {
           "title": "SerpApi reviews 7 search APIs for AI agents and lists itself first",
@@ -82,7 +82,7 @@
           "publishedDate": "2026-12-07T21:00:02Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-0f11b233edbd.jpg"
         },
         {
           "title": "Exa Websets V2 Builds Datasets From the Live Web",
@@ -90,7 +90,7 @@
           "publishedDate": "2026-12-07T10:32:28Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-476796c0253a.jpg"
         }
       ]
     },
@@ -109,7 +109,7 @@
           "publishedDate": "2026-12-05T01:21:41Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-1e540c7d1838.jpg"
         },
         {
           "title": "Exa Accelerates Ground Truth Search For Autonomous AI Agents As San Francisco Momentum Builds + Video - Undercode Testing",
@@ -117,7 +117,7 @@
           "publishedDate": "2026-12-05T01:04:56Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-586a00a718db.jpg"
         }
       ]
     },
@@ -136,7 +136,7 @@
           "publishedDate": "2026-12-04T22:30:14Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-91b30110a804.jpg"
         }
       ]
     },
@@ -155,7 +155,7 @@
           "publishedDate": "2026-12-03T17:00:00Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-bd71f6fec91e.jpg"
         },
         {
           "title": "Exa release notes: Exa Decisions",
@@ -163,7 +163,7 @@
           "publishedDate": "2026-12-03T12:00:00Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-070aef188552.jpg"
         },
         {
           "title": "Exa Decisions: turn web search into spreadsheet data",
@@ -171,7 +171,7 @@
           "publishedDate": "2026-12-03T12:00:00Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-76a696a72030.jpg"
         },
         {
           "title": "State of Web Search for Agents, Q4 2026",
@@ -179,7 +179,7 @@
           "publishedDate": "2026-12-03T12:00:00Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-6bc43d872cd3.jpg"
         },
         {
           "title": "The web is splitting in two. People browse one version, and AI agents act on the other. We’re building search for the agent side at Exa.",
@@ -187,7 +187,7 @@
           "publishedDate": "2026-12-03T12:00:00Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-8cf8ffe9633a.jpg"
         }
       ]
     },
@@ -206,7 +206,7 @@
           "publishedDate": "2026-12-02T21:54:42Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-597fa25bfafc.jpg"
         },
         {
           "title": "TypeSafe AI: “what would you ask the web if every question came back with odds?\n\nis this company…”",
@@ -214,7 +214,7 @@
           "publishedDate": "2026-12-02T21:54:42Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-e81d65087ff7.jpg"
         },
         {
           "title": "Exa Developers: “Enjoy some free @typesafeai Jev on us!”",
@@ -222,7 +222,7 @@
           "publishedDate": "2026-12-02T19:32:18Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-995b21ae20f9.jpg"
         },
         {
           "title": "Creators Toolbox: “Exa Search now includes Jev for free, built with Typesafe AI.\n\nAny Exa search can now…”",
@@ -230,7 +230,7 @@
           "publishedDate": "2026-12-02T17:56:16Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-c6c1c062e3c6.jpg"
         },
         {
           "title": "Sarah Wang: “@typesafeai 🤝 @ExaAILabs”",
@@ -238,7 +238,7 @@
           "publishedDate": "2026-12-02T17:41:14Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-21a27ebdeacc.jpg"
         },
         {
           "title": "Exa Decisions Lets Developer Code Act on Search Without Parsing AI Prose",
@@ -246,7 +246,7 @@
           "publishedDate": "2026-12-02T17:32:09Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-0d68737d432c.jpg"
         },
         {
           "title": "Exa Search adds structured, probability-weighted answers for up to 100 questions per request",
@@ -254,7 +254,7 @@
           "publishedDate": "2026-12-02T17:32:09Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-8cce2ea9524b.jpg"
         },
         {
           "title": "Exa: “Jev is now included in Exa Search for free!\n\nIn collaboration with @typesafeai, we’ve…”",
@@ -262,7 +262,7 @@
           "publishedDate": "2026-12-02T17:32:09Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-c07953e66548.jpg"
         },
         {
           "title": "Lightspeed leads $60M into KERNEL at a $600M valuation; its customer Exa is talked at $7B",
@@ -270,7 +270,7 @@
           "publishedDate": "2026-12-02T14:40:53Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-f6e4500867f8.jpg"
         },
         {
           "title": "Exa Decisions",
@@ -278,7 +278,7 @@
           "publishedDate": "2026-12-02T12:00:00Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-4adce2185a60.jpg"
         },
         {
           "title": "Exa's CRO: the web is splitting into human and agent indexes",
@@ -286,7 +286,7 @@
           "publishedDate": "2026-12-02T12:00:00Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-d2be2c143341.jpg"
         },
         {
           "title": "Jev is now included in Exa Search for free!",
@@ -294,7 +294,7 @@
           "publishedDate": "2026-12-02T12:00:00Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-77eda27cf263.jpg"
         },
         {
           "title": "Exa Review 2026: API Pricing, Rates and Alternatives",
@@ -302,7 +302,7 @@
           "publishedDate": "2026-12-02T12:00:00Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-00a8e0148727.jpg"
         }
       ]
     },
@@ -321,7 +321,7 @@
           "publishedDate": "2026-12-01T20:22:35Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-e05349acd220.jpg"
         },
         {
           "title": "The Web Is Splitting Into Human and Agent Indexes | Exa",
@@ -329,7 +329,7 @@
           "publishedDate": "2026-12-01T15:23:04Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-416160f38f29.jpg"
         },
         {
           "title": "DoorDash cut AI search costs 98.6%, and the anchor lands on Exa's $4-to-$12 API",
@@ -337,7 +337,7 @@
           "publishedDate": "2026-12-01T14:32:55Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-27157301eb6f.jpg"
         },
         {
           "title": "Exa Pricing (2026): $4 per 1,000 Searches, the $10 Monthly Free Tier, Agent Effort Prices, and Websets V2 Billing",
@@ -345,7 +345,7 @@
           "publishedDate": "2026-12-01T12:00:00Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-7f03c9c65f29.jpg"
         },
         {
           "title": "Exa just got a glow up.",
@@ -353,7 +353,7 @@
           "publishedDate": "2026-12-01T12:00:00Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-ca896e9b913a.jpg"
         }
       ]
     }

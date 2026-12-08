@@ -139,7 +139,6 @@
     S.scale = ls.get('scale', 0); S.zoomT = S.scale;
     $('#welcome').hidden = true;
     $('#app').hidden = false;
-    $('#source-label').textContent = source.label + (source.writable ? ' · saving to folder' : edits ? ' · edited here' : '');
     const last = ls.get('project', null);
     if (last && projectNames().includes(last)) go('project', last); else if (projectNames().includes('Media coverage')) go('project', 'Media coverage'); else go('home');
   }
@@ -174,12 +173,12 @@
       await checkArchive(handle);
       await Store.rememberFolder(handle);
       open(new Store.FolderSource(handle));
-    } catch (err) { if (err.name !== 'AbortError') toast(err.name === 'SecurityError' ? 'This window can’t open folders. Use “Open read-only…”, or open Exa Librarian in its own browser tab.' : err.message); }
+    } catch (err) { if (err.name !== 'AbortError') toast(err.name === 'SecurityError' ? 'This window can’t open folders. Use “Open read-only…”, or open Exa Living Lists in its own browser tab.' : err.message); }
   };
   $('#reopen-folder').onclick = async () => {
     const handle = await Store.lastFolder();
     if (!handle) return;
-    if ((await handle.requestPermission({ mode: 'readwrite' })) !== 'granted') return toast('Exa Librarian needs permission to open that folder.');
+    if ((await handle.requestPermission({ mode: 'readwrite' })) !== 'granted') return toast('Exa Living Lists needs permission to open that folder.');
     open(new Store.FolderSource(handle));
   };
   $('#pick-files').onchange = (ev) => {
@@ -569,15 +568,18 @@
 
   /* The two Exa lists open on what the monitors cover (Dec 1 onward); older items stay one click away. */
   const LIVE_SINCE = new Date(2026, 11, 1).toISOString(); // Dec 1, midnight in your own time zone, so day sections start on Dec 1
-  const liveCut = (p) => (LIST_DEFS[p] && !(S.earlier && S.earlier[p]) ? LIVE_SINCE : null);
+  const sinceOf = (p) => ls.get('since:' + p, null) || (LIST_DEFS[p] ? LIVE_SINCE : null);
+  const liveCut = (p) => (sinceOf(p) && !(S.earlier && S.earlier[p]) ? sinceOf(p) : null);
   /* GitHub projects can crowd a day: show two, fold the rest into one "+N on GitHub" tile. */
   const GH_SHOW = 2;
+  const ghShowOf = (p) => +ls.get('gh-show:' + p, GH_SHOW);
   function rowItems(es, key) {
     const gh = es.filter((e) => e.sourceApp === 'GitHub');
-    if (gh.length <= GH_SHOW + 1 || (S.ghOpen && S.ghOpen[S.project + key])) return es;
-    const hide = new Set(gh.slice(GH_SHOW).map((e) => e.id));
+    const show = ghShowOf(S.project);
+    if (gh.length <= show + 1 || (S.ghOpen && S.ghOpen[S.project + key])) return es;
+    const hide = new Set(gh.slice(show).map((e) => e.id));
     const out = es.filter((e) => !hide.has(e.id));
-    out.push({ ghMore: true, key, n: hide.size, names: gh.slice(GH_SHOW, GH_SHOW + 3).map((e) => displayTitle(e)) });
+    out.push({ ghMore: true, key, n: hide.size, names: gh.slice(show, show + 3).map((e) => displayTitle(e)) });
     return out;
   }
   const ghMoreHTML = (x, h) => `<button class="gh-more" data-gh="${esc(x.key)}" style="height:${h}px" title="Show ${x.n} more GitHub projects">
@@ -604,7 +606,7 @@
     const spansYears = new Set(list.map((e) => new Date(e.createdAt).getFullYear())).size > 1;
     const h = BOX[S.scale];
     const zl = S.zoomT ?? S.scale;
-    view.innerHTML = monitorStripHTML() + `<div class="timeline" style="--h:${logLerp(BOX, zl).toFixed(2)}px;--note-o:${Math.max(0, 1 - zl * 2).toFixed(3)}">${[...groups].map(([k, es]) => {
+    view.innerHTML = listTabsHTML() + monitorStripHTML() + `<div class="timeline" style="--h:${logLerp(BOX, zl).toFixed(2)}px;--note-o:${Math.max(0, 1 - zl * 2).toFixed(3)}">${[...groups].map(([k, es]) => {
       const d = new Date(k);
       const label = unit === 'day' ? dayLabel(d) : unit === 'week' ? weekLabel(d) : FULL[d.getMonth()] + (spansYears ? ` ${d.getFullYear()}` : '');
       const head = headlineFor(k, es);
@@ -829,7 +831,7 @@
     askPanel.innerHTML = `
       <div class="ask-body" id="ask-body">
         ${chat.length ? chat.map((m) => (m.me ? `<div class="bubble me">${esc(m.text)}</div>` : `${m.html ? `<div class="bubble">${m.html}</div>` : ''}${m.ids.slice(0, 6).map(byId).filter(Boolean).map(resultHTML).join('')}`)).join('')
-          : `<div class="dim" style="font-size:12px">Ask about ${esc(S.project)} in your own words. Exa Librarian finds the captures on the timeline.</div>
+          : `<div class="dim" style="font-size:12px">Ask about ${esc(S.project)} in your own words. Exa Living Lists finds the captures on the timeline.</div>
              <div class="chips">${['Why did we pick this direction?', 'What did we try and drop?', 'What inspired the look?'].map((s) => `<button class="chip" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}
       </div>
       <form id="ask-form"><input class="input" id="ask-q" placeholder="Ask about this list" autocomplete="off"><button class="btn ink">Ask</button></form>`;
@@ -951,7 +953,7 @@
         if (e.kind === 'text') out += trim(e.body).split('\n').map((l) => '> ' + l).join('\n') + '\n\n';
         else if (trim(e.body) && trim(e.body) !== displayTitle(e)) out += e.body + '\n\n';
         if (trim(e.rationale)) out += `**Why:** ${e.rationale}\n\n`;
-        if (e.ai?.seen) out += `_Exa Librarian saw: ${oneLine(e.ai.seen)}${e.ai.changed ? ' Changed: ' + oneLine(e.ai.changed) : ''}_\n\n`;
+        if (e.ai?.seen) out += `_Exa Living Lists saw: ${oneLine(e.ai.seen)}${e.ai.changed ? ' Changed: ' + oneLine(e.ai.changed) : ''}_\n\n`;
         if (trim(e.alternatives)) out += `**Also considered:** ${e.alternatives}\n\n`;
         if (trim(e.link)) out += `<${e.link}>\n\n`;
         if (e.kind === 'recording' && e.mediaFile) out += `[▶ Recording${e.duration ? ` (${Math.round(e.duration)} s)` : ''}](${media}/${e.mediaFile})\n\n`;
@@ -964,7 +966,7 @@
     return out;
   }
   function guide(project, files) {
-    return `# ${project}\n\nA design project documented in Exa Librarian, handed off on ${new Date().toLocaleDateString(undefined, { dateStyle: 'long' })}.\n\n${trim(S.about[project]) ? trim(S.about[project]) + '\n\n' : ''}## How to read this folder\n\n- **HANDOFF.md**: the story and the decisions, by day. Start here.\n- **captures/**: ${files} pictures, recordings and texts the story points to.\n- **moments.json**: every moment, raw, as Exa Librarian keeps it.\n\nThe designer's own words are the "Why" lines; everything else (what Exa Librarian saw, what an agent said it did) is context, not intent. Ask before treating a capture as a decision.\n`;
+    return `# ${project}\n\nA design project documented in Exa Living Lists, handed off on ${new Date().toLocaleDateString(undefined, { dateStyle: 'long' })}.\n\n${trim(S.about[project]) ? trim(S.about[project]) + '\n\n' : ''}## How to read this folder\n\n- **HANDOFF.md**: the story and the decisions, by day. Start here.\n- **captures/**: ${files} pictures, recordings and texts the story points to.\n- **moments.json**: every moment, raw, as Exa Living Lists keeps it.\n\nThe designer's own words are the "Why" lines; everything else (what Exa Living Lists saw, what an agent said it did) is context, not intent. Ask before treating a capture as a decision.\n`;
   }
 
   const handoffKey = () => `handoff:${S.source.key}:${S.project}`;
@@ -1098,7 +1100,7 @@
           <div class="desc" contenteditable="true" spellcheck="false" data-edit="rationale" data-placeholder="Add a line about why">${esc(e.rationale)}</div>
           ${['note', 'capture', 'inspiration', 'link', 'decision'].includes(e.kind) && trim(e.body) ? `<div class="desc" style="margin-top:12px;color:var(--ink3)" contenteditable="true" data-edit="body">${esc(e.body)}</div>` : ''}
           <dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
-          ${e.ai?.seen ? `<div class="saw">Exa Librarian saw: ${esc(e.ai.seen)}${e.ai.changed ? ` ${esc(e.ai.changed)}` : ''}</div>` : ''}
+          ${e.ai?.seen ? `<div class="saw">Exa Living Lists saw: ${esc(e.ai.seen)}${e.ai.changed ? ` ${esc(e.ai.changed)}` : ''}</div>` : ''}
           <div class="icons">
             ${file ? `<span class="tool" data-download title="Download">${icon('download')}</span>` : ''}
             ${imgFile && e.kind !== 'recording' ? `<span class="tool" data-studio title="Export studio">${icon('pencil')}</span>` : ''}
@@ -1990,7 +1992,7 @@
   /* Same shape as scripts/dashboards-from-archive.mjs: one "run" per day with articles. Saved in this
      browser so the dashboard on this origin shows the list exactly as it is now. */
   function dashSnapshot(p) {
-    const mine = S.entries.filter((e) => e.project === p && e.link && !e.deleted && (!LIST_DEFS[p] || new Date(e.createdAt) >= new Date(LIVE_SINCE))).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+    const mine = S.entries.filter((e) => e.project === p && e.link && !e.deleted && (!sinceOf(p) || new Date(e.createdAt) >= new Date(sinceOf(p)))).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
     const days = new Map();
     for (const e of mine) { const k = String(e.createdAt).slice(0, 10); if (!days.has(k)) days.set(k, []); days.get(k).push(e); }
     const runs = [...days].map(([day, es]) => {
@@ -1999,14 +2001,56 @@
       const at = es[0].createdAt;
       return { id: 'day-' + day, status: 'completed', createdAt: at, completedAt: at, failedAt: null, failReason: null,
         summary: s ? `${s.title}. ${s.summary}` : '',
-        results: es.map((e) => ({ title: displayTitle(e), url: e.link, publishedDate: e.createdAt, author: null, favicon: null, image: null })) };
+        results: es.map((e) => ({ title: displayTitle(e), url: e.link, publishedDate: e.createdAt, author: null, favicon: null, image: e.imageFile && S.source.key === 'demo' ? '/demo/images/' + e.imageFile : null })) };
     });
     const def = listDef(p) || {};
     return { slug: dashSlug(p), company: 'Exa', generatedAt: new Date().toISOString(),
-      list: { id: dashSlug(p), name: p, sub: def.sub || '' },
+      list: { id: dashSlug(p), name: p, sub: ls.get('list-sub:' + p, '') || def.sub || '' },
       monitor: { id: listMon(p) || null, name: listMon(p) ? `${p} · Exa monitor` : `${p} (from the archive)`, query: def.query || '', status: '', nextRunAt: null, cadence: listMon(p) ? 'as the monitor runs' : 'as articles are added' },
-      runs };
+      runs, edits: dashEdits(p) };
   }
+  function dashEdits(p) {
+    let e = null;
+    try { e = JSON.parse(localStorage.getItem('margin-web:dash-edits:' + dashSlug(p)) || 'null'); } catch { /* none */ }
+    if (!e) return null;
+    if (!e.showTodos) { e = { ...e }; delete e.todos; delete e.memo; }
+    return e;
+  }
+  /* Each list has two tabs: the timeline and its dashboard, editable here (dash/dashboard.js?edit). */
+  const tabOf = (p) => ls.get('tab:' + p, 'timeline');
+  const onDash = () => S.screen === 'project' && tabOf(S.project) === 'dashboard';
+  const onSettings = () => S.screen === 'project' && tabOf(S.project) === 'settings';
+  const listTabsHTML = () => `<div class="list-tabs" role="tablist">${['timeline', 'dashboard', 'settings'].map((t) => `<button role="tab" data-tab="${t}" aria-selected="${tabOf(S.project) === t}" class="${tabOf(S.project) === t ? 'on' : ''}">${{ timeline: 'Timeline', dashboard: 'Dashboard', settings: 'Settings' }[t]}</button>`).join('')}</div>`;
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest && ev.target.closest('.list-tabs [data-tab]');
+    if (!b || !S.project) return;
+    ls.set('tab:' + S.project, b.dataset.tab);
+    $('#view').scrollTop = 0;
+    renderAll();
+  });
+  const themeNow = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  function renderDashTab(view) {
+    const p = S.project, slug = dashSlug(p);
+    const frame = $('iframe.dash-frame', view);
+    if (frame && frame.dataset.slug === slug) { $('.list-tabs', view).outerHTML = listTabsHTML(); return; } // keep it: typing in progress
+    saveDash(p);
+    view.innerHTML = listTabsHTML() + `<iframe class="dash-frame" data-slug="${esc(slug)}" title="${esc(p)} dashboard" src="/${encodeURIComponent(slug)}?edit&embed&theme=${themeNow()}"></iframe>`;
+    const f = $('iframe.dash-frame', view);
+    f.addEventListener('load', () => {
+      try {
+        const doc = f.contentDocument;
+        const fit = () => { f.style.height = Math.max(400, doc.documentElement.scrollHeight) + 'px'; };
+        new ResizeObserver(fit).observe(doc.body); fit();
+      } catch { f.style.height = '2400px'; }
+    });
+  }
+  new MutationObserver(() => { const f = $('iframe.dash-frame'); try { if (f) f.contentDocument.documentElement.dataset.theme = themeNow(); } catch { /* not loaded */ } })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  window.addEventListener('message', (ev) => {
+    if (ev.origin !== location.origin || !ev.data || ev.data.type !== 'dash-edit') return;
+    const p = Object.keys(DASH_SLUGS).concat(projectNames()).find((x) => dashSlug(x) === ev.data.slug);
+    if (p) saveDash(p);
+  });
   function saveDash(p) { try { localStorage.setItem('margin-web:dash:' + dashSlug(p), JSON.stringify(dashSnapshot(p))); } catch { /* full or private */ } }
   const sharePop = $('#share-pop'), shareBtn = $('#share-btn');
   function closeShare() { sharePop.hidden = true; shareBtn.classList.remove('on'); shareBtn.setAttribute('aria-expanded', 'false'); }
@@ -2027,6 +2071,258 @@
   document.addEventListener('pointerdown', (ev) => { if (!sharePop.hidden && !sharePop.contains(ev.target) && !shareBtn.contains(ev.target)) closeShare(); });
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !sharePop.hidden) closeShare(); });
 
+  /* ---------- Settings tab: chat to adjust a list and its Exa monitor ----------
+     Plain requests ("run every 6 hours", "exclude github", "get 25 results") are parsed here, shown as a
+     before → after diff, and only applied on Apply: monitor fields with PATCH /monitors/{id}, the rest locally. */
+  async function exaPatch(path, body) {
+    if (window.__exaDryRun) { await new Promise((r) => setTimeout(r, 250)); return window.__exaDryRun(path, body); } // tests only
+    const res = await fetch(EXA + path, { method: 'PATCH', headers: { 'x-api-key': settings.exaKey, 'content-type': 'application/json' }, body: JSON.stringify(body || {}) });
+    let j = null;
+    try { j = await res.json(); } catch { /* empty */ }
+    if (!res.ok) {
+      const m = j && (j.error || j.message);
+      const msg = m ? (typeof m === 'string' ? m : JSON.stringify(m)) : `Exa answered ${res.status}`;
+      const extra = [j && j.tag, j && j.requestId && 'request ' + j.requestId].filter(Boolean).join(', ');
+      throw new Error(res.status === 401 || res.status === 403 ? 'Exa didn’t accept the key in Settings.' : `${msg} (${res.status}${extra ? ', ' + extra : ''})`);
+    }
+    return j;
+  }
+  const ADJ = {};
+  const adjOf = (p) => (ADJ[p] = ADJ[p] || { mon: null, loaded: false, loading: false, err: '', log: [], pending: null, busy: false, history: [] });
+  const PLAT_DOMAINS = [
+    [/\b(github)\b/i, ['github.com']], [/\b(x|twitter|tweets?)\b/i, ['x.com', 'twitter.com']], [/\blinked ?in\b/i, ['linkedin.com']],
+    [/\breddit\b/i, ['reddit.com']], [/\b(youtube|yt)\b/i, ['youtube.com']], [/\b(hacker ?news|hn)\b/i, ['news.ycombinator.com']],
+    [/\bproduct ?hunt\b/i, ['producthunt.com']], [/\bmedium\b/i, ['medium.com']], [/\bsubstack\b/i, ['substack.com']], [/\bdev\.to\b/i, ['dev.to']],
+  ];
+  function domainsIn(t) {
+    const out = [];
+    for (const [re, ds] of PLAT_DOMAINS) if (re.test(t)) out.push(...ds);
+    for (const m of t.matchAll(/\b((?:[a-z0-9-]+\.)+[a-z]{2,})\b/gi)) { const d = m[1].toLowerCase().replace(/^www\./, ''); if (!out.includes(d) && !/^(e\.g|i\.e)$/.test(d)) out.push(d); }
+    return [...new Set(out)];
+  }
+  const periodLabel = (per) => {
+    if (!per) return 'Not scheduled';
+    const m = String(per).match(/^(\d+)([hdw])$/); if (!m) return per;
+    const n = +m[1], u = { h: 'hour', d: 'day', w: 'week' }[m[2]];
+    return n === 1 ? { h: 'Every hour', d: 'Daily', w: 'Weekly' }[m[2]] : `Every ${n} ${u}s`;
+  };
+  const MONTHS_RE = 'jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec';
+  function parseDate(t) {
+    const now = new Date();
+    let m = t.match(new RegExp(`\\b(${MONTHS_RE})[a-z]*\\.?\\s+(\\d{1,2})(?:,?\\s+(\\d{4}))?`, 'i')) || t.match(new RegExp(`\\b(\\d{1,2})\\s+(${MONTHS_RE})[a-z]*(?:\\s+(\\d{4}))?`, 'i'));
+    if (m) {
+      const [mon, day] = /^\d/.test(m[1]) ? [m[2], +m[1]] : [m[1], +m[2]];
+      const mi = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].indexOf(mon.toLowerCase().slice(0, 3));
+      let d = new Date(m[3] ? +m[3] : now.getFullYear(), mi, day);
+      if (!m[3] && d > now) d = new Date(now.getFullYear() - 1, mi, day);
+      return d;
+    }
+    m = t.match(/\b(\d{4})-(\d{2})-(\d{2})\b/); if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+    m = t.match(/\blast\s+(\d+)\s+days?\b/i); if (m) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - +m[1] + 1); return d; }
+    if (/\bbeginning|everything|all time\b/i.test(t)) return 'all';
+    return null;
+  }
+  const fmtDate = (iso) => (iso ? new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : 'Everything');
+  function adjCurrent(p) {
+    const a = adjOf(p), mon = a.mon || {}, srch = mon.search || {}, def = listDef(p) || {};
+    return {
+      query: srch.query || def.query || '', period: mon.trigger ? mon.trigger.period : '1d',
+      numResults: srch.numResults || 10, include: srch.includeDomains || [], exclude: srch.excludeDomains || (def.exclude != null ? def.exclude : ['exa.ai']),
+      status: mon.status || (listMon(p) ? (settings.exaKey ? 'unknown' : 'key needed') : 'not on'), name: mon.name || `Exa — ${p}`,
+      since: sinceOf(p), gh: ghShowOf(p), desc: (def && def.sub) || ls.get('list-sub:' + p, ''),
+    };
+  }
+  /* One message → a list of changes. Each change: { key, label, from, to, show, kind: 'monitor' | 'local' | 'action' }. */
+  function adjParse(p, text) {
+    const cur = adjCurrent(p), out = [], notes = [];
+    const parts = text.split(/\s*(?:;|\n|,\s*(?=(?:and\s+)?(?:run|exclude|block|remove|drop|only|get|show|pause|stop|resume|start|rename|call|focus|search|also|include|add|look|limit|query|from|since|describe|description|trigger)\b)|\band\s+(?=(?:run|exclude|block|remove|drop|only|get|show|pause|stop|resume|rename|call|focus|search|also|include|add|limit|query|start|describe|trigger)\b))\s*/i).filter(Boolean);
+    const add = (c) => { const i = out.findIndex((x) => x.key === c.key); if (i >= 0) out[i] = c; else out.push(c); };
+    let excl = [...cur.exclude], incl = [...cur.include];
+    for (const raw of parts) {
+      const t = raw.trim(); let hit = false;
+      // schedule
+      let m = t.match(/\b(?:every|each)\s+(\d+)?\s*(hours?|hrs?|h|days?|d|weeks?|w)\b/i);
+      if (m || /\b(hourly|daily|weekly|twice a day|every day|once a day)\b/i.test(t)) {
+        let per = null;
+        if (m) { const n = +(m[1] || 1), u = m[2][0].toLowerCase(); per = `${n}${u}`; }
+        else if (/hourly/i.test(t)) per = '1h'; else if (/twice a day/i.test(t)) per = '12h'; else if (/weekly/i.test(t)) per = '7d'; else per = '1d';
+        if (/^\d+w$/.test(per)) per = `${+per.slice(0, -1) * 7}d`;
+        add({ key: 'period', label: 'Runs', from: periodLabel(cur.period), to: periodLabel(per), val: per, kind: 'monitor' }); hit = true;
+      }
+      // results per run
+      m = t.match(/\b(\d{1,3})\s*(?:results?|articles?|items?|hits?|links?)\b/i) || t.match(/\bresults?\s*(?:to|=|:)?\s*(\d{1,3})\b/i);
+      if (m && !/github|per day/i.test(t)) {
+        const n = Math.max(1, Math.min(100, +m[1]));
+        if (+m[1] > 100) notes.push('Exa allows at most 100 results per run, so I used 100.');
+        add({ key: 'numResults', label: 'Results per run', from: String(cur.numResults), to: String(n), val: n, kind: 'monitor' }); hit = true;
+      }
+      // GitHub per day (local)
+      m = t.match(/\b(?:show|fold|keep)?\s*(\d+)\s*github\b|\bgithub\b.*?\b(\d+)\s*(?:per|a)\s*day/i);
+      if (m) { const n = +(m[1] || m[2]); add({ key: 'gh', label: 'GitHub shown per day', from: String(cur.gh), to: String(n), val: n, kind: 'local' }); hit = true; }
+      // exclude / include
+      if (!hit && /\b(exclude|block|remove|drop|no more|without|hide|ignore|leave out|stop showing)\b/i.test(t)) {
+        const ds = domainsIn(t.replace(/\b(exclude|block|remove|drop|no more|without|hide|ignore|leave out|stop showing)\b/ig, ''));
+        if (ds.length) { for (const d of ds) { if (!excl.includes(d)) excl.push(d); incl = incl.filter((x) => x !== d); } hit = true; }
+      }
+      if (!hit && /\bonly\b/i.test(t)) {
+        const ds = domainsIn(t);
+        if (ds.length) { incl = ds; excl = excl.filter((x) => !ds.includes(x)); hit = true; }
+        else if (/\bnews\b/i.test(t)) notes.push('Exa can’t filter “news sites” as a group. Try “exclude github, x and linkedin” to keep mostly news, or name the sites.');
+      }
+      if (!hit && /\b(also|include|add|allow|unblock|look at|look on|plus|bring back)\b/i.test(t)) {
+        const ds = domainsIn(t);
+        if (ds.length) {
+          const wasEx = ds.filter((d) => excl.includes(d));
+          excl = excl.filter((x) => !ds.includes(x));
+          if (incl.length) incl = [...new Set([...incl, ...ds])];
+          else if (!wasEx.length) notes.push(`${ds.join(', ')} ${ds.length > 1 ? 'are' : 'is'} already searched: there’s no site filter, so the whole web is included.${ds.some((d) => /reddit|x\.com|twitter/.test(d)) ? ' (Exa’s index returns few Reddit and X posts.)' : ''}`);
+          hit = true;
+        }
+      }
+      if (!hit && /\b(clear|remove|reset)\b.*\b(filters?|site filter|only)\b|\bwhole web\b|\ball sites\b/i.test(t)) { incl = []; hit = true; }
+      // status
+      if (!hit && /\b(pause|stop|turn off|disable)\b/i.test(t)) { add({ key: 'status', label: 'Status', from: cur.status, to: 'paused', val: 'paused', kind: 'monitor' }); hit = true; }
+      if (!hit && /\b(resume|unpause|restart|turn (it )?on|enable|start (it|again|monitoring))\b/i.test(t)) { add({ key: 'status', label: 'Status', from: cur.status, to: 'active', val: 'active', kind: 'monitor' }); hit = true; }
+      // run now
+      if (!hit && /\b(run (it )?now|trigger|refresh now|check now)\b/i.test(t)) { add({ key: 'trigger', label: 'Run now', from: '', to: 'Start a run now', kind: 'action' }); hit = true; }
+      // rename
+      m = t.match(/\b(?:rename|call)\s+(?:it|this|the monitor|monitor)?\s*(?:to|as)?\s*["“']?(.+?)["”']?$/i);
+      if (!hit && m && m[1]) { add({ key: 'name', label: 'Monitor name', from: cur.name, to: m[1].trim(), val: m[1].trim(), kind: 'monitor' }); hit = true; }
+      // description
+      m = t.match(/\b(?:describe(?: it)? as|description\s*(?:to|:|=)?)\s*(.+)$/i);
+      if (!hit && m) { add({ key: 'desc', label: 'Description', from: cur.desc || '—', to: m[1].trim(), val: m[1].trim(), kind: 'local' }); hit = true; }
+      // start date
+      if (!hit && /\b(start|from|since|begin|show)\b/i.test(t)) {
+        const d = parseDate(t);
+        if (d) { const iso = d === 'all' ? '' : d.toISOString(); add({ key: 'since', label: 'Timeline starts', from: fmtDate(cur.since), to: fmtDate(iso), val: iso, kind: 'local' }); hit = true; }
+      }
+      // query
+      m = t.match(/^(?:query\s*[:=]|(?:change|set) (?:the )?query to|search for|track)\s*(.+)$/i);
+      if (!hit && m) { add({ key: 'query', label: 'Search query', from: cur.query, to: m[1].trim(), val: m[1].trim(), kind: 'monitor' }); hit = true; }
+      m = t.match(/^(?:focus (?:on|more on)|more about|only about|also (?:look for|track|find|cover)|include stories about)\s+(.+)$/i);
+      if (!hit && m) {
+        const base = (out.find((c) => c.key === 'query') || {}).val || cur.query;
+        const q = /^focus|only about/i.test(t) ? `${base.replace(/,? focusing on .*$/i, '')}, focusing on ${m[1].trim()}` : `${base}, and also ${m[1].trim()}`;
+        add({ key: 'query', label: 'Search query', from: cur.query, to: q, val: q, kind: 'monitor' }); hit = true;
+      }
+      if (!hit && /^(help|\?|what can (i|you) (do|change)|examples?)$/i.test(t)) { notes.push('help'); hit = true; }
+      if (!hit && /^undo$/i.test(t)) { notes.push('undo'); hit = true; }
+      if (!hit) notes.push(`unknown:${t}`);
+    }
+    const same = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+    if (!same(excl, cur.exclude)) add({ key: 'exclude', label: 'Leaves out', from: cur.exclude.join(', ') || 'Nothing', to: excl.join(', ') || 'Nothing', val: excl, kind: 'monitor' });
+    if (!same(incl, cur.include)) add({ key: 'include', label: 'Only searches', from: cur.include.join(', ') || 'The whole web', to: incl.join(', ') || 'The whole web', val: incl, kind: 'monitor' });
+    return { changes: out.filter((c) => c.kind === 'action' || c.from !== c.to), notes };
+  }
+  const ADJ_EXAMPLES = ['Run every 6 hours', 'Exclude github', 'Get 25 results', 'Focus on enterprise customers', 'Start from Nov 15', 'Show 3 GitHub per day', 'Pause it', 'Run now'];
+  const adjHelp = () => 'Tell me what to change in plain words. For example:\n• “run every 6 hours” or “daily”\n• “exclude github and linkedin”, “only techcrunch.com and theverge.com”, “clear the site filter”\n• “get 25 results”\n• “focus on enterprise customers”, “search for …”\n• “start from Nov 15”, “show 3 GitHub per day”\n• “pause it”, “resume”, “run now”, “rename to Press”\nI’ll show what changes before anything is applied.';
+  function adjSay(p, t, extra = {}) { adjOf(p).log.push({ me: false, t, ...extra }); if (S.project === p && onSettings()) renderView(); }
+  async function adjLoad(p, force) {
+    const a = adjOf(p), id = listMon(p);
+    if (a.loading || (a.loaded && !force)) return;
+    if (!id || !settings.exaKey) { a.loaded = true; return; }
+    a.loading = true; a.err = '';
+    try { a.mon = await exaGet(`/monitors/${encodeURIComponent(id)}`); } catch (err) { a.err = err.message; }
+    a.loading = false; a.loaded = true;
+    if (S.project === p && onSettings()) renderView();
+  }
+  function adjSend(p, text) {
+    const a = adjOf(p); text = String(text || '').trim(); if (!text || a.busy) return;
+    a.log.push({ me: true, t: text });
+    const { changes, notes } = adjParse(p, text);
+    let reply = [];
+    if (notes.includes('help')) reply.push(adjHelp());
+    if (notes.includes('undo')) {
+      const last = a.history[a.history.length - 1];
+      if (!last) reply.push('Nothing to undo yet.');
+      else { a.pending = { changes: last.map((c) => ({ ...c, from: c.to, to: c.from, val: c.prev })), undo: true }; reply.push('This puts back the last change:'); }
+    }
+    for (const n of notes) if (n !== 'help' && n !== 'undo') reply.push(n.startsWith('unknown:') ? `I didn’t catch “${n.slice(8)}”. Try one of the suggestions below, or say “help”.` : n);
+    if (changes.length) { a.pending = { changes }; reply.push(changes.length === 1 ? 'Here’s the change:' : `Here are ${changes.length} changes:`); }
+    a.log.push({ me: false, t: reply.join('\n\n') || 'Nothing to change.', plan: !!a.pending });
+    renderView();
+  }
+  async function adjApply(p) {
+    const a = adjOf(p), pend = a.pending; if (!pend || a.busy) return;
+    const id = listMon(p), cur = adjCurrent(p);
+    const mon = pend.changes.filter((c) => c.kind === 'monitor'), local = pend.changes.filter((c) => c.kind === 'local'), act = pend.changes.filter((c) => c.kind === 'action');
+    a.busy = true; renderView();
+    try {
+      if ((mon.length || act.length) && (!id || !settings.exaKey)) {
+        if (!settings.exaKey) throw new Error('Monitor changes need your Exa key. Add it in Settings (bottom left), then try again.');
+        // no monitor yet: keep the search settings for when it’s turned on
+        const def = { ...(listDef(p) || {}) };
+        for (const c of mon) { if (c.key === 'query') def.query = c.val; if (c.key === 'exclude') def.exclude = c.val; }
+        if (!LIST_DEFS[p]) ls.set('list-def:' + p, def);
+      } else if (mon.length) {
+        const body = {}, search = {};
+        for (const c of mon) {
+          if (c.key === 'period') body.trigger = { type: 'interval', period: c.val };
+          else if (c.key === 'status') body.status = c.val;
+          else if (c.key === 'name') body.name = c.val;
+          else if (c.key === 'query') search.query = c.val;
+          else if (c.key === 'numResults') search.numResults = c.val;
+          else if (c.key === 'exclude') search.excludeDomains = c.val;
+          else if (c.key === 'include') search.includeDomains = c.val;
+        }
+        if (Object.keys(search).length) body.search = search;
+        Status.set(p, 'thinking', { tip: 'Updating the Exa monitor' });
+        const res = await exaPatch(`/monitors/${encodeURIComponent(id)}`, body);
+        if (res && res.id) a.mon = res;
+      }
+      for (const c of local) {
+        if (c.key === 'gh') ls.set('gh-show:' + p, c.val);
+        if (c.key === 'since') ls.set('since:' + p, c.val || null);
+        if (c.key === 'desc') ls.set('list-sub:' + p, c.val);
+      }
+      if (act.length && id && settings.exaKey) { await exaPost(`/monitors/${encodeURIComponent(id)}/trigger`, {}); Status.set(p, 'thinking', { tip: 'The Exa monitor is running' }); }
+      if (!pend.undo) a.history.push(pend.changes.map((c) => ({ ...c, prev: c.key === 'period' ? cur.period : c.key === 'numResults' ? cur.numResults : c.key === 'exclude' ? cur.exclude : c.key === 'include' ? cur.include : c.key === 'status' ? cur.status : c.key === 'name' ? cur.name : c.key === 'query' ? cur.query : c.key === 'gh' ? cur.gh : c.key === 'since' ? (cur.since || '') : c.key === 'desc' ? cur.desc : null }))
+        .filter((c) => c.kind !== 'action'));
+      else a.history.pop();
+      a.pending = null; a.busy = false;
+      adjSay(p, `Done. ${pend.changes.map((c) => c.kind === 'action' ? 'Started a run' : `${c.label}: ${c.to}`).join(' · ')}${mon.length && id ? '' : mon.length ? ' (saved for when the monitor is turned on)' : ''}`, { ok: true });
+      if (mon.length && id && settings.exaKey && !window.__exaDryRun) adjLoad(p, true);
+      Status.settle && Status.settle(p);
+      saveDash(p);
+    } catch (err) {
+      a.busy = false;
+      adjSay(p, `Exa didn’t apply it: ${err.message}`, { err: true });
+      Status.set(p, 'error', { tip: err.message });
+    }
+  }
+  function renderSettingsTab(view) {
+    const p = S.project, a = adjOf(p), cur = adjCurrent(p), id = listMon(p);
+    if (!a.loaded) adjLoad(p);
+    if (!a.log.length) a.log.push({ me: false, t: `Ask me to change how “${p}” is tracked, like “run every 6 hours” or “exclude github”. I’ll show you the change before applying it.` });
+    const row = (k, v, cls = '') => `<div class="nl-row"><span>${esc(k)}</span><b class="${cls}">${esc(v)}</b></div>`;
+    const card = `<div class="nl-plan adj-card">
+      <div class="adj-head"><b>${esc(p)}</b><span class="adj-st st-${esc(cur.status)}">${esc(cur.status === 'active' ? 'Monitoring' : cur.status === 'paused' ? 'Paused' : cur.status === 'not on' ? 'Monitor off' : a.loading ? 'Loading…' : cur.status)}</span></div>
+      ${row('Tracks', cur.query)}
+      ${row('Runs', periodLabel(cur.period))}
+      ${row('Results', `${cur.numResults} per run`)}
+      ${row('Searches', cur.include.length ? 'Only ' + cur.include.join(', ') : 'The whole web')}
+      ${row('Leaves out', cur.exclude.join(', ') || 'Nothing')}
+      ${row('Starts', fmtDate(cur.since))}
+      ${row('GitHub', `${cur.gh} per day, rest folded`)}
+      ${row('Monitor', id ? `${cur.name} · ${id}` : 'Not turned on yet', 'mono-s')}
+      ${a.err ? `<div class="adj-err">Couldn’t read the monitor: ${esc(a.err)}</div>` : ''}
+      ${!settings.exaKey && id ? '<div class="adj-err">Add your Exa key in Settings to read and change the monitor.</div>' : ''}</div>`;
+    const pend = a.pending;
+    const diff = pend ? `<div class="nl-plan adj-diff">${pend.changes.map((c) => c.kind === 'action' ? `<div class="nl-row"><span>${esc(c.label)}</span><b>${esc(c.to)}</b></div>` : `<div class="nl-row"><span>${esc(c.label)}</span><b><s>${esc(c.from)}</s> → <ins>${esc(c.to)}</ins>${c.kind === 'local' ? ' <i class="dim">(this app only)</i>' : ''}</b></div>`).join('')}
+      <div class="nl-acts"><button class="btn ink" data-adj="apply" ${a.busy ? 'disabled' : ''}>${a.busy ? 'Applying…' : 'Apply'}</button><button class="btn" data-adj="cancel" ${a.busy ? 'disabled' : ''}>Cancel</button></div></div>` : '';
+    const lastPlan = a.log.map((m) => !!m.plan).lastIndexOf(true);
+    view.innerHTML = listTabsHTML() + `<div class="nl-screen adj-screen">${card}
+      <div class="nl-thread" id="adj-thread">${a.log.map((m, i) => `<div class="bubble ${m.me ? 'me' : ''} ${m.err ? 'err' : ''} ${m.ok ? 'ok' : ''}">${esc(m.t)}</div>${m.plan && i === lastPlan && pend ? diff : ''}`).join('')}</div>
+      <div class="nl-chips">${ADJ_EXAMPLES.map((c) => `<button class="chip" data-chip="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+      <form class="nl-form" id="adj-form"><input class="input" id="adj-in" autocomplete="off" placeholder="Tell me what to change…" ${a.busy ? 'disabled' : ''}><button class="btn" ${a.busy ? 'disabled' : ''}>Send</button></form></div>`;
+    const th = $('#adj-thread', view); th.scrollTop = th.scrollHeight;
+    for (const b of $$('[data-chip]', view)) b.onclick = () => adjSend(p, b.dataset.chip);
+    $('#adj-form', view).onsubmit = (ev) => { ev.preventDefault(); const v = $('#adj-in').value; adjSend(p, v); setTimeout(() => $('#adj-in')?.focus(), 0); };
+    $('[data-adj="apply"]', view)?.addEventListener('click', () => adjApply(p));
+    $('[data-adj="cancel"]', view)?.addEventListener('click', () => { a.pending = null; a.log.push({ me: false, t: 'Okay, nothing changed.' }); renderView(); });
+    if (!a.busy) setTimeout(() => $('#adj-in')?.focus(), 0);
+  }
+
   function renderView() {
     const view = $('#view');
     const top = view.scrollTop;
@@ -2034,6 +2330,8 @@
     else if (S.screen === 'monitor') renderMonitor(view);
     else if (S.screen === 'handoff') renderHandoff(view);
     else if (S.screen === 'newlist') renderNewList(view);
+    else if (onDash()) renderDashTab(view);
+    else if (onSettings()) renderSettingsTab(view);
     else renderTimeline(view);
     view.scrollTop = top;
     renderSelection();
@@ -2042,9 +2340,9 @@
     renderCrumbs();
     renderSidebar();
     const inProject = S.screen === 'project';
-    slider.classList.toggle('hide', !inProject);
+    slider.classList.toggle('hide', !inProject || onDash() || onSettings());
     $('#tools').style.visibility = S.screen === 'home' || S.screen === 'monitor' ? 'hidden' : '';
-    searchWrap.style.display = inProject ? '' : 'none';
+    searchWrap.style.display = inProject && !onDash() && !onSettings() ? '' : 'none';
     $('#handoff-btn').classList.toggle('on', S.screen === 'handoff');
     $('#floating').hidden = !inProject;
     if (!inProject) closeShare();
@@ -2064,6 +2362,9 @@
   });
 
   paintIcons();
-  if (location.hash === '#demo') open(new Store.DemoSource());
+  if (location.hash === '#demo' || !location.hash) {
+    open(new Store.DemoSource()); // the plain URL opens the lists; #welcome shows the start screen
+    if (location.search || location.hash) history.replaceState(null, '', location.pathname); // keep the address plain
+  }
   else showWelcome();
 })();

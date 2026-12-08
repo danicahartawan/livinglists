@@ -28,7 +28,7 @@ for (const l of LISTS) {
     return {
       id: 'day-' + day, status: 'completed', createdAt: at, completedAt: at, failedAt: null, failReason: null,
       summary: s ? `${s.title}. ${s.summary}` : '',
-      results: es.map((e) => ({ title: e.title, url: e.link, publishedDate: e.createdAt, author: null, favicon: null, image: null })),
+      results: es.map((e) => ({ title: e.title, url: e.link, publishedDate: e.createdAt, author: null, favicon: null, image: e.imageFile ? '/demo/images/' + e.imageFile : null })),
     };
   });
   const snap = {

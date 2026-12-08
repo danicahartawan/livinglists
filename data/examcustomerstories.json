@@ -1,7 +1,7 @@
 {
   "slug": "examcustomerstories",
   "company": "Exa",
-  "generatedAt": "2026-12-08T21:09:40.692Z",
+  "generatedAt": "2026-12-08T21:24:51.069Z",
   "list": {
     "id": "examcustomerstories",
     "name": "Customer stories",
@@ -31,7 +31,7 @@
           "publishedDate": "2026-12-08T15:38:15Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-1c708d5fa4e0.jpg"
         },
         {
           "title": "使用 VoltAgent 构建多智能体研究助手：Workflow Chain 与 Exa MCP 集成实战",
@@ -39,7 +39,7 @@
           "publishedDate": "2026-12-08T12:00:00Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-307bd69ccc84.jpg"
         }
       ]
     },
@@ -58,7 +58,7 @@
           "publishedDate": "2026-12-07T12:00:00Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-8bc2e3bca872.jpg"
         },
         {
           "title": "wushap/dsh-web-search-opencode",
@@ -66,7 +66,7 @@
           "publishedDate": "2026-12-07T03:56:02Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-af129195fd95.jpg"
         }
       ]
     },
@@ -85,7 +85,7 @@
           "publishedDate": "2026-12-06T23:08:12Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-2f6f451ca7a1.jpg"
         },
         {
           "title": "maitree-mody/time-machine",
@@ -93,7 +93,7 @@
           "publishedDate": "2026-12-06T21:51:36Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-00dafa7dc948.jpg"
         },
         {
           "title": "eskolav/cli-for-exa",
@@ -101,7 +101,7 @@
           "publishedDate": "2026-12-06T18:31:24Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-0758513bb85f.jpg"
         },
         {
           "title": "josbeir/exa-php-sdk",
@@ -109,7 +109,7 @@
           "publishedDate": "2026-12-06T09:43:55Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-41a6e2341c97.jpg"
         }
       ]
     },
@@ -128,7 +128,7 @@
           "publishedDate": "2026-12-05T11:48:01Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-6dc81638c3e4.jpg"
         }
       ]
     },
@@ -147,7 +147,7 @@
           "publishedDate": "2026-12-04T18:45:43Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-a0953ac405be.jpg"
         },
         {
           "title": "We found a $1M+ buyer for Exa using Exa's own tool inside HeyAlgo + Anthropic Claude.",
@@ -155,7 +155,7 @@
           "publishedDate": "2026-12-04T12:00:00Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-133248fa7522.jpg"
         },
         {
           "title": "Exa Websets tutorial: how to keep a verified list current with monitors and webhooks",
@@ -163,7 +163,7 @@
           "publishedDate": "2026-12-04T05:09:15Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-b8fb24ed97bc.jpg"
         },
         {
           "title": "Tahap 3: provider pencarian Keenable & Exa",
@@ -171,7 +171,7 @@
           "publishedDate": "2026-12-04T04:37:23Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-eb03bcb9e767.jpg"
         }
       ]
     },
@@ -190,7 +190,7 @@
           "publishedDate": "2026-12-03T22:36:33Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-a95532927e97.jpg"
         },
         {
           "title": "Add Exa Decisions to web_search_exa",
@@ -198,7 +198,7 @@
           "publishedDate": "2026-12-03T14:05:39Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-95471d3ce421.jpg"
         },
         {
           "title": "feat(platform): give Zara live-data account sourcing with Exa, Parallel and ZenRows",
@@ -206,7 +206,7 @@
           "publishedDate": "2026-12-03T12:54:06Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-30b1b4f69142.jpg"
         },
         {
           "title": "Add built-in Exa Flights routing (v0.12.7)",
@@ -214,7 +214,7 @@
           "publishedDate": "2026-12-03T08:34:52Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-5272f3242d14.jpg"
         }
       ]
     },
@@ -233,7 +233,7 @@
           "publishedDate": "2026-12-02T23:43:44Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-fc8892f82667.jpg"
         },
         {
           "title": "Add exa-decisions community listing",
@@ -241,7 +241,7 @@
           "publishedDate": "2026-12-02T23:01:48Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-bd5387973e7c.jpg"
         },
         {
           "title": "daksh: “jev so cheap that it be included for free in exa”",
@@ -249,7 +249,7 @@
           "publishedDate": "2026-12-02T18:53:21Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-0ca30e28b676.jpg"
         },
         {
           "title": "Dae: “woke up and thought my ex posted about Jev but it was just @ExaAILabs \n\nvery excited…”",
@@ -257,7 +257,7 @@
           "publishedDate": "2026-12-02T18:09:27Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-f2ad89e5cdb4.jpg"
         },
         {
           "title": "Miguel Brandão: “Get some free Jev over the whole web!”",
@@ -265,7 +265,7 @@
           "publishedDate": "2026-12-02T17:56:29Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-24e0b02b93a5.jpg"
         }
       ]
     },
@@ -284,7 +284,7 @@
           "publishedDate": "2026-12-01T22:11:19Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-c0b305dbaee7.jpg"
         },
         {
           "title": "How to Use the Exa API in Your Agent",
@@ -292,7 +292,7 @@
           "publishedDate": "2026-12-01T20:14:04Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-fa783626f022.jpg"
         },
         {
           "title": "Extend dataset through 2026 via Exa.ai enrichment",
@@ -300,7 +300,7 @@
           "publishedDate": "2026-12-01T20:08:58Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-8533fd7d766b.jpg"
         },
         {
           "title": "lucas-dunght/unified-search-mcp",
@@ -308,7 +308,7 @@
           "publishedDate": "2026-12-01T17:53:52Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-7072441c79dd.jpg"
         },
         {
           "title": "I’m obsessed with Exa... I’ve worked with 20+ AI companies since starting Pivotal Partners....",
@@ -316,7 +316,7 @@
           "publishedDate": "2026-12-01T12:00:00Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-25e7ce8b82dc.jpg"
         },
         {
           "title": "jai-bhardwaj/exa-account-researcher",
@@ -324,7 +324,7 @@
           "publishedDate": "2026-12-01T05:35:17Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-010aedad2888.jpg"
         },
         {
           "title": "Exa Websets tutorial: how to design enrichment columns before you scale a list",
@@ -332,7 +332,7 @@
           "publishedDate": "2026-12-01T04:03:27Z",
           "author": null,
           "favicon": null,
-          "image": null
+          "image": "/demo/images/seed-aabf92e93652.jpg"
         }
       ]
     }
