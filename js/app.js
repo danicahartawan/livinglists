@@ -1491,14 +1491,29 @@
   /* ---------- Exa lists: monitors that feed a list, and new lists made by chat ---------- */
 
   const HIDDEN_DEMO = new Set(['Margin', 'Umbrella']);
+  const STRUCTURED_RUN_OUTPUT = {
+    type: 'object',
+    properties: {
+      summary: { type: 'string', description: 'Two concise sentences describing the genuinely new signal in this run.' },
+      topStory: { type: 'string', description: 'Title of the most consequential result, or an empty string.' },
+      topStoryUrl: { type: 'string', description: 'URL supporting topStory, or an empty string.' },
+      sentiment: { type: 'string', description: 'Overall tone: positive, neutral, mixed, or negative.' },
+      mentionType: { type: 'string', description: 'Dominant type: editorial, comparison, customer implementation, social, or other.' },
+      notableQuote: { type: 'string', description: 'A short directly supported quote from the strongest result, or an empty string.' },
+    },
+  };
   const LIST_DEFS = {
     'Media coverage': {
-      sub: 'Articles mentioning their company, products or executives.',
-      query: 'news articles mentioning Exa (exa.ai), the AI search engine and search API, its products (Websets, Exa API, Monitors) or its executives (e.g. CEO Will Bryk)',
+      sub: 'Substantive independent coverage of the company, products and executives.',
+      query: 'Independent third-party news, editorial analysis, newsletters, podcasts, or interviews providing substantive coverage of Exa (exa.ai), the Exa Search API, Websets, Monitors, Decisions, Snapshot, or Exa executives. Prioritize material reporting and analysis over passing mentions, generic search-API listicles, scraped pricing pages, directories, and duplicated syndication.',
+      period: '6h', numResults: 50, contents: { highlights: true }, outputSchema: STRUCTURED_RUN_OUTPUT,
+      metadata: { intent: 'press-editorial-coverage', listSlug: 'examediacoverage', configVersion: 2 },
     },
     'Customer stories': {
-      sub: 'Organic mentions of people building with their products.',
-      query: 'people building with Exa’s search API (exa.ai): blog posts, tutorials, demos, launch posts and social posts about apps that use Exa',
+      sub: 'Products and projects with evidence that they actually use Exa.',
+      query: 'A real product, application, open-source project, tutorial, demo, or launch post that actually uses Exa or the Exa Search API. Prioritize first-person builder accounts and sources with implementation evidence such as code, architecture, workflow details, screenshots, or a working demo over generic directories, affiliate pages, pricing summaries, and API comparisons.',
+      period: '1d', numResults: 25, contents: { highlights: true }, outputSchema: STRUCTURED_RUN_OUTPUT,
+      metadata: { intent: 'customer-implementation', listSlug: 'examcustomerstories', configVersion: 2 },
     },
   };
   const listDef = (p) => LIST_DEFS[p] || ls.get('list-def:' + p, null);
@@ -1529,7 +1544,7 @@
       if (!url || have.has(urlKey(url))) continue;
       have.add(urlKey(url));
       const site = hostOf(url);
-      const text = trim(typeof x.text === 'string' ? x.text : (x.summary || ''));
+      const text = trim(typeof x.text === 'string' ? x.text : (Array.isArray(x.highlights) ? x.highlights.join(' ') : (x.summary || '')));
       const first = text.split(/(?<=[.!?])\s/)[0] || '';
       const when = x.publishedDate && !Number.isNaN(Date.parse(x.publishedDate)) ? new Date(x.publishedDate).toISOString() : whenFallback || new Date().toISOString();
       S.entries.push({
@@ -1551,7 +1566,7 @@
     synced.add(project);
     Status.set(project, 'thinking', { tip: 'Checking the Exa monitor for new results' });
     try {
-      const j = await exaGet(`/monitors/${encodeURIComponent(id)}/runs?limit=50`);
+      const j = await exaGet(`/monitors/${encodeURIComponent(id)}/runs?limit=1`);
       MON.runs[id] = { data: j.data || [], error: '' };
       const done = (j.data || []).filter((r) => r.status === 'completed');
       if (done.length) Status.set(project, 'updating', { tip: 'Merging new results and refreshing the dashboard' });
@@ -1605,7 +1620,10 @@
         const def = (custom && custom[p]) || listDef(p);
         say(`Creating “${p}”…`);
         Status.set(p, 'thinking', { tip: 'Creating the Exa monitor' });
-        const body = { name: `Exa — ${p}`, search: { query: def.query, numResults: 10 }, trigger: { type: 'interval', period: '1d' } };
+        const body = { name: `Exa — ${p}`, search: { query: def.query, numResults: def.numResults || 10 }, trigger: { type: 'interval', period: def.period || '1d' } };
+        if (def.contents) body.search.contents = def.contents;
+        if (def.outputSchema) body.outputSchema = def.outputSchema;
+        if (def.metadata) body.metadata = def.metadata;
         const ex = def.exclude != null ? def.exclude : ['exa.ai'];
         if (ex.length) body.search.excludeDomains = ex;
         body.webhook = { url: hookOf(p) };
