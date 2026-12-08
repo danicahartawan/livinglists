@@ -1,0 +1,42 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/.env",
+      "destination": "/404.html"
+    },
+    {
+      "source": "/.env*",
+      "destination": "/404.html"
+    },
+    {
+      "source": "**/.*",
+      "destination": "/404.html"
+    }
+  ],
+  "unlisted": [
+    ".env",
+    ".env*",
+    ".*"
+  ],
+  "headers": [
+    {
+      "source": "**/*.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "margin",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ]
+}

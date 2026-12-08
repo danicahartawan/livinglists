@@ -1,0 +1,8 @@
+.env
+.env.*
+*.orig*
+*.pre-*
+node_modules/
+.DS_Store
+# licensed component, not redistributable
+js/pullcord.js

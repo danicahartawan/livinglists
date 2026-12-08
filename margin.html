@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="data:,">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exa Librarian</title>
+<link rel="stylesheet" href="style.css?v=blue-2">
+</head>
+<body>
+<div id="welcome" class="welcome" hidden>
+  <div class="welcome-card">
+    <div class="mark big" aria-hidden="true"><i></i><b></b></div>
+    <h1>Exa Librarian</h1>
+    <p class="lede">Your design process, on the web. Open the archive the Mac app keeps, or look around the demo.</p>
+    <div class="welcome-actions">
+      <button id="open-demo" class="btn ink">Open the demo</button>
+      <button id="open-folder" class="btn">Open my archive…</button>
+      <button id="reopen-folder" class="btn" hidden>Reopen last archive</button>
+      <label class="btn" id="pick-files-label">Open read-only…
+        <input id="pick-files" type="file" webkitdirectory multiple hidden>
+      </label>
+    </div>
+    <p class="hint">Your archive is in <span class="mono">~/Library/Application Support/Margin/Archive</span>.
+      In the folder picker, press ⌘⇧G and paste that path. Nothing leaves your computer.</p>
+    <p class="hint" id="readonly-note" hidden>This browser can't save into a folder, so the archive opens read-only and edits stay in the browser. Chrome, Edge or Arc can save straight into it.</p>
+  </div>
+</div>
+
+<div id="app" class="app" hidden>
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><span>Exa Librarian</span></div>
+    <div id="pullcord" class="pullcord"></div>
+    <button class="side-row" id="side-home"><span class="side-ic" data-icon="grid"></span><span class="side-name">All lists</span></button>
+    <div class="side-label">Lists</div>
+    <nav id="projects" class="projects"></nav>
+    <button id="new-list" class="new-project new-list"><span class="side-ic plus">+</span><span>New list</span></button>
+    <div class="side-foot">
+      <button class="side-row" id="side-handoff"><span class="side-ic" data-icon="hand"></span><span class="side-name">Hand off</span></button>
+      <button class="side-row" id="side-settings"><span class="side-ic" data-icon="gear"></span><span class="side-name">Settings</span></button>
+      <div id="source-label" class="source-label"></div>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <header class="bar">
+      <nav class="crumbs" id="crumbs"></nav>
+      <div class="slider" id="slider" role="slider" aria-label="From close-up to big picture" tabindex="0">
+        <span class="sl-l">Close-up</span><span class="sl-r">Big picture</span>
+        <span class="sl-stops"></span><span class="sl-handle"></span>
+      </div>
+      <div class="tools" id="tools">
+        <div class="search" id="search-wrap"><span class="tool" id="search-btn" title="Search" data-icon="search"></span><input id="search" placeholder="Search" autocomplete="off"></div>
+        <span class="vrule"></span>
+        <span class="tool" id="handoff-btn" title="Hand off" data-icon="hand"></span>
+        <span class="tool" id="more-btn" title="More" data-icon="dots"></span>
+      </div>
+    </header>
+
+    <section id="view" class="view"></section>
+
+    <div class="floating" id="floating">
+      <button class="ask-btn" id="share-btn" aria-haspopup="dialog" aria-expanded="false"><span data-icon="link"></span>Share</button>
+      <button class="ask-btn" id="ask-btn" hidden style="display:none" aria-hidden="true" tabindex="-1"><span data-icon="spark"></span>Ask</button>
+    </div>
+    <div class="share-pop" id="share-pop" role="dialog" aria-label="Share this list" hidden></div>
+    <div class="ask-panel" id="ask-panel" hidden></div>
+    <div class="menu" id="more-menu" hidden></div>
+
+    <div id="selection-bar" class="selection-bar" hidden>
+      <span id="selection-count"></span><span class="dim">Drag onto a list to move</span>
+      <button id="clear-selection" class="plain">Clear</button>
+    </div>
+    <div id="drop-hint" class="drop-hint" hidden>Drop to bring files into <b id="drop-project"></b></div>
+  </main>
+</div>
+
+<div id="overlay" class="overlay" hidden></div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="js/store.js"></script>
+<script src="js/zip.js"></script>
+<script src="js/project-ui.js?v=sidebar-art-7"></script>
+<script src="js/app.js?v=direct-1"></script>
+<!-- js/pullcord.js (the light/dark pull cord) is a licensed component and is not in this repo. Drop your own copy in js/ and add <script src="js/pullcord.js"></script> here. -->
+</body>
+</html>

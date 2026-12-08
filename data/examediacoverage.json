@@ -1,0 +1,361 @@
+{
+  "slug": "examediacoverage",
+  "company": "Exa",
+  "generatedAt": "2026-12-08T21:09:40.683Z",
+  "list": {
+    "id": "examediacoverage",
+    "name": "Media coverage",
+    "sub": "Articles mentioning their company, products or executives."
+  },
+  "monitor": {
+    "id": null,
+    "name": "Media coverage (from the archive)",
+    "query": "",
+    "status": "",
+    "nextRunAt": null,
+    "cadence": "as articles are added"
+  },
+  "runs": [
+    {
+      "id": "day-2026-12-08",
+      "status": "completed",
+      "createdAt": "2026-12-08T15:21:37Z",
+      "completedAt": "2026-12-08T15:21:37Z",
+      "failedAt": null,
+      "failReason": null,
+      "summary": "Web time travel and startup credits. Latent Space and TLDR covered point-in-time search tools including Exa Snapshot, and Digg covered Exa’s startup credits.",
+      "results": [
+        {
+          "title": "Parallel, Perplexity y Exa: la web del pasado para predecir – El Ecosistema Startup",
+          "url": "https://ecosistemastartup.com/parallel-perplexity-y-exa-la-web-del-pasado-para-predecir/",
+          "publishedDate": "2026-12-08T15:21:37Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Parallel launches Lookback for point-in-time model training",
+          "url": "https://tldr.tech/story/9bfa883e-e97c-4003-9fd8-5292d71353d6",
+          "publishedDate": "2026-12-08T15:00:00Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "How Web Time Travel Helps Post-Train Models in Forecasting",
+          "url": "https://latent.space/p/time-travel/",
+          "publishedDate": "2026-12-08T15:00:00Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Exa says eligible startups can get up to $15,000 in credits—not all upfront",
+          "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE9fb3RyZmJSV1ZtZ1BudGwzOUh2SUxqSFZUTjdYNEo4SUZtUmhPTXVrN0F6NE5mZS1LbHZmM0lIZDlMRmhI?oc=5",
+          "publishedDate": "2026-12-08T14:08:27Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "day-2026-12-07",
+      "status": "completed",
+      "createdAt": "2026-12-07T22:41:36Z",
+      "completedAt": "2026-12-07T22:41:36Z",
+      "failedAt": null,
+      "failReason": null,
+      "summary": "Exa in API comparisons. PPC Land reviewed SerpApi’s self-ranked list and Microsoft’s Web IQ test, both naming Exa; Websets V2 got a write-up.",
+      "results": [
+        {
+          "title": "Microsoft’s own freshness test puts its Web IQ API on top",
+          "url": "https://ppc.land/microsofts-own-freshness-test-puts-its-web-iq-api-on-top/",
+          "publishedDate": "2026-12-07T22:41:36Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "SerpApi reviews 7 search APIs for AI agents and lists itself first",
+          "url": "https://ppc.land/serpapi-reviews-7-search-apis-for-ai-agents-and-lists-itself-first/",
+          "publishedDate": "2026-12-07T21:00:02Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Exa Websets V2 Builds Datasets From the Live Web",
+          "url": "https://occcy.com/exa-websets-launch-december-2026/",
+          "publishedDate": "2026-12-07T10:32:28Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "day-2026-12-05",
+      "status": "completed",
+      "createdAt": "2026-12-05T01:21:41Z",
+      "completedAt": "2026-12-05T01:21:41Z",
+      "failedAt": null,
+      "failReason": null,
+      "summary": "Will Bryk on hiring, Decisions on X. Coverage of the CEO’s hiring playbook for a startup taking on Google; on X, a creator walked through Exa Decisions.",
+      "results": [
+        {
+          "title": "Allie the Icon: “Earlier this week @ExaAILabs launched Exa Decisions, a new feature in their Search API…”",
+          "url": "https://x.com/allietheicon/status/2129023369500860791",
+          "publishedDate": "2026-12-05T01:21:41Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Exa Accelerates Ground Truth Search For Autonomous AI Agents As San Francisco Momentum Builds + Video - Undercode Testing",
+          "url": "https://undercodetesting.com/exa-accelerates-ground-truth-search-for-autonomous-ai-agents-as-san-francisco-momentum-builds-video/",
+          "publishedDate": "2026-12-05T01:04:56Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "day-2026-12-04",
+      "status": "completed",
+      "createdAt": "2026-12-04T22:30:14Z",
+      "completedAt": "2026-12-04T22:30:14Z",
+      "failedAt": null,
+      "failReason": null,
+      "summary": "Will Bryk on hiring, Decisions on X. Coverage of the CEO’s hiring playbook for a startup taking on Google; on X, a creator walked through Exa Decisions.",
+      "results": [
+        {
+          "title": "Exa co-founder and CEO Will Bryk on his hiring playbook for the startup taking on Google: in-person ...",
+          "url": "https://briefsum.com/en/news/371326",
+          "publishedDate": "2026-12-04T22:30:14Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "day-2026-12-03",
+      "status": "completed",
+      "createdAt": "2026-12-03T17:00:00Z",
+      "completedAt": "2026-12-03T17:00:00Z",
+      "failedAt": null,
+      "failReason": null,
+      "summary": "Decisions everywhere. Release trackers and dev news picked up Decisions; Exa’s CRO wrote about building search for agents.",
+      "results": [
+        {
+          "title": "Jev lands in Exa Search and Parallel's Decisions API",
+          "url": "https://devfeed.tech/articles/jev-lands-in-exa-search-and-parallel-s-decisions-api-169436",
+          "publishedDate": "2026-12-03T17:00:00Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Exa release notes: Exa Decisions",
+          "url": "https://releasebot.io/updates/exa",
+          "publishedDate": "2026-12-03T12:00:00Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Exa Decisions: turn web search into spreadsheet data",
+          "url": "https://evoilabs.com/articles/exa-decisions",
+          "publishedDate": "2026-12-03T12:00:00Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "State of Web Search for Agents, Q4 2026",
+          "url": "https://amplifying.ai/research/state-of-web-search",
+          "publishedDate": "2026-12-03T12:00:00Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "The web is splitting in two. People browse one version, and AI agents act on the other. We’re building search for the agent side at Exa.",
+          "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534292737588805632",
+          "publishedDate": "2026-12-03T12:00:00Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "day-2026-12-02",
+      "status": "completed",
+      "createdAt": "2026-12-02T21:54:42Z",
+      "completedAt": "2026-12-02T21:54:42Z",
+      "failedAt": null,
+      "failReason": null,
+      "summary": "Exa Decisions launches. Exa launched Decisions, typed answers with probabilities on any search at no extra cost; on X, Exa and TypeSafe AI announced Jev is free in Exa Search, and a report said Exa is being talked about at $7B.",
+      "results": [
+        {
+          "title": "Exa ships Jev-powered Decisions in Search API",
+          "url": "https://aicrier.com/post/qt82xoo41mdczxmoo642",
+          "publishedDate": "2026-12-02T21:54:42Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "TypeSafe AI: “what would you ask the web if every question came back with odds?\n\nis this company…”",
+          "url": "https://x.com/typesafeai/status/2128246504024334576",
+          "publishedDate": "2026-12-02T21:54:42Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Exa Developers: “Enjoy some free @typesafeai Jev on us!”",
+          "url": "https://x.com/ExaDevelopers/status/2128210671238254629",
+          "publishedDate": "2026-12-02T19:32:18Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Creators Toolbox: “Exa Search now includes Jev for free, built with Typesafe AI.\n\nAny Exa search can now…”",
+          "url": "https://x.com/Creator_Toolbox/status/2128186500353306761",
+          "publishedDate": "2026-12-02T17:56:16Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Sarah Wang: “@typesafeai 🤝 @ExaAILabs”",
+          "url": "https://x.com/sarahdingwang/status/2128182718861398386",
+          "publishedDate": "2026-12-02T17:41:14Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Exa Decisions Lets Developer Code Act on Search Without Parsing AI Prose",
+          "url": "https://alphasignal.ai/news/exa-decisions-lets-developer-code-act-on-search-without-parsing-ai-prose",
+          "publishedDate": "2026-12-02T17:32:09Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Exa Search adds structured, probability-weighted answers for up to 100 questions per request",
+          "url": "https://thedailytoken.news/story/exa-search-adds-structured-probability-weighted-answers-for-1cs9hck",
+          "publishedDate": "2026-12-02T17:32:09Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Exa: “Jev is now included in Exa Search for free!\n\nIn collaboration with @typesafeai, we’ve…”",
+          "url": "https://x.com/ExaAILabs/status/2128180432873357440",
+          "publishedDate": "2026-12-02T17:32:09Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Lightspeed leads $60M into KERNEL at a $600M valuation; its customer Exa is talked at $7B",
+          "url": "https://theinference.org/article/lightspeed-leads-60-million-into-kernel-at-a-600-million-valuation-customer-exa-is-in-talks-near-7-billion",
+          "publishedDate": "2026-12-02T14:40:53Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Exa Decisions",
+          "url": "https://exa.ai/blog/exa-decisions",
+          "publishedDate": "2026-12-02T12:00:00Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Exa's CRO: the web is splitting into human and agent indexes",
+          "url": "https://dealroom.co/news/talk-73RyRgFapLc-exas-cro-the-web-is-splitting-into-human-and-agent-indexes/",
+          "publishedDate": "2026-12-02T12:00:00Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Jev is now included in Exa Search for free!",
+          "url": "https://www.linkedin.com/posts/exa-ai_jev-is-now-included-in-exa-search-for-free-activity-7533949280886181888-w26m",
+          "publishedDate": "2026-12-02T12:00:00Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Exa Review 2026: API Pricing, Rates and Alternatives",
+          "url": "https://www.revoyant.com/product/exa",
+          "publishedDate": "2026-12-02T12:00:00Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "day-2026-12-01",
+      "status": "completed",
+      "createdAt": "2026-12-01T20:22:35Z",
+      "completedAt": "2026-12-01T20:22:35Z",
+      "failedAt": null,
+      "failReason": null,
+      "summary": "Exa’s new look. Exa unveiled its 2026 rebrand on X and LinkedIn; analysts compared DoorDash’s search costs with Exa’s pricing.",
+      "results": [
+        {
+          "title": "Exa: “New look. Still building perfect search.”",
+          "url": "https://x.com/ExaAILabs/status/2127860934752588240",
+          "publishedDate": "2026-12-01T20:22:35Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "The Web Is Splitting Into Human and Agent Indexes | Exa",
+          "url": "https://finance.biggo.com/podcast/e905d95292506af6",
+          "publishedDate": "2026-12-01T15:23:04Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "DoorDash cut AI search costs 98.6%, and the anchor lands on Exa's $4-to-$12 API",
+          "url": "https://theinference.org/article/doordash-cut-ai-search-costs-98-6-to-0-11-per-1-000-queries-and-the-number-lands-on-exa-s-4-to-12-api",
+          "publishedDate": "2026-12-01T14:32:55Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Exa Pricing (2026): $4 per 1,000 Searches, the $10 Monthly Free Tier, Agent Effort Prices, and Websets V2 Billing",
+          "url": "https://ai.interlinkey.com/blog/exa-pricing/",
+          "publishedDate": "2026-12-01T12:00:00Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Exa just got a glow up.",
+          "url": "https://www.linkedin.com/posts/jatingupta27_exa-just-got-a-glow-up-new-logo-new-identity-activity-7533632312878710785-mPn5",
+          "publishedDate": "2026-12-01T12:00:00Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        }
+      ]
+    }
+  ]
+}

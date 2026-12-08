@@ -1,0 +1,314 @@
+{
+ "seed00aaaaaaaaaa": {
+  "accepted": true,
+  "createdAt": "2026-12-08T12:00:00Z",
+  "hidden": false,
+  "model": "seed",
+  "sources": [
+   "5EEDF46A",
+   "5EED5AA6",
+   "5EED5E5B",
+   "5EED329B",
+   "5EED2ED5",
+   "5EEDA8FF"
+  ],
+  "summary": "Exa raised $250M led by a16z, valuing it at $2.2B; most outlets ran it the same day.",
+  "title": "Series C: $250M at $2.2B"
+ },
+ "seed01aaaaaaaaaa": {
+  "accepted": true,
+  "createdAt": "2026-12-08T12:00:00Z",
+  "hidden": false,
+  "model": "seed",
+  "sources": [
+   "5EED4146"
+  ],
+  "summary": "Firefox chose Exa for private, source-backed AI search.",
+  "title": "Firefox partnership"
+ },
+ "seed02aaaaaaaaaa": {
+  "accepted": true,
+  "createdAt": "2026-12-08T12:00:00Z",
+  "hidden": false,
+  "model": "seed",
+  "sources": [
+   "5EEDE7BA"
+  ],
+  "summary": "Exa raised an $85M Series B to scale its search for AIs.",
+  "title": "Series B: $85M"
+ },
+ "seed03aaaaaaaaaa": {
+  "accepted": true,
+  "createdAt": "2026-12-08T12:00:00Z",
+  "hidden": false,
+  "model": "seed",
+  "sources": [
+   "5EEDBA5D",
+   "5EED3150",
+   "5EED398C"
+  ],
+  "summary": "Interviews and podcasts with the CEO on rebuilding search for AI agents.",
+  "title": "Will Bryk on search for agents"
+ },
+ "seed04aaaaaaaaaa": {
+  "accepted": true,
+  "createdAt": "2026-12-08T12:00:00Z",
+  "hidden": false,
+  "model": "seed",
+  "sources": [
+   "5EED092A"
+  ],
+  "summary": "Early coverage of Exa’s $17M raise.",
+  "title": "Seed: $17M to build a Google for AIs"
+ },
+ "seed05aaaaaaaaaa": {
+  "accepted": true,
+  "createdAt": "2026-12-08T12:00:00Z",
+  "hidden": false,
+  "model": "seed",
+  "sources": [
+   "5EEDDAAD",
+   "5EED1E0F"
+  ],
+  "summary": "Vercel and Pydantic AI ship Exa as a built-in search tool.",
+  "title": "Exa shows up inside other platforms"
+ },
+ "seed06aaaaaaaaaa": {
+  "accepted": true,
+  "createdAt": "2026-12-08T12:00:00Z",
+  "hidden": false,
+  "model": "seed",
+  "sources": [
+   "5EEDD44B",
+   "5EED7388",
+   "5EEDE0E8",
+   "5EED21F6"
+  ],
+  "summary": "Tutorials from AWS, Cerebras and independent developers on research agents built with Exa.",
+  "title": "Builders write up their Exa agents"
+ },
+ "seed07aaaaaaaaaa": {
+  "accepted": true,
+  "createdAt": "2026-12-08T12:00:00Z",
+  "hidden": false,
+  "model": "seed",
+  "sources": [
+   "5EED6A16",
+   "5EED7BCA"
+  ],
+  "summary": "Ecosia and an LLMOps case study on Exa in production.",
+  "title": "Teams running Exa in production"
+ },
+ "seeddec8c328097b": {
+  "accepted": true,
+  "createdAt": "2026-12-01T23:00:00Z",
+  "hidden": false,
+  "model": "seed",
+  "sources": [
+   "5EECE053",
+   "5EEC4161",
+   "5EEC7F03",
+   "5EECCA89",
+   "5EEC2715"
+  ],
+  "summary": "Exa unveiled its 2026 rebrand on X and LinkedIn; analysts compared DoorDash’s search costs with Exa’s pricing.",
+  "title": "Exa’s new look"
+ },
+ "seeddecb1208de24": {
+  "accepted": true,
+  "createdAt": "2026-12-02T23:00:00Z",
+  "hidden": false,
+  "model": "seed",
+  "sources": [
+   "5EEC4ADC",
+   "5EEC0D68",
+   "5EECD2BE",
+   "5EEC77ED",
+   "5EEC00A8",
+   "5EECF6E4",
+   "5EEC8CCE",
+   "5EEC597F",
+   "5EECC079",
+   "5EEC21A2",
+   "5EECC6C1",
+   "5EEC995B",
+   "5EECE81D"
+  ],
+  "summary": "Exa launched Decisions, typed answers with probabilities on any search at no extra cost; on X, Exa and TypeSafe AI announced Jev is free in Exa Search, and a report said Exa is being talked about at $7B.",
+  "title": "Exa Decisions launches"
+ },
+ "seeddec1adcdb8c3": {
+  "accepted": true,
+  "createdAt": "2026-12-03T23:00:00Z",
+  "hidden": false,
+  "model": "seed",
+  "sources": [
+   "5EEC070A",
+   "5EEC76A6",
+   "5EEC6BC4",
+   "5EEC8CF8",
+   "5EECBD71"
+  ],
+  "summary": "Release trackers and dev news picked up Decisions; Exa’s CRO wrote about building search for agents.",
+  "title": "Decisions everywhere"
+ },
+ "seeddecf2837098e": {
+  "accepted": true,
+  "createdAt": "2026-12-07T23:00:00Z",
+  "hidden": false,
+  "model": "seed",
+  "sources": [
+   "5EEC0F11",
+   "5EECBD4D",
+   "5EEC4767"
+  ],
+  "summary": "PPC Land reviewed SerpApi’s self-ranked list and Microsoft’s Web IQ test, both naming Exa; Websets V2 got a write-up.",
+  "title": "Exa in API comparisons"
+ },
+ "seeddecc7be4ab43": {
+  "accepted": true,
+  "createdAt": "2026-12-08T23:00:00Z",
+  "hidden": false,
+  "model": "seed",
+  "sources": [
+   "5EEC04D5",
+   "5EEC6908",
+   "5EEC45D6",
+   "5EECAC4A"
+  ],
+  "summary": "Latent Space and TLDR covered point-in-time search tools including Exa Snapshot, and Digg covered Exa’s startup credits.",
+  "title": "Web time travel and startup credits"
+ },
+ "seeddeca2401c99a": {
+  "accepted": true,
+  "createdAt": "2026-12-01T23:00:00Z",
+  "hidden": false,
+  "model": "seed",
+  "sources": [
+   "5EEC010A",
+   "5EEC7072",
+   "5EEC8533",
+   "5EECC0B3",
+   "5EEC25E7",
+   "5EECFA78",
+   "5EECAABF"
+  ],
+  "summary": "A CRM researcher, an MCP proxy, a climate dataset and new tutorials built on Exa; a founder says he’s obsessed with it.",
+  "title": "Builders and fans"
+ },
+ "seeddec5a0af2554": {
+  "accepted": true,
+  "createdAt": "2026-12-02T23:00:00Z",
+  "hidden": false,
+  "model": "seed",
+  "sources": [
+   "5EECBD53",
+   "5EECFC88",
+   "5EEC24E0",
+   "5EECF2AD",
+   "5EEC0CA3"
+  ],
+  "summary": "Decisions was listed in the Jev catalog and used to check catalog claims on launch day; developers on X cheered free Jev in Exa.",
+  "title": "Decisions in the wild, free Jev on X"
+ },
+ "seeddec54462692d": {
+  "accepted": true,
+  "createdAt": "2026-12-03T23:00:00Z",
+  "hidden": false,
+  "model": "seed",
+  "sources": [
+   "5EEC30B1",
+   "5EEC9547",
+   "5EEC5272",
+   "5EECA955"
+  ],
+  "summary": "AutoGPT, a research agent and a multi-provider skill wired in Exa Decisions and Flights; a LangGraph deep-research build.",
+  "title": "Decisions and Flights in agents"
+ },
+ "seeddecf53fd8144": {
+  "accepted": true,
+  "createdAt": "2026-12-04T23:00:00Z",
+  "hidden": false,
+  "model": "seed",
+  "sources": [
+   "5EECEB03",
+   "5EECA095",
+   "5EEC1332",
+   "5EECB8FB"
+  ],
+  "summary": "An agent builder used Exa to find a buyer; new Websets and MCP integrations.",
+  "title": "A $1M+ buyer found with Exa"
+ },
+ "seeddec6bffc7a03": {
+  "accepted": true,
+  "createdAt": "2026-12-05T23:00:00Z",
+  "hidden": false,
+  "model": "seed",
+  "sources": [
+   "5EEC6DC8"
+  ],
+  "summary": "llama.cpp’s web UI lists Exa as a suggested MCP server.",
+  "title": "Exa in llama.cpp"
+ },
+ "seeddec8350bd772": {
+  "accepted": true,
+  "createdAt": "2026-12-06T23:00:00Z",
+  "hidden": false,
+  "model": "seed",
+  "sources": [
+   "5EEC41A6",
+   "5EEC0758",
+   "5EEC00DA",
+   "5EEC2F6F"
+  ],
+  "summary": "New community tools: a PHP SDK, a CLI with an agent skill, a history-learning app and a CRM prospecting agent.",
+  "title": "A PHP SDK and a CLI"
+ },
+ "seeddec571bc78aa": {
+  "accepted": true,
+  "createdAt": "2026-12-07T23:00:00Z",
+  "hidden": false,
+  "model": "seed",
+  "sources": [
+   "5EECAF12",
+   "5EEC8BC2"
+  ],
+  "summary": "A DeepSeek Harness search provider for OpenCode, and a guide to Jev with Exa for local models.",
+  "title": "Exa for OpenCode and local LLMs"
+ },
+ "seeddecd0119a9cd": {
+  "accepted": true,
+  "createdAt": "2026-12-08T23:00:00Z",
+  "hidden": false,
+  "model": "seed",
+  "sources": [
+   "5EEC1C70",
+   "5EEC307B"
+  ],
+  "summary": "An AstrBot plugin and a VoltAgent research assistant use Exa.",
+  "title": "Plugins and multi-agent builds"
+ },
+ "seeddecd6f2fe0dd": {
+  "accepted": true,
+  "createdAt": "2026-12-04T23:00:00Z",
+  "hidden": false,
+  "model": "seed",
+  "sources": [
+   "5EEC91B3",
+   "5EEC1E54"
+  ],
+  "summary": "Coverage of the CEO’s hiring playbook for a startup taking on Google; on X, a creator walked through Exa Decisions.",
+  "title": "Will Bryk on hiring, Decisions on X"
+ },
+ "seeddec15562c667": {
+  "accepted": true,
+  "createdAt": "2026-12-05T23:00:00Z",
+  "hidden": false,
+  "model": "seed",
+  "sources": [
+   "5EEC586A"
+  ],
+  "summary": "A write-up on Exa’s search for autonomous agents.",
+  "title": "Ground-truth search for agents"
+ }
+}

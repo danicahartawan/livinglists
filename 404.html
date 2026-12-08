@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard</title><link rel="stylesheet" href="/dash/dashboard.css?v=3"></head>
+<body><main id="app"><div class="hero"><p class="asof">Loading…</p></div></main>
+<script>
+  // Lists made with New list get a dashboard at /exa<name>; any other missing page is just "Not found".
+  if (!/^\/exa[a-z0-9]+\/?$/.test(location.pathname)) document.getElementById('app').innerHTML = '<div class="hero"><h1>Not found</h1><p class="sub"><a href="/margin">Back to Exa Librarian</a></p></div>';
+  else document.write('<script src="/dash/dashboard.js?v=5"><\/script>');
+</script></body></html>

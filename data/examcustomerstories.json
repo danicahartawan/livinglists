@@ -1,0 +1,340 @@
+{
+  "slug": "examcustomerstories",
+  "company": "Exa",
+  "generatedAt": "2026-12-08T21:09:40.692Z",
+  "list": {
+    "id": "examcustomerstories",
+    "name": "Customer stories",
+    "sub": "Organic mentions of people building with their products."
+  },
+  "monitor": {
+    "id": null,
+    "name": "Customer stories (from the archive)",
+    "query": "",
+    "status": "",
+    "nextRunAt": null,
+    "cadence": "as articles are added"
+  },
+  "runs": [
+    {
+      "id": "day-2026-12-08",
+      "status": "completed",
+      "createdAt": "2026-12-08T15:38:15Z",
+      "completedAt": "2026-12-08T15:38:15Z",
+      "failedAt": null,
+      "failReason": null,
+      "summary": "Plugins and multi-agent builds. An AstrBot plugin and a VoltAgent research assistant use Exa.",
+      "results": [
+        {
+          "title": "Aoi-Karlin/astrbot_plugin_exa_search",
+          "url": "https://github.com/Aoi-Karlin/astrbot_plugin_exa_search",
+          "publishedDate": "2026-12-08T15:38:15Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "使用 VoltAgent 构建多智能体研究助手：Workflow Chain 与 Exa MCP 集成实战",
+          "url": "http://www.nxmr.cn/news/108808",
+          "publishedDate": "2026-12-08T12:00:00Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "day-2026-12-07",
+      "status": "completed",
+      "createdAt": "2026-12-07T12:00:00Z",
+      "completedAt": "2026-12-07T12:00:00Z",
+      "failedAt": null,
+      "failReason": null,
+      "summary": "Exa for OpenCode and local LLMs. A DeepSeek Harness search provider for OpenCode, and a guide to Jev with Exa for local models.",
+      "results": [
+        {
+          "title": "Jev 搭配 Exa 联网搜索：本地大模型实时检索实战指南",
+          "url": "http://m.nshx.cn/news/73946",
+          "publishedDate": "2026-12-07T12:00:00Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "wushap/dsh-web-search-opencode",
+          "url": "https://github.com/wushap/dsh-web-search-opencode",
+          "publishedDate": "2026-12-07T03:56:02Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "day-2026-12-06",
+      "status": "completed",
+      "createdAt": "2026-12-06T23:08:12Z",
+      "completedAt": "2026-12-06T23:08:12Z",
+      "failedAt": null,
+      "failReason": null,
+      "summary": "A PHP SDK and a CLI. New community tools: a PHP SDK, a CLI with an agent skill, a history-learning app and a CRM prospecting agent.",
+      "results": [
+        {
+          "title": "Agente Garimpeiro: motor de busca “Nativo” e seleção de motor",
+          "url": "https://github.com/nandobfer/zaturno-crm/issues/179",
+          "publishedDate": "2026-12-06T23:08:12Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "maitree-mody/time-machine",
+          "url": "https://github.com/maitree-mody/time-machine",
+          "publishedDate": "2026-12-06T21:51:36Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "eskolav/cli-for-exa",
+          "url": "https://github.com/eskolav/cli-for-exa",
+          "publishedDate": "2026-12-06T18:31:24Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "josbeir/exa-php-sdk",
+          "url": "https://github.com/josbeir/exa-php-sdk",
+          "publishedDate": "2026-12-06T09:43:55Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "day-2026-12-05",
+      "status": "completed",
+      "createdAt": "2026-12-05T11:48:01Z",
+      "completedAt": "2026-12-05T11:48:01Z",
+      "failedAt": null,
+      "failReason": null,
+      "summary": "Exa in llama.cpp. llama.cpp’s web UI lists Exa as a suggested MCP server.",
+      "results": [
+        {
+          "title": "ui: Exa’s current logo for its suggested MCP server",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33795",
+          "publishedDate": "2026-12-05T11:48:01Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "day-2026-12-04",
+      "status": "completed",
+      "createdAt": "2026-12-04T18:45:43Z",
+      "completedAt": "2026-12-04T18:45:43Z",
+      "failedAt": null,
+      "failReason": null,
+      "summary": "A $1M+ buyer found with Exa. An agent builder used Exa to find a buyer; new Websets and MCP integrations.",
+      "results": [
+        {
+          "title": "Add exa-labs/exa-mcp-server to the agentic repos index",
+          "url": "https://github.com/the-book-of-ai/source/pull/290",
+          "publishedDate": "2026-12-04T18:45:43Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "We found a $1M+ buyer for Exa using Exa's own tool inside HeyAlgo + Anthropic Claude.",
+          "url": "https://www.linkedin.com/posts/edward-albazii_claude-exa-ai-activity-7534651842023063552-9zi3",
+          "publishedDate": "2026-12-04T12:00:00Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Exa Websets tutorial: how to keep a verified list current with monitors and webhooks",
+          "url": "https://hashnode.com/posts/exa-websets-tutorial-how-to-keep-a-verified-list-current-with-monitors-and-webhooks/6b124afba4279f9c10e5ff85",
+          "publishedDate": "2026-12-04T05:09:15Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Tahap 3: provider pencarian Keenable & Exa",
+          "url": "https://github.com/whyuangga/raffia-agent/pull/15",
+          "publishedDate": "2026-12-04T04:37:23Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "day-2026-12-03",
+      "status": "completed",
+      "createdAt": "2026-12-03T22:36:33Z",
+      "completedAt": "2026-12-03T22:36:33Z",
+      "failedAt": null,
+      "failReason": null,
+      "summary": "Decisions and Flights in agents. AutoGPT, a research agent and a multi-provider skill wired in Exa Decisions and Flights; a LangGraph deep-research build.",
+      "results": [
+        {
+          "title": "Design and Complete Implementation of an Autonomous Deep Research Infrastructure Using LangGraph and Exa API",
+          "url": "https://note.com/ai_takumi/n/nfae8e1031c48?hl=en",
+          "publishedDate": "2026-12-03T22:36:33Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Add Exa Decisions to web_search_exa",
+          "url": "https://github.com/jonathanmoregard/research-agent/pull/55",
+          "publishedDate": "2026-12-03T14:05:39Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "feat(platform): give Zara live-data account sourcing with Exa, Parallel and ZenRows",
+          "url": "https://github.com/Significant-Gravitas/AutoGPT/pull/17746",
+          "publishedDate": "2026-12-03T12:54:06Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Add built-in Exa Flights routing (v0.12.7)",
+          "url": "https://github.com/goolamabbas/multi-provider-research/pull/13",
+          "publishedDate": "2026-12-03T08:34:52Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "day-2026-12-02",
+      "status": "completed",
+      "createdAt": "2026-12-02T23:43:44Z",
+      "completedAt": "2026-12-02T23:43:44Z",
+      "failedAt": null,
+      "failReason": null,
+      "summary": "Decisions in the wild, free Jev on X. Decisions was listed in the Jev catalog and used to check catalog claims on launch day; developers on X cheered free Jev in Exa.",
+      "results": [
+        {
+          "title": "How to check catalog claims against public sources with Exa Decisions",
+          "url": "https://aamoksh.com/exa-decisions-search-catalog-verification/",
+          "publishedDate": "2026-12-02T23:43:44Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Add exa-decisions community listing",
+          "url": "https://github.com/AppitStudio/awesome-jev/pull/3647",
+          "publishedDate": "2026-12-02T23:01:48Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "daksh: “jev so cheap that it be included for free in exa”",
+          "url": "https://x.com/SudoDaksh/status/2128200868113838217",
+          "publishedDate": "2026-12-02T18:53:21Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Dae: “woke up and thought my ex posted about Jev but it was just @ExaAILabs \n\nvery excited…”",
+          "url": "https://x.com/hmartenjoyer/status/2128189818182205493",
+          "publishedDate": "2026-12-02T18:09:27Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Miguel Brandão: “Get some free Jev over the whole web!”",
+          "url": "https://x.com/HelloIAmMiguel/status/2128186555600630240",
+          "publishedDate": "2026-12-02T17:56:29Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        }
+      ]
+    },
+    {
+      "id": "day-2026-12-01",
+      "status": "completed",
+      "createdAt": "2026-12-01T22:11:19Z",
+      "completedAt": "2026-12-01T22:11:19Z",
+      "failedAt": null,
+      "failReason": null,
+      "summary": "Builders and fans. A CRM researcher, an MCP proxy, a climate dataset and new tutorials built on Exa; a founder says he’s obsessed with it.",
+      "results": [
+        {
+          "title": "chore(exa): sync icon with 2026 Exa rebrand",
+          "url": "https://github.com/SpiritAgents/spirit/pull/479",
+          "publishedDate": "2026-12-01T22:11:19Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "How to Use the Exa API in Your Agent",
+          "url": "https://monid.ai/blog/guides/how-to-use-the-exa-api-in-your-agent",
+          "publishedDate": "2026-12-01T20:14:04Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Extend dataset through 2026 via Exa.ai enrichment",
+          "url": "https://github.com/quinnd-bit/temp-climate-indicators-explorer/pull/1",
+          "publishedDate": "2026-12-01T20:08:58Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "lucas-dunght/unified-search-mcp",
+          "url": "https://github.com/lucas-dunght/unified-search-mcp",
+          "publishedDate": "2026-12-01T17:53:52Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "I’m obsessed with Exa... I’ve worked with 20+ AI companies since starting Pivotal Partners....",
+          "url": "https://www.linkedin.com/posts/harrythorntonn_im-obsessed-with-exa-ive-worked-with-activity-7533555050162458624-ypfO",
+          "publishedDate": "2026-12-01T12:00:00Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "jai-bhardwaj/exa-account-researcher",
+          "url": "https://github.com/jai-bhardwaj/exa-account-researcher",
+          "publishedDate": "2026-12-01T05:35:17Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        },
+        {
+          "title": "Exa Websets tutorial: how to design enrichment columns before you scale a list",
+          "url": "https://hashnode.com/posts/exa-websets-tutorial-how-to-design-enrichment-columns-before-you-scale-a-list/6b0e470fa3bd46991397ad68",
+          "publishedDate": "2026-12-01T04:03:27Z",
+          "author": null,
+          "favicon": null,
+          "image": null
+        }
+      ]
+    }
+  ]
+}
