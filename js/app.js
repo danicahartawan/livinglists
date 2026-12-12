@@ -39,7 +39,7 @@
   function newEntry(kind, project) {
     return { id: Store.uuid(), kind, project, createdAt: Store.isoDate(new Date()), title: '', body: '', rationale: '', alternatives: '', link: '', tags: [] };
   }
-  const countLabel = (n) => `${n} artifact${n === 1 ? '' : 's'}`;
+  const countLabel = (n) => `${n} tab${n === 1 ? '' : 's'}`;
 
   /* ---------- icons (stroked, 16 pt) ---------- */
 
@@ -78,12 +78,15 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const containsChinese = (value) => /[\u3400-\u4dbf\u4e00-\u9fff]/u.test(String(value || ''));
+  const isChineseEntry = (e) => containsChinese([e.title, e.windowTitle, e.rationale, e.body, e.ai && e.ai.visibleText].filter(Boolean).join(' '));
   const byId = (id) => S.entries.find((e) => e.id === id);
   const ls = {
     get(k, d) { try { const v = localStorage.getItem('margin-web:' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
     set(k, v) { try { localStorage.setItem('margin-web:' + k, JSON.stringify(v)); } catch { /* private mode */ } },
   };
   const settings = {
+    get provider() { return ls.get('ai-provider', 'agent'); }, set provider(v) { ls.set('ai-provider', v); },
     get key() { return ls.get('gemini-key', ''); }, set key(v) { ls.set('gemini-key', v); },
     get model() { return ls.get('gemini-model', 'gemini-3.8-flash'); }, set model(v) { ls.set('gemini-model', v); },
     get projectArt() { return ls.get('project-art', true); }, set projectArt(v) { ls.set('project-art', Boolean(v)); },
@@ -125,6 +128,11 @@
       const have = new Set(S.entries.map((e) => e.id));
       for (const e of base) if (e.seed && !have.has(e.id)) S.entries.push(e);
     }
+    const exaImageGroups = { P: 'p', M: 'm', D: 'd', F: 'f', B: 'b' };
+    for (const e of S.entries) {
+      const match = String(e.id || '').match(/^EXA-([PMDFB])-(\d{2})$/);
+      if (!e.imageFile && match) e.imageFile = `exa-${exaImageGroups[match[1]]}-${match[2]}.jpg`;
+    }
     S.extraProjects = ls.get('extra-lists', []);
     // Monitors made for these lists outside the app (data/monitors.json holds only their ids): attach them.
     try {
@@ -154,7 +162,7 @@
     return [...pinned, ...[...set].filter((p) => !LIST_DEFS[p]).sort((a, b) => (last[b] || '').localeCompare(last[a] || ''))];
   }
   const projectEntries = (p = S.project) => S.entries.filter((e) => e.project === p);
-  const shown = (p = S.project) => projectEntries(p).filter((e) => !isAutomatic(e));
+  const shown = (p = S.project) => projectEntries(p).filter((e) => !isAutomatic(e) && !isChineseEntry(e));
 
   async function showWelcome() {
     $('#app').hidden = true;
@@ -173,12 +181,12 @@
       await checkArchive(handle);
       await Store.rememberFolder(handle);
       open(new Store.FolderSource(handle));
-    } catch (err) { if (err.name !== 'AbortError') toast(err.name === 'SecurityError' ? 'This window can’t open folders. Use “Open read-only…”, or open Exa Living Lists in its own browser tab.' : err.message); }
+    } catch (err) { if (err.name !== 'AbortError') toast(err.name === 'SecurityError' ? 'This window can’t open folders. Use “Open read-only…”, or open Living List in its own browser tab.' : err.message); }
   };
   $('#reopen-folder').onclick = async () => {
     const handle = await Store.lastFolder();
     if (!handle) return;
-    if ((await handle.requestPermission({ mode: 'readwrite' })) !== 'granted') return toast('Exa Living Lists needs permission to open that folder.');
+    if ((await handle.requestPermission({ mode: 'readwrite' })) !== 'granted') return toast('Living List needs permission to open that folder.');
     open(new Store.FolderSource(handle));
   };
   $('#pick-files').onchange = (ev) => {
@@ -286,7 +294,7 @@
 
   function renderSidebar() {
     const counts = {};
-    for (const e of S.entries) if (!isAutomatic(e)) counts[e.project] = (counts[e.project] || 0) + 1;
+    for (const e of S.entries) if (!isAutomatic(e) && !isChineseEntry(e)) counts[e.project] = (counts[e.project] || 0) + 1;
     $('#projects').innerHTML = projectNames().map((p) => `
       <button class="project ${p === S.project && (S.screen === 'project' || S.screen === 'handoff') ? 'on' : ''}" data-project="${esc(p)}">
         <span class="side-ic cover">${imgTag(coverFile(p))}</span><span class="side-name">${esc(p)}</span>${Status.dotHTML(p)}<span class="count">${counts[p] || 0}</span>
@@ -333,13 +341,15 @@
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const slHandle = $('.sl-handle', slider);
   function placeHandle() {
-    const w = slider.clientWidth - 28;
-    const x = (w * zoomOf()) / (STEPS - 1);
-    slHandle.style.transform = `translate3d(${14 + x}px,0,0)`;
-    $('.sl-l', slider).style.opacity = x < 70 ? 0 : 1;
-    $('.sl-r', slider).style.opacity = x > w - 80 ? 0 : 1;
+    const h = slider.clientHeight - 28;
+    const y = (h * zoomOf()) / (STEPS - 1);
+    slHandle.style.transform = `translate3d(0,${14 + y}px,0)`;
+    slider.setAttribute('aria-valuemin', '0');
+    slider.setAttribute('aria-valuemax', String(STEPS - 1));
+    slider.setAttribute('aria-valuenow', String(Math.round(zoomOf())));
+    slider.setAttribute('aria-valuetext', zoomOf() < 1.5 ? 'Zoomed in' : 'Zoomed out');
   }
-  $('.sl-stops', slider).innerHTML = Array.from({ length: STEPS }, (_, i) => `<i style="left:${(100 * i) / (STEPS - 1)}%"></i>`).join('');
+  $('.sl-stops', slider).innerHTML = Array.from({ length: STEPS }, (_, i) => `<i style="top:${(100 * i) / (STEPS - 1)}%"></i>`).join('');
 
   /* Keep whatever sits under the middle of the view in place while the zoom changes. */
   function anchored(fn) {
@@ -420,10 +430,10 @@
     slider.setPointerCapture(ev.pointerId);
     slider.classList.add('dragging');
     cancelAnimationFrame(anim);
-    const at = (e) => { const r = slider.getBoundingClientRect(); return clampZ(((e.clientX - r.left - 14) / (r.width - 28)) * (STEPS - 1)); };
-    const startX = ev.clientX;
+    const at = (e) => { const r = slider.getBoundingClientRect(); return clampZ(((e.clientY - r.top - 14) / (r.height - 28)) * (STEPS - 1)); };
+    const startY = ev.clientY;
     let moved = false;
-    slider.onpointermove = (e) => { if (Math.abs(e.clientX - startX) > 2) moved = true; if (moved) queue(at(e)); };
+    slider.onpointermove = (e) => { if (Math.abs(e.clientY - startY) > 2) moved = true; if (moved) queue(at(e)); };
     slider.onpointerup = slider.onpointercancel = (e) => {
       slider.classList.remove('dragging');
       slider.onpointermove = slider.onpointerup = slider.onpointercancel = null;
@@ -433,8 +443,8 @@
     };
   });
   slider.addEventListener('keydown', (ev) => {
-    if (ev.key === 'ArrowRight') { ev.preventDefault(); setStep(Math.round(zoomOf()) + 1); }
-    if (ev.key === 'ArrowLeft') { ev.preventDefault(); setStep(Math.round(zoomOf()) - 1); }
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') { ev.preventDefault(); setStep(Math.round(zoomOf()) + 1); }
+    if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') { ev.preventDefault(); setStep(Math.round(zoomOf()) - 1); }
   });
   new ResizeObserver(placeHandle).observe(slider);
   /* Pinch or ⌘-scroll zooms continuously, then settles on the nearest step. */
@@ -831,7 +841,7 @@
     askPanel.innerHTML = `
       <div class="ask-body" id="ask-body">
         ${chat.length ? chat.map((m) => (m.me ? `<div class="bubble me">${esc(m.text)}</div>` : `${m.html ? `<div class="bubble">${m.html}</div>` : ''}${m.ids.slice(0, 6).map(byId).filter(Boolean).map(resultHTML).join('')}`)).join('')
-          : `<div class="dim" style="font-size:12px">Ask about ${esc(S.project)} in your own words. Exa Living Lists finds the captures on the timeline.</div>
+          : `<div class="dim" style="font-size:12px">Ask about ${esc(S.project)} in your own words. Living List finds the captures on the timeline.</div>
              <div class="chips">${['Why did we pick this direction?', 'What did we try and drop?', 'What inspired the look?'].map((s) => `<button class="chip" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}
       </div>
       <form id="ask-form"><input class="input" id="ask-q" placeholder="Ask about this list" autocomplete="off"><button class="btn ink">Ask</button></form>`;
@@ -858,8 +868,8 @@
     S.chat.push({ project, me: true, text: question });
     const reply = { project, ids: found.map((e) => e.id), html: '' };
     S.chat.push(reply);
-    const sample = settings.key ? null : await cap('sample');
-    if (!settings.key && !sample) {
+    const sample = settings.provider === 'agent' ? await cap('sample') : null;
+    if (!sample && (settings.provider === 'agent' || !settings.key)) {
       if (!found.length) reply.html = 'No captures mention that. Try other words.';
       renderAsk();
       return;
@@ -897,7 +907,7 @@
       if (cited.length) reply.ids = [...new Set(cited)];
     } catch (err) {
       stopThinkingStates();
-      reply.html = `<span class="dim">${sample ? 'Claude' : 'Gemini'} didn’t answer: ${esc(err.message || err.code)}</span>`;
+      reply.html = `<span class="dim">The selected provider didn’t answer: ${esc(err.message || err.code)}</span>`;
     }
     if (!askPanel.hidden) renderAsk();
   }
@@ -953,7 +963,7 @@
         if (e.kind === 'text') out += trim(e.body).split('\n').map((l) => '> ' + l).join('\n') + '\n\n';
         else if (trim(e.body) && trim(e.body) !== displayTitle(e)) out += e.body + '\n\n';
         if (trim(e.rationale)) out += `**Why:** ${e.rationale}\n\n`;
-        if (e.ai?.seen) out += `_Exa Living Lists saw: ${oneLine(e.ai.seen)}${e.ai.changed ? ' Changed: ' + oneLine(e.ai.changed) : ''}_\n\n`;
+        if (e.ai?.seen) out += `_Living List saw: ${oneLine(e.ai.seen)}${e.ai.changed ? ' Changed: ' + oneLine(e.ai.changed) : ''}_\n\n`;
         if (trim(e.alternatives)) out += `**Also considered:** ${e.alternatives}\n\n`;
         if (trim(e.link)) out += `<${e.link}>\n\n`;
         if (e.kind === 'recording' && e.mediaFile) out += `[▶ Recording${e.duration ? ` (${Math.round(e.duration)} s)` : ''}](${media}/${e.mediaFile})\n\n`;
@@ -966,7 +976,7 @@
     return out;
   }
   function guide(project, files) {
-    return `# ${project}\n\nA design project documented in Exa Living Lists, handed off on ${new Date().toLocaleDateString(undefined, { dateStyle: 'long' })}.\n\n${trim(S.about[project]) ? trim(S.about[project]) + '\n\n' : ''}## How to read this folder\n\n- **HANDOFF.md**: the story and the decisions, by day. Start here.\n- **captures/**: ${files} pictures, recordings and texts the story points to.\n- **moments.json**: every moment, raw, as Exa Living Lists keeps it.\n\nThe designer's own words are the "Why" lines; everything else (what Exa Living Lists saw, what an agent said it did) is context, not intent. Ask before treating a capture as a decision.\n`;
+    return `# ${project}\n\nA design project documented in Living List, handed off on ${new Date().toLocaleDateString(undefined, { dateStyle: 'long' })}.\n\n${trim(S.about[project]) ? trim(S.about[project]) + '\n\n' : ''}## How to read this folder\n\n- **HANDOFF.md**: the story and the decisions, by day. Start here.\n- **captures/**: ${files} pictures, recordings and texts the story points to.\n- **moments.json**: every moment, raw, as Living List keeps it.\n\nThe designer's own words are the "Why" lines; everything else (what Living List saw, what an agent said it did) is context, not intent. Ask before treating a capture as a decision.\n`;
   }
 
   const handoffKey = () => `handoff:${S.source.key}:${S.project}`;
@@ -982,9 +992,13 @@
     const media = new Set();
     for (const e of list) for (const n of [e.imageFile, e.mediaFile, ...(e.frames || []).map((f) => f.imageFile)]) if (n) media.add(n);
     const pics = list.filter((e) => e.imageFile).sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 2);
+    const agentPrompt = `Use the Living List MCP tools to open “${S.project}”. Review its timeline, sources, summaries and existing notes. Create or update the Notes view for me: summarize what changed, preserve source links, call out important patterns, and add clear follow-ups. Do not delete timeline items or change monitor settings unless I explicitly ask. When you finish, tell me what you added to Notes.`;
     view.innerHTML = `<div class="page handoff"><div>
       <h2>${esc(S.project)}</h2>
       <div class="summary" contenteditable="true" spellcheck="false" data-placeholder="What is this list, and what are you trying to find out?">${esc(S.about[S.project] || '')}</div>
+      <div class="sec-label">Prompt your agent</div>
+      <div class="agent-handoff-prompt">${esc(agentPrompt)}</div>
+      <button class="btn ink" id="handoff-agent">Copy agent prompt</button>
       <div class="sec-label">Included files</div>
       <div class="files">
         <span class="f">CLAUDE.md</span><span>How to read all of this</span>
@@ -1004,6 +1018,7 @@
     hydrate(view);
     const sum = $('.summary', view);
     sum.oninput = () => { S.about[S.project] = sum.textContent; clearTimeout(saveAbout.t); saveAbout.t = setTimeout(saveAbout, 500); };
+    $('#handoff-agent').onclick = async () => { try { await navigator.clipboard.writeText(agentPrompt); toast('Copied the agent prompt'); } catch { toast('Couldn’t copy here.'); } };
     for (const b of $$('[data-hm]', view)) b.onclick = () => { S.handoffMode = b.dataset.hm; renderView(); };
     $('#handoff-copy').onclick = async () => { try { await navigator.clipboard.writeText(markdown(S.project, list)); toast('Copied the story'); } catch { toast('Couldn’t copy here.'); } };
     $('#handoff-zip').onclick = async (ev) => {
@@ -1100,7 +1115,7 @@
           <div class="desc" contenteditable="true" spellcheck="false" data-edit="rationale" data-placeholder="Add a line about why">${esc(e.rationale)}</div>
           ${['note', 'capture', 'inspiration', 'link', 'decision'].includes(e.kind) && trim(e.body) ? `<div class="desc" style="margin-top:12px;color:var(--ink3)" contenteditable="true" data-edit="body">${esc(e.body)}</div>` : ''}
           <dl class="facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
-          ${e.ai?.seen ? `<div class="saw">Exa Living Lists saw: ${esc(e.ai.seen)}${e.ai.changed ? ` ${esc(e.ai.changed)}` : ''}</div>` : ''}
+          ${e.ai?.seen ? `<div class="saw">Living List saw: ${esc(e.ai.seen)}${e.ai.changed ? ` ${esc(e.ai.changed)}` : ''}</div>` : ''}
           <div class="icons">
             ${file ? `<span class="tool" data-download title="Download">${icon('download')}</span>` : ''}
             ${imgFile && e.kind !== 'recording' ? `<span class="tool" data-studio title="Export studio">${icon('pencil')}</span>` : ''}
@@ -1335,18 +1350,15 @@
   function openSettings() {
     overlay.innerHTML = `<div class="sheet">
       <div class="sheet-head"><span>Settings</span><span class="tool" data-close>${icon('close')}</span></div>
-      <label class="field"><span>Gemini API key, for Ask outside Claude</span><input class="input" id="set-key" type="password" value="${esc(settings.key)}" placeholder="Paste your key"></label>
-      <label class="field"><span>Model</span><input class="input" id="set-model" value="${esc(settings.model)}"></label>
-      <label class="field"><span>Exa API key, for Monitors</span><input class="input" id="set-exa-key" type="password" value="${esc(settings.exaKey)}" placeholder="Paste your Exa key" autocomplete="off"></label>
-      <p class="hint" style="margin:0">The Exa key stays in this browser and goes only to api.exa.ai. Get one at dashboard.exa.ai.</p>
-      <div class="setting-toggle"><div><b>Thinking states</b><span>Animate short status messages while Ask reads your list.</span></div><label class="switch"><input id="set-thinking" type="checkbox" ${settings.thinkingStates ? 'checked' : ''}><i></i></label></div>
-      <p class="hint" style="margin:0">Inside Claude, Ask uses Claude and needs no key. The key stays in this browser and goes only to Google when you ask.</p>
+      <label class="field"><span>Provider</span><select class="input" id="set-provider"><option value="agent" ${settings.provider === 'agent' ? 'selected' : ''}>Connected agent</option><option value="browser" ${settings.provider === 'browser' ? 'selected' : ''}>Browser model</option></select></label>
+      <label class="field"><span>API key</span><input class="input" id="set-key" type="password" value="${esc(settings.key)}" placeholder="Optional for connected agents" autocomplete="off"></label>
+      <label class="field"><span>Model</span><input class="input" id="set-model" value="${esc(settings.model)}" placeholder="Use the provider default"></label>
       ${S.source && !S.source.writable ? `<div class="field"><span>Edits</span><div style="display:flex;gap:8px"><button class="btn" id="dl-entries">Download entries.json</button><button class="btn" id="reset-edits">Discard my edits</button></div>
         <p class="hint" style="margin:0">This archive is read-only here, so edits live in this browser. Download entries.json to put them back in the Archive folder (quit Margin first).</p></div>` : ''}
       <div class="actions"><button class="btn ink" id="set-save">Done</button></div></div>`;
     overlay.hidden = false;
     $('[data-close]', overlay).onclick = closeOverlay;
-    $('#set-save').onclick = () => { const exaBefore = settings.exaKey; settings.exaKey = trim($('#set-exa-key').value); if (settings.exaKey !== exaBefore) resetMonitors(); settings.key = trim($('#set-key').value); settings.model = trim($('#set-model').value) || 'gemini-3.8-flash'; settings.thinkingStates = $('#set-thinking').checked; closeOverlay(); renderAll(); };
+    $('#set-save').onclick = () => { settings.provider = $('#set-provider').value; settings.key = trim($('#set-key').value); settings.model = trim($('#set-model').value) || settings.model; closeOverlay(); renderAll(); };
     $('#dl-entries')?.addEventListener('click', () => download(new Blob([Store.pretty(S.entries)], { type: 'application/json' }), 'entries.json'));
     $('#reset-edits')?.addEventListener('click', async () => { await S.source.resetEdits(); closeOverlay(); open(S.source); toast('Back to the archive as it was'); });
     S.overlayKeys = (ev) => { if (ev.key === 'Escape') closeOverlay(); };
@@ -1505,15 +1517,45 @@
   const LIST_DEFS = {
     'Media coverage': {
       sub: 'Substantive independent coverage of the company, products and executives.',
-      query: 'Independent third-party news, editorial analysis, newsletters, podcasts, or interviews providing substantive coverage of Exa (exa.ai), the Exa Search API, Websets, Monitors, Decisions, Snapshot, or Exa executives. Prioritize material reporting and analysis over passing mentions, generic search-API listicles, scraped pricing pages, directories, and duplicated syndication.',
+      query: 'English-language independent reporting, editorial analysis, newsletters, podcasts, or interviews that make Exa, the Exa Search API, Websets, Monitors, Decisions, Snapshot, or an Exa executive a central subject. Require substantive reporting, original analysis, a direct interview, or concrete product evidence. Exclude passing mentions, generic search-API comparisons, scraped pricing pages, directories, press-release rewrites, duplicate syndication, and SEO summaries.',
       period: '6h', numResults: 50, contents: { highlights: true }, outputSchema: STRUCTURED_RUN_OUTPUT,
-      metadata: { intent: 'press-editorial-coverage', listSlug: 'examediacoverage', configVersion: 2 },
+      metadata: { intent: 'press-editorial-coverage', listSlug: 'examediacoverage', configVersion: 3 },
     },
     'Customer stories': {
       sub: 'Products and projects with evidence that they actually use Exa.',
-      query: 'A real product, application, open-source project, tutorial, demo, or launch post that actually uses Exa or the Exa Search API. Prioritize first-person builder accounts and sources with implementation evidence such as code, architecture, workflow details, screenshots, or a working demo over generic directories, affiliate pages, pricing summaries, and API comparisons.',
+      query: 'English-language first-person evidence of a real product, application, open-source project, tutorial, demo, or launch that actually uses Exa or the Exa Search API. Require implementation evidence such as source code, architecture, API calls, workflow details, screenshots, or a working demo. Prioritize the builder’s own post or repository. Exclude generic directories, affiliate pages, pricing summaries, API comparisons, copied tutorials, and articles that only mention Exa.',
       period: '1d', numResults: 25, contents: { highlights: true }, outputSchema: STRUCTURED_RUN_OUTPUT,
-      metadata: { intent: 'customer-implementation', listSlug: 'examcustomerstories', configVersion: 2 },
+      metadata: { intent: 'customer-implementation', listSlug: 'examcustomerstories', configVersion: 3 },
+    },
+    'Portfolios': {
+      sub: 'Personal sites with memorable craft, storytelling and interaction design.',
+      query: 'Recently published or meaningfully updated English-language personal portfolio websites by product designers, design engineers, creative technologists, and independent makers. Find direct personal sites with original visual systems, detailed case studies, thoughtful interaction design, and real shipped work. Exclude template galleries, portfolio roundups, agency directories, inspiration lists, and sites without substantive project detail.',
+      period: '1d', numResults: 20, contents: { highlights: true }, outputSchema: STRUCTURED_RUN_OUTPUT,
+      metadata: { intent: 'portfolio-inspiration', listSlug: 'portfolios', configVersion: 2 },
+    },
+    'Models worth trying': {
+      sub: 'Emerging models and AI systems with concrete evidence worth testing.',
+      query: 'Newly published or materially updated English-language experimental AI models, inference runtimes, multimodal adapters, datasets, or open-source model systems that an engineer can test. Look for primary arXiv papers newly listed or revised, GitHub releases or substantive commits, model weights, training resources, and live demos. Prioritize surprising measured capabilities, small or local models, on-device inference, voice and multimodal systems, novel agent architectures, and credible comparisons. Require a concrete development date, measurable result, accessible artifact, and practical reason to test it. Exclude generic vendor model catalogs, evergreen lineup pages, recycled launch coverage, rumors, SEO pages, and benchmark claims with no code, weights, data, or reproducible artifact.',
+      period: '1d', numResults: 30, contents: { highlights: true }, outputSchema: STRUCTURED_RUN_OUTPUT,
+      metadata: { intent: 'emerging-ai-technology-radar', listSlug: 'models-worth-trying', configVersion: 2 },
+    },
+    'Devtools': {
+      sub: 'Developer tools that materially improve building, debugging or shipping.',
+      query: 'Newly released or materially updated English-language developer tools, SDKs, infrastructure, debugging tools, deployment systems, and open-source projects. Require an official changelog, GitHub release, substantive repository update, technical launch post, or hands-on demo showing a concrete new capability. Prioritize primary sources with a dated change, working artifact, and clear developer use case. Exclude evergreen homepages, old announcements, generic directories, sponsored listicles, and thin product summaries.',
+      period: '1d', numResults: 25, contents: { highlights: true }, outputSchema: STRUCTURED_RUN_OUTPUT,
+      metadata: { intent: 'developer-tools', listSlug: 'devtools', configVersion: 2 },
+    },
+    'People to follow': {
+      sub: 'High-signal voices in growth, product and company building.',
+      query: 'Recent English-language original writing by experienced product leaders, growth practitioners, and startup founders containing a concrete framework, experiment, metric, postmortem, or operating lesson. Find the author’s own essay, newsletter, or post and favor evidence from real company-building work. Exclude profiles, influencer roundups, thought-leader lists, generic advice, quote collections, and follower-count rankings.',
+      period: '7d', numResults: 25, contents: { highlights: true }, outputSchema: STRUCTURED_RUN_OUTPUT,
+      metadata: { intent: 'people-to-follow', listSlug: 'people-to-follow', configVersion: 2 },
+    },
+    'Berkeley food reviews': {
+      sub: 'Current, specific reviews of restaurants, cafés and dishes around Berkeley.',
+      query: 'Recent English-language first-person reviews of a specific restaurant, cafe, bakery, food truck, or dish located in Berkeley, California. Prioritize local critics and credible diners who describe what they ordered, taste, price, atmosphere, and who the place is best for. Exclude broad East Bay guides, directories, SEO listicles, Michelin directory pages, undated lists, and places outside Berkeley.',
+      period: '1d', numResults: 25, contents: { highlights: true }, outputSchema: STRUCTURED_RUN_OUTPUT,
+      metadata: { intent: 'berkeley-food', listSlug: 'berkeley-food-reviews', configVersion: 2 },
     },
   };
   const listDef = (p) => LIST_DEFS[p] || ls.get('list-def:' + p, null);
@@ -1541,6 +1583,7 @@
     let n = 0;
     for (const x of results || []) {
       const url = safeUrl(x.url);
+      if (containsChinese([x.title, x.text, x.summary, ...(Array.isArray(x.highlights) ? x.highlights : [])].filter(Boolean).join(' '))) continue;
       if (!url || have.has(urlKey(url))) continue;
       have.add(urlKey(url));
       const site = hostOf(url);
@@ -1566,16 +1609,27 @@
     synced.add(project);
     Status.set(project, 'thinking', { tip: 'Checking the Exa monitor for new results' });
     try {
-      const j = await exaGet(`/monitors/${encodeURIComponent(id)}/runs?limit=1`);
-      MON.runs[id] = { data: j.data || [], error: '' };
-      const done = (j.data || []).filter((r) => r.status === 'completed');
+      const checkpointKey = 'monitor-run:' + id;
+      const checkpoint = ls.get(checkpointKey, null);
+      const runs = [];
+      let cursor = null;
+      for (let page = 0; page < 20; page++) {
+        const j = await exaGet(`/monitors/${encodeURIComponent(id)}/runs?limit=10${cursor ? '&cursor=' + encodeURIComponent(cursor) : ''}`);
+        runs.push(...(j.data || []));
+        if ((checkpoint && runs.some((r) => r.id === checkpoint)) || !j.hasMore || !j.nextCursor) break;
+        cursor = j.nextCursor;
+      }
+      MON.runs[id] = { data: runs, error: '' };
+      const done = [];
+      for (const r of runs) { if (r.id === checkpoint) break; if (r.status === 'completed') done.push(r); }
       if (done.length) Status.set(project, 'updating', { tip: 'Merging new results and refreshing the dashboard' });
       let n = 0;
-      for (const r of done) n += addResults(project, runResults(r), r.completedAt, 'Monitor');
+      for (const r of done.slice().reverse()) n += addResults(project, runResults(r), r.completedAt, 'Monitor');
       if (done.length) { saveDash(project); await Status.hold(); }
       Status.mark(project, done[0] && done[0].id);
+      if (done[0]) ls.set(checkpointKey, done[0].id);
       if (n) Status.set(project, 'added', { n });
-      else if ((j.data || [])[0] && /pending|running/.test(j.data[0].status)) Status.set(project, 'thinking', { tip: 'The Exa monitor is running' });
+      else if (runs[0] && /pending|running/.test(runs[0].status)) Status.set(project, 'thinking', { tip: 'The Exa monitor is running' });
       else Status.set(project, 'uptodate', { at: Date.now() });
       if (S.screen === 'project' && S.project === project) renderAll();
       return n;
@@ -1584,18 +1638,7 @@
 
   /* The strip above a list's timeline. */
   function monitorStripHTML() {
-    const def = listDef(S.project);
-    if (!def) return '';
-    const id = listMon(S.project);
-    if (!id) {
-      const pending = Object.keys(LIST_DEFS).filter((p) => !listMon(p)).length;
-      return `<div class="mstrip"><span class="mdot"></span><span>${esc(def.sub || def.query)}</span><span class="mgap"></span>
-        ${Status.pillHTML(S.project)}
-        <button class="plain mlink" id="mon-customize">Customize</button>
-        <button class="btn ink" id="mon-on">${LIST_DEFS[S.project] && pending > 1 ? 'Turn on Exa monitors' : 'Turn on Exa monitor'}</button></div>
-        <div class="mstrip-err" id="mon-err" hidden></div>`;
-    }
-    return ''; // monitor on: no bar; the sidebar dot shows its state and it keeps syncing in the background
+    return '';
   }
   function wireMonitorStrip(view) {
     $('#mon-on', view)?.addEventListener('click', () => turnOnMonitors());
@@ -2034,33 +2077,79 @@
     if (!e.showTodos) { e = { ...e }; delete e.todos; delete e.memo; }
     return e;
   }
-  /* Each list has two tabs: the timeline and its dashboard, editable here (dash/dashboard.js?edit). */
+  /* Each list keeps the original timeline and dashboard-style notes screen. */
   const tabOf = (p) => ls.get('tab:' + p, 'timeline');
   const onDash = () => S.screen === 'project' && tabOf(S.project) === 'dashboard';
   const onSettings = () => S.screen === 'project' && tabOf(S.project) === 'settings';
-  const listTabsHTML = () => `<div class="list-tabs" role="tablist">${['timeline', 'dashboard', 'settings'].map((t) => `<button role="tab" data-tab="${t}" aria-selected="${tabOf(S.project) === t}" class="${tabOf(S.project) === t ? 'on' : ''}">${{ timeline: 'Timeline', dashboard: 'Dashboard', settings: 'Settings' }[t]}</button>`).join('')}</div>`;
+  const listTabsHTML = () => { const tabs = ['timeline', 'dashboard', 'settings']; const active = tabs.indexOf(tabOf(S.project)); return `<div class="list-tabs" role="tablist" style="--tab-index:${Math.max(0, active)}"><span class="list-tabs-pill" aria-hidden="true"></span>${tabs.map((t) => `<button role="tab" data-tab="${t}" aria-selected="${tabOf(S.project) === t}" class="${tabOf(S.project) === t ? 'on' : ''}">${{ timeline: 'Timeline', dashboard: 'Notes', settings: 'Settings' }[t]}</button>`).join('')}</div>`; };
   document.addEventListener('click', (ev) => {
     const b = ev.target.closest && ev.target.closest('.list-tabs [data-tab]');
     if (!b || !S.project) return;
+    const tabs = ['timeline', 'dashboard', 'settings'];
+    const tablist = b.closest('.list-tabs');
+    tablist.style.setProperty('--tab-index', tabs.indexOf(b.dataset.tab));
+    tablist.querySelectorAll('button').forEach((button) => { const on = button === b; button.classList.toggle('on', on); button.setAttribute('aria-selected', on); });
     ls.set('tab:' + S.project, b.dataset.tab);
     $('#view').scrollTop = 0;
-    renderAll();
+    setTimeout(renderAll, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 220);
   });
   const themeNow = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   function renderDashTab(view) {
-    const p = S.project, slug = dashSlug(p);
-    const frame = $('iframe.dash-frame', view);
-    if (frame && frame.dataset.slug === slug) { $('.list-tabs', view).outerHTML = listTabsHTML(); return; } // keep it: typing in progress
-    saveDash(p);
-    view.innerHTML = listTabsHTML() + `<iframe class="dash-frame" data-slug="${esc(slug)}" title="${esc(p)} dashboard" src="/${encodeURIComponent(slug)}?edit&embed&theme=${themeNow()}"></iframe>`;
-    const f = $('iframe.dash-frame', view);
-    f.addEventListener('load', () => {
-      try {
-        const doc = f.contentDocument;
-        const fit = () => { f.style.height = Math.max(400, doc.documentElement.scrollHeight) + 'px'; };
-        new ResizeObserver(fit).observe(doc.body); fit();
-      } catch { f.style.height = '2400px'; }
-    });
+    const p = S.project;
+    const articles = shown(p).filter((e) => e.link && !e.deleted).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+    const top = articles.slice(0, 4);
+    const sourcesKey = `notes-sources-visible:${S.source.key}:${p}`;
+    const sourceLimit = Math.max(6, Number(ls.get(sourcesKey, 6)) || 6);
+    const visibleSources = articles.slice(0, sourceLimit);
+    const cite = (e, i) => `<a class="note-cite c${i % 4}" href="${esc(e.link)}" target="_blank" rel="noopener" title="${esc(displayTitle(e))}">${e.imageFile ? imgTag(e.imageFile) : esc(new URL(e.link).hostname.replace(/^www\./, '').slice(0, 1).toUpperCase())}</a>`;
+    const detailOf = (e) => (trim(e.rationale) || trim(e.body)).split(/\n/)[0].replace(/[.!?]+$/, '');
+    const lowerFirst = (s) => s ? s[0].toLowerCase() + s.slice(1) : '';
+    const sourceThought = (e, i, lead) => {
+      const detail = detailOf(e);
+      return `${lead} <b>${esc(displayTitle(e))}</b>${detail ? `: ${esc(lowerFirst(detail))}` : ''}. ${cite(e, i)}`;
+    };
+    const overview = top.length ? [
+      sourceThought(top[0], 0, 'The strongest lead is'),
+      top[1] ? sourceThought(top[1], 1, 'I’d also look at') : '',
+      top[2] ? sourceThought(top[2], 2, 'For another useful angle, keep') : '',
+    ].filter(Boolean).join(' ') : 'Nothing useful has landed yet. New Exa results will appear here when the monitor finds them.';
+    const guidance = {
+      'Media coverage': 'Read the independent reporting first, then compare how the same claim changes across sources.',
+      'Customer stories': 'Look for code, screenshots, or workflow details before treating it as a genuine customer example.',
+      'Portfolios': 'Pay attention to how the work is explained, not only how the homepage looks.',
+      'Models worth trying': 'Check whether the reported benchmark, code, and weights are available before deciding what to test.',
+      'Devtools': 'Open the release notes and try the smallest working example before investing more time.',
+      'People to follow': 'Start with the post containing the clearest experiment, metric, or operating lesson.',
+      'Berkeley food reviews': 'Use the dish-level details, price, and atmosphere to decide whether the place fits what you want.',
+    }[p] || 'Start with the strongest source, verify its evidence, and save only what changes your understanding.';
+    const agentNote = top.length ? `I’d begin with <b>${esc(displayTitle(top[0]))}</b> ${cite(top[0], 0)} ${guidance}${articles.length > 3 ? ` The first three sources are enough for a quick read; the other ${articles.length - 3} are there when you want more depth.` : ''}` : 'I’m waiting for a strong source before recommending a next read.';
+    const nextSteps = {
+      'Media coverage': ['Open the strongest independent story and check what it says about Exa', 'Write down one signal that should change how you position Living List', 'Send the one article Danica or the team should not miss'],
+      'Customer stories': ['Pick one customer workflow you could adapt for Living List', 'Save the clearest screenshot or proof of real usage', 'Write one question you would ask that customer'],
+      'Portfolios': ['Choose one portfolio whose structure fits how you want to present your work', 'Save one interaction or layout detail worth borrowing', 'Write a sharper one-line description for one of your own projects'],
+      'Models worth trying': ['Choose one model you can realistically test today', 'Run it on one Living List or Exa task you already care about', 'Note whether its result is better, faster, or cheaper than your current model'],
+      'Devtools': ['Pick one tool that could remove friction from your current build', 'Try its smallest example inside a throwaway branch', 'Keep it only if it saves you time today'],
+      'People to follow': ['Follow one person sharing concrete growth, product, or founder lessons', 'Save the post with the most useful experiment or metric', 'Turn that lesson into one small thing to try this week'],
+      'Berkeley food reviews': ['Pick the place that best fits what you feel like eating today', 'Check the dish people consistently recommend and its price', 'Save one backup nearby in case the wait is long'],
+    }[p] || ['Open the source that feels most useful to you', 'Write down why it matters for what you are building', 'Choose one small action you can finish today'];
+    const notesKey = `manual-notes:${S.source.key}:${p}`;
+    const manualNotes = ls.get(notesKey, []);
+    view.innerHTML = listTabsHTML() + `<article class="editorial-notes">
+      <header class="notes-title"><span class="notes-logo">${imgTag(coverFile(p))}</span><h1>${esc(p)}</h1></header>
+      <section><h2>Overview</h2><p class="notes-overview">${overview}</p></section>
+      <section><h2>Important sources</h2><div class="notes-source-grid">${visibleSources.map((e) => `<a href="${esc(e.link)}" target="_blank" rel="noopener"><span>${e.imageFile ? imgTag(e.imageFile) : ''}</span><b>${esc(displayTitle(e))}</b><small>${esc(new URL(e.link).hostname.replace(/^www\./, ''))}</small></a>`).join('')}</div>${sourceLimit < articles.length ? `<button class="notes-more" id="notes-more">More sources <span>${articles.length - sourceLimit}</span></button>` : ''}</section>
+      <section><h2>Note from agent</h2><p class="notes-agent">${agentNote}</p></section>
+      <section><div class="notes-section-head"><h2>Next steps for today</h2></div><div class="notes-tasks">
+        ${nextSteps.map((step) => `<div><b>${esc(step)}</b><time>today</time></div>`).join('')}
+      </div></section>
+      <section><div class="notes-section-head"><h2>Manual notes</h2></div><form class="notes-composer" id="notes-composer"><textarea placeholder="Add your own note about this coverage…" aria-label="Add a manual note"></textarea><button aria-label="Add note" data-state="idle"><span class="submit-arrow">↑</span><span class="submit-spinner"></span><span class="submit-check">✓</span></button></form><div class="notes-activity" id="notes-activity">
+        ${manualNotes.map((note) => `<div class="activity-note"><span class="activity-icon">▣</span><b>${esc(note.text)}</b><time>${esc(note.date)}</time></div>`).join('') || '<p class="notes-empty">No manual notes yet.</p>'}
+      </div></section>
+    </article>`;
+    hydrate(view);
+    const more = $('#notes-more', view);
+    if (more) more.onclick = () => { ls.set(sourcesKey, sourceLimit + 6); renderDashTab(view); };
+    $('#notes-composer', view).onsubmit = (ev) => { ev.preventDefault(); const form = ev.currentTarget; const input = $('textarea', form); const button = $('button', form); const text = trim(input.value); if (!text || button.dataset.state !== 'idle') return; button.dataset.state = 'loading'; input.disabled = true; setTimeout(() => { manualNotes.unshift({ text, date: 'now' }); ls.set(notesKey, manualNotes); button.dataset.state = 'success'; setTimeout(() => renderDashTab(view), 420); }, 320); };
   }
   new MutationObserver(() => { const f = $('iframe.dash-frame'); try { if (f) f.contentDocument.documentElement.dataset.theme = themeNow(); } catch { /* not loaded */ } })
     .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });

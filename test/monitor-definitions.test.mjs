@@ -11,7 +11,8 @@ test('media coverage prioritizes substantive third-party coverage every six hour
   assert.equal(monitor.trigger.period, '6h');
   assert.equal(monitor.search.numResults, 50);
   assert.deepEqual(monitor.search.excludeDomains, ['exa.ai']);
-  assert.match(monitor.search.query, /independent third-party/i);
+  assert.match(monitor.search.query, /independent reporting/i);
+  assert.match(monitor.search.query, /central subject/i);
   assert.match(monitor.search.query, /substantive/i);
 });
 
@@ -31,7 +32,7 @@ test('both monitors return structured, evidence-oriented run summaries', () => {
       'summary', 'topStory', 'topStoryUrl', 'sentiment', 'mentionType', 'notableQuote',
     ]);
     assert.equal(monitor.search.contents.highlights, true);
-    assert.equal(monitor.metadata.configVersion, 2);
+    assert.equal(monitor.metadata.configVersion, 3);
   }
 });
 
@@ -50,12 +51,14 @@ test('live updates target the existing monitor ids without replacing webhooks', 
   }
 });
 
-test('list synchronization requests only the newest run', () => {
+test('list synchronization checkpoints runs and paginates until caught up', () => {
   const source = readFileSync('js/app.js', 'utf8');
   const syncList = source.slice(source.indexOf('async function syncList'), source.indexOf('/* The strip above'));
 
-  assert.match(syncList, /\/runs\?limit=1/);
-  assert.doesNotMatch(syncList, /\/runs\?limit=50/);
+  assert.match(syncList, /monitor-run:/);
+  assert.match(syncList, /nextCursor/);
+  assert.match(syncList, /limit=10/);
+  assert.doesNotMatch(syncList, /\/runs\?limit=1(?:[&`])/);
 });
 
 test('browser defaults match the production monitor policies', () => {
@@ -73,4 +76,12 @@ test('timeline entries use monitor highlights as their rationale', () => {
   const addResults = source.slice(source.indexOf('function addResults'), source.indexOf('/* Pull a list'));
 
   assert.match(addResults, /Array\.isArray\(x\.highlights\)/);
+});
+
+test('product branding is Living List without the Exa prefix', () => {
+  for (const file of ['margin.html', 'js/app.js', 'dash/dashboard.js', '404.html', 'README.md']) {
+    const source = readFileSync(file, 'utf8');
+    assert.doesNotMatch(source, /Exa Living Lists/);
+  }
+  assert.match(readFileSync('margin.html', 'utf8'), /<title>Living List<\/title>/);
 });

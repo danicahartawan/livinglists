@@ -357,6 +357,6 @@
     .then((d) => show(newest(d)))
     .catch(() => {
       if (local && !sample) { show(local); return; }
-      $('#app').innerHTML = `<div class="hero"><h1>Nothing to show yet</h1><p class="sub">This dashboard reads <span class="mono">data/${esc(slug)}.json</span>. Export it from the list in Exa Living Lists, or run <span class="mono">node scripts/snapshot.mjs</span>.</p></div>`;
+      $('#app').innerHTML = `<div class="hero"><h1>Nothing to show yet</h1><p class="sub">This dashboard reads <span class="mono">data/${esc(slug)}.json</span>. Export it from Living List, or run <span class="mono">node scripts/snapshot.mjs</span>.</p></div>`;
     });
 })();

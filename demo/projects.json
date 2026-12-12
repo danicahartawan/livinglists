@@ -1,1 +1,7 @@
-{}
+{
+  "Portfolios": { "about": "Distinctive personal portfolios with strong craft, storytelling, and interaction design." },
+  "Models worth trying": { "about": "Emerging models, runtimes, datasets, and AI systems with measurable evidence and something you can actually test." },
+  "Devtools": { "about": "Dated, concrete releases that improve how people build, debug, deploy, and operate software." },
+  "People to follow": { "about": "Recent original writing with real experiments, metrics, postmortems, and operating lessons." },
+  "Berkeley food reviews": { "about": "Specific, current Berkeley reviews with dish-level detail and practical recommendations." }
+}

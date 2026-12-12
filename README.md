@@ -1,6 +1,6 @@
 # Living Lists
 
-Exa Living Lists: living lists that keep themselves up to date. Each list is backed
+Living List: living lists that keep themselves up to date. Each list is backed
 by an [Exa](https://exa.ai) monitor that searches the web on a schedule. New finds
 land on a timeline, grouped by day with a one-line headline, and each list has a
 shareable dashboard.
@@ -48,10 +48,10 @@ EXA_API_KEY=your-key
 
 ## Using the lists
 
-- Each list has three tabs: **Timeline**, **Dashboard** (editable: click text to type, × to hide, ★ to pin, notes & to-dos) and **Settings** (chat to change the monitor: “run every 6 hours”, “exclude github”, “get 25 results”).
+- Each list has three tabs: **Timeline**, **Notes** (the editable dashboard-style view: click text to type, × to hide, ★ to pin, notes & to-dos) and **Settings** (chat to change the monitor: “run every 6 hours”, “exclude github”, “get 25 results”).
 - Click a card to open its page; ⌥-click (or the **i** on hover) for details.
 - ⌘/⇧-click to select, drag to move items between lists.
 - Each day shows two GitHub projects; the rest fold into a "+N more on GitHub" tile.
 
-The light/dark pull cord (`js/pullcord.js`) is a licensed component and is not
-included. Without it, the app stays in light mode.
+The light/dark pull cord (`js/pullcord.js`) is included for this project under
+the owner's Motion Pro licence. Do not redistribute it.
