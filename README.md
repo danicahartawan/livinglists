@@ -49,6 +49,7 @@ EXA_API_KEY=your-key
 ## Using the lists
 
 - Each list has three tabs: **Timeline**, **Notes** (the editable dashboard-style view: click text to type, × to hide, ★ to pin, notes & to-dos) and **Settings** (chat to change the monitor: “run every 6 hours”, “exclude github”, “get 25 results”).
+- Manual notes also teach their list what to prioritize. On first use, the browser downloads and caches a quantized MiniLM model; the note and learned profile stay local. Pasted URLs are enriched through Exa Contents when an Exa key is connected, and future finds are reordered within their timeline period by semantic similarity.
 - Click a card to open its page; ⌥-click (or the **i** on hover) for details.
 - ⌘/⇧-click to select, drag to move items between lists.
 - Each day shows two GitHub projects; the rest fold into a "+N more on GitHub" tile.

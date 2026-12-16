@@ -192,9 +192,31 @@ const Store = (() => {
   async function rememberFolder(handle) { try { await kvSet('lastFolder', handle); } catch { /* not cloneable */ } }
   async function lastFolder() { try { return await kvGet('lastFolder'); } catch { return null; } }
 
+  function fingerprintFiles(files) {
+    const input = [...files.keys()].sort().join('|');
+    let hash = 2166136261;
+    for (const char of input) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
+    return `files-${(hash >>> 0).toString(36)}`;
+  }
+  async function archiveIdentity(source) {
+    if (source instanceof DemoSource) return 'demo';
+    if (source instanceof FilesSource) return fingerprintFiles(source.files);
+    if (source instanceof FolderSource && source.dir && typeof source.dir.isSameEntry === 'function') {
+      try {
+        const identities = (await kvGet('archive-identities')) || [];
+        for (const item of identities) if (item.handle && await source.dir.isSameEntry(item.handle)) return item.id;
+        const id = `folder-${uuid()}`;
+        identities.push({ id, handle: source.dir });
+        await kvSet('archive-identities', identities);
+        return id;
+      } catch { /* fall through to a session-scoped identity */ }
+    }
+    return `archive-${uuid()}`;
+  }
+
   return {
     DemoSource, FolderSource, FilesSource,
-    isoDate, uuid, pretty, kvGet, kvSet, rememberFolder, lastFolder,
+    isoDate, uuid, pretty, kvGet, kvSet, rememberFolder, lastFolder, archiveIdentity,
     canOpenFolder: typeof window.showDirectoryPicker === 'function',
   };
 })();

@@ -75,6 +75,7 @@
     scale: 0, mapStep: 2, q: '', showAuto: false, onlyFav: false,
     selection: new Set(), focusList: [], chat: [],
   };
+  const TASTE = { module: null, records: new Map(), loading: new Map(), jobs: new Map() };
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -120,6 +121,7 @@
 
   async function open(source) {
     S.source = source;
+    source.tasteId = await Store.archiveIdentity(source);
     const edits = await source.loadEdits();
     const entries = edits || (await source.readJSON('entries.json')) || [];
     S.entries = Array.isArray(entries) ? entries : [];
@@ -269,6 +271,7 @@
     closePopovers();
     $('#view').scrollTop = 0;
     renderAll();
+    if (screen === 'project') loadTaste(S.project).catch(() => {});
   }
 
   function renderCrumbs() {
@@ -626,7 +629,7 @@
         <div class="date"><div class="d">${esc(label)}</div><div class="c">${countLabel(es.length)}</div>${sp ? `<div class="sp">${esc(sp)}</div>` : ''}</div>
         <div class="work">
           <div class="headline ${head ? '' : 'none'}" contenteditable="true" spellcheck="false" data-key="${k}">${esc(head)}</div>
-          <div class="row">${rowItems(es, k).map((e) => (e.ghMore ? ghMoreHTML(e, h) : capHTML(e, h, S.scale === 0))).join('')}</div>
+          <div class="row">${rowItems(rankForTaste(es), k).map((e) => (e.ghMore ? ghMoreHTML(e, h) : capHTML(e, h, S.scale === 0))).join('')}</div>
         </div></section>`;
     }).join('')}</div>${earlierBtn}`;
     for (const b of $$('[data-gh]', view)) b.onclick = (ev) => { ev.stopPropagation(); S.ghOpen = { ...(S.ghOpen || {}), [S.project + b.dataset.gh]: true }; renderView(); };
@@ -1577,10 +1580,135 @@
     return j;
   }
 
+  /* ---------- local taste from Manual notes ---------- */
+
+  const captureTasteContext = (p) => {
+    const source = S.source;
+    return {
+      source,
+      sourceId: source.tasteId || source.key,
+      project: p,
+      entries: S.entries.filter((entry) => entry.project === p && !isAutomatic(entry) && !isChineseEntry(entry)),
+      notesKey: `manual-notes:${source.tasteId || source.key}:${p}`,
+    };
+  };
+  const tasteKey = (p, context = captureTasteContext(p)) => `taste-profile:${context.sourceId}:${p}`;
+  const emptyTaste = () => ({ references: {}, entries: {}, profile: null });
+  const cloneTaste = (record) => ({
+    references: { ...(record.references || {}) },
+    entries: { ...(record.entries || {}) },
+    profile: record.profile ? [...record.profile] : null,
+  });
+  async function tasteModule() {
+    if (!TASTE.module) TASTE.module = await import('./taste-profile.mjs');
+    return TASTE.module;
+  }
+  function queueTasteJob(context, work) {
+    const key = tasteKey(context.project, context);
+    const previous = TASTE.jobs.get(key) || Promise.resolve();
+    const next = previous.catch(() => {}).then(work).finally(() => {
+      if (TASTE.jobs.get(key) === next) TASTE.jobs.delete(key);
+    });
+    TASTE.jobs.set(key, next);
+    return next;
+  }
+  async function loadTaste(p, context = captureTasteContext(p)) {
+    const key = tasteKey(p, context);
+    if (TASTE.records.has(key)) return TASTE.records.get(key);
+    if (TASTE.loading.has(key)) return TASTE.loading.get(key);
+    const loading = Store.kvGet(key).then(async (saved) => {
+      const record = saved && typeof saved === 'object' ? saved : emptyTaste();
+      record.references = record.references || {};
+      record.entries = record.entries || {};
+      if (record.profile) await tasteModule();
+      TASTE.records.set(key, record);
+      if (S.source === context.source && S.project === p && S.screen === 'project') renderView();
+      return record;
+    }).finally(() => TASTE.loading.delete(key));
+    TASTE.loading.set(key, loading);
+    return loading;
+  }
+  function rankForTaste(items, p = S.project) {
+    const context = captureTasteContext(p);
+    const record = TASTE.records.get(tasteKey(p, context));
+    if (!record?.profile || !TASTE.module) return items;
+    return TASTE.module.rankByTaste(items, record.profile, (item) => record.entries[item.id]);
+  }
+  function tasteEntryText(entry) {
+    return [displayTitle(entry), entry.rationale, entry.body, entry.ai && entry.ai.visibleText, entry.link]
+      .filter(Boolean).join('\n').slice(0, 12000);
+  }
+  async function enrichTasteText(text, urls) {
+    if (!urls.length || !settings.exaKey) return text;
+    const response = await exaPost('/contents', { urls, text: { maxCharacters: 6000 } });
+    const pages = (response.results || []).map((result) => [result.title, result.text, result.url].filter(Boolean).join('\n'));
+    return [text, ...pages].filter(Boolean).join('\n\n');
+  }
+  async function embedTasteEntries(record, entries) {
+    const taste = await tasteModule();
+    const missing = entries.filter((entry) => !record.entries[entry.id] && tasteEntryText(entry));
+    for (let start = 0; start < missing.length; start += 12) {
+      const batch = missing.slice(start, start + 12);
+      const vectors = await taste.embedTexts(batch.map(tasteEntryText));
+      batch.forEach((entry, index) => { record.entries[entry.id] = vectors[index]; });
+    }
+  }
+  async function personalizeNewEntries(p, entries) {
+    const context = captureTasteContext(p);
+    try {
+      await queueTasteJob(context, async () => {
+        const record = await loadTaste(p, context);
+        if (!record.profile) return;
+        const draft = cloneTaste(record);
+        await embedTasteEntries(draft, entries);
+        const key = tasteKey(p, context);
+        await Store.kvSet(key, draft);
+        TASTE.records.set(key, draft);
+      });
+      if (S.source === context.source && S.project === p && S.screen === 'project') renderView();
+    } catch { /* discovery still works without local ranking */ }
+  }
+  function updateManualNote(context, noteId, patch) {
+    const notes = ls.get(context.notesKey, []);
+    const note = notes.find((item) => item.id === noteId);
+    if (note) Object.assign(note, patch);
+    ls.set(context.notesKey, notes);
+  }
+  async function personalizeNote(p, note) {
+    const context = captureTasteContext(p);
+    try {
+      await queueTasteJob(context, async () => {
+        const record = await loadTaste(p, context);
+        const draft = cloneTaste(record);
+        const taste = await tasteModule();
+        let enriched = note.text;
+        const urls = taste.urlsIn(note.text);
+        try { enriched = await enrichTasteText(note.text, urls); } catch { /* the note text is still useful */ }
+        const [referenceVector] = await taste.embedTexts([enriched], (progress) => {
+          if (progress?.status === 'progress' && Number.isFinite(progress.progress)) {
+            updateManualNote(context, note.id, { status: 'learning', progress: Math.round(progress.progress) });
+          }
+        });
+        draft.references[note.id] = referenceVector;
+        draft.profile = taste.averageNormalized(Object.values(draft.references));
+
+        await embedTasteEntries(draft, context.entries);
+        const key = tasteKey(p, context);
+        await Store.kvSet(key, draft);
+        TASTE.records.set(key, draft);
+      });
+      updateManualNote(context, note.id, { status: 'ready', progress: 100 });
+    } catch (error) {
+      updateManualNote(context, note.id, { status: 'error', error: error.message || 'Personalization unavailable' });
+    }
+    if (S.source === context.source && S.project === p && S.screen === 'project') renderView();
+  }
+
   /* Turn search or monitor results into list entries; skips links the list already has. */
   function addResults(project, results, whenFallback, via) {
     const have = new Set(S.entries.filter((e) => e.project === project).map((e) => urlKey(e.link)));
     let n = 0;
+    const added = [];
     for (const x of results || []) {
       const url = safeUrl(x.url);
       if (containsChinese([x.title, x.text, x.summary, ...(Array.isArray(x.highlights) ? x.highlights : [])].filter(Boolean).join(' '))) continue;
@@ -1590,14 +1718,16 @@
       const text = trim(typeof x.text === 'string' ? x.text : (Array.isArray(x.highlights) ? x.highlights.join(' ') : (x.summary || '')));
       const first = text.split(/(?<=[.!?])\s/)[0] || '';
       const when = x.publishedDate && !Number.isNaN(Date.parse(x.publishedDate)) ? new Date(x.publishedDate).toISOString() : whenFallback || new Date().toISOString();
-      S.entries.push({
+      const entry = {
         id: newId(), kind: 'link', project, title: trim(x.title) || site, label: site, windowTitle: trim(x.title) || site,
         rationale: first.length > 220 ? first.slice(0, 217) + '…' : first, body: '', link: url, sourceApp: site, createdAt: when,
         tags: [], alternatives: '', tab: via, ai: { createdAt: when, model: 'exa', title: trim(x.title) || site, topic: via, tags: [], seen: '', visibleText: '' },
-      });
+      };
+      S.entries.push(entry);
+      added.push(entry);
       n++;
     }
-    if (n) save();
+    if (n) { save(); personalizeNewEntries(project, added); }
     return n;
   }
 
@@ -2096,7 +2226,8 @@
   const themeNow = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   function renderDashTab(view) {
     const p = S.project;
-    const articles = shown(p).filter((e) => e.link && !e.deleted).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+    const chronological = shown(p).filter((e) => e.link && !e.deleted).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+    const articles = rankForTaste(chronological, p);
     const top = articles.slice(0, 4);
     const sourcesKey = `notes-sources-visible:${S.source.key}:${p}`;
     const sourceLimit = Math.max(6, Number(ls.get(sourcesKey, 6)) || 6);
@@ -2132,24 +2263,33 @@
       'People to follow': ['Follow one person sharing concrete growth, product, or founder lessons', 'Save the post with the most useful experiment or metric', 'Turn that lesson into one small thing to try this week'],
       'Berkeley food reviews': ['Pick the place that best fits what you feel like eating today', 'Check the dish people consistently recommend and its price', 'Save one backup nearby in case the wait is long'],
     }[p] || ['Open the source that feels most useful to you', 'Write down why it matters for what you are building', 'Choose one small action you can finish today'];
-    const notesKey = `manual-notes:${S.source.key}:${p}`;
+    const notesKey = captureTasteContext(p).notesKey;
     const manualNotes = ls.get(notesKey, []);
+    const manualSources = manualNotes.map((note) => {
+      const found = String(note.text || '').match(/https?:\/\/[^\s<>"']+/i);
+      const url = found ? safeUrl(found[0].replace(/[,.!?;]+$/, '')) : '';
+      const title = trim(String(note.text || '').replace(found ? found[0] : '', '')) || url || 'Manual note';
+      const meta = url ? hostOf(url) : 'Manual note';
+      const open = url ? `<a class="manual-source-card" href="${esc(url)}" target="_blank" rel="noopener">` : '<div class="manual-source-card">';
+      const close = url ? '</a>' : '</div>';
+      return `${open}<span class="manual-source-preview">✦</span><b>${esc(title)}</b><small>${esc(meta)}</small>${close}`;
+    }).join('');
     view.innerHTML = listTabsHTML() + `<article class="editorial-notes">
       <header class="notes-title"><span class="notes-logo">${imgTag(coverFile(p))}</span><h1>${esc(p)}</h1></header>
       <section><h2>Overview</h2><p class="notes-overview">${overview}</p></section>
-      <section><h2>Important sources</h2><div class="notes-source-grid">${visibleSources.map((e) => `<a href="${esc(e.link)}" target="_blank" rel="noopener"><span>${e.imageFile ? imgTag(e.imageFile) : ''}</span><b>${esc(displayTitle(e))}</b><small>${esc(new URL(e.link).hostname.replace(/^www\./, ''))}</small></a>`).join('')}</div>${sourceLimit < articles.length ? `<button class="notes-more" id="notes-more">More sources <span>${articles.length - sourceLimit}</span></button>` : ''}</section>
+      <section><h2>Important sources</h2><div class="notes-source-grid">${manualSources}${visibleSources.map((e) => `<a href="${esc(e.link)}" target="_blank" rel="noopener"><span>${e.imageFile ? imgTag(e.imageFile) : ''}</span><b>${esc(displayTitle(e))}</b><small>${esc(new URL(e.link).hostname.replace(/^www\./, ''))}</small></a>`).join('')}</div>${sourceLimit < articles.length ? `<button class="notes-more" id="notes-more">More sources <span>${articles.length - sourceLimit}</span></button>` : ''}</section>
       <section><h2>Note from agent</h2><p class="notes-agent">${agentNote}</p></section>
       <section><div class="notes-section-head"><h2>Next steps for today</h2></div><div class="notes-tasks">
         ${nextSteps.map((step) => `<div><b>${esc(step)}</b><time>today</time></div>`).join('')}
       </div></section>
       <section><div class="notes-section-head"><h2>Manual notes</h2></div><form class="notes-composer" id="notes-composer"><textarea placeholder="Add your own note about this coverage…" aria-label="Add a manual note"></textarea><button aria-label="Add note" data-state="idle"><span class="submit-arrow">↑</span><span class="submit-spinner"></span><span class="submit-check">✓</span></button></form><div class="notes-activity" id="notes-activity">
-        ${manualNotes.map((note) => `<div class="activity-note"><span class="activity-icon">▣</span><b>${esc(note.text)}</b><time>${esc(note.date)}</time></div>`).join('') || '<p class="notes-empty">No manual notes yet.</p>'}
+        ${manualNotes.map((note) => `<div class="activity-note"><span class="activity-icon">▣</span><b>${esc(note.text)}${note.status ? `<small class="taste-status ${esc(note.status)}">${note.status === 'ready' ? 'Used for recommendations' : note.status === 'learning' ? `Learning your taste${note.progress ? ` · ${note.progress}%` : '…'}` : 'Saved as a note · recommendations unavailable'}</small>` : ''}</b><time>${esc(note.date)}</time></div>`).join('') || '<p class="notes-empty">No manual notes yet.</p>'}
       </div></section>
     </article>`;
     hydrate(view);
     const more = $('#notes-more', view);
     if (more) more.onclick = () => { ls.set(sourcesKey, sourceLimit + 6); renderDashTab(view); };
-    $('#notes-composer', view).onsubmit = (ev) => { ev.preventDefault(); const form = ev.currentTarget; const input = $('textarea', form); const button = $('button', form); const text = trim(input.value); if (!text || button.dataset.state !== 'idle') return; button.dataset.state = 'loading'; input.disabled = true; setTimeout(() => { manualNotes.unshift({ text, date: 'now' }); ls.set(notesKey, manualNotes); button.dataset.state = 'success'; setTimeout(() => renderDashTab(view), 420); }, 320); };
+    $('#notes-composer', view).onsubmit = (ev) => { ev.preventDefault(); const form = ev.currentTarget; const input = $('textarea', form); const button = $('button', form); const text = trim(input.value); if (!text || button.dataset.state !== 'idle') return; button.dataset.state = 'loading'; input.disabled = true; const note = { id: newId(), text, date: 'now', status: 'learning', progress: 0 }; manualNotes.unshift(note); ls.set(notesKey, manualNotes); personalizeNote(p, note); setTimeout(() => { button.dataset.state = 'success'; setTimeout(() => renderDashTab(view), 420); }, 320); };
   }
   new MutationObserver(() => { const f = $('iframe.dash-frame'); try { if (f) f.contentDocument.documentElement.dataset.theme = themeNow(); } catch { /* not loaded */ } })
     .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
