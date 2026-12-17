@@ -2331,7 +2331,7 @@
   const themeNow = () => document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   function renderDashTab(view) {
     const p = S.project;
-    const chronological = shown(p).filter((e) => e.link && !e.deleted).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+    const chronological = shown(p).filter((e) => !e.deleted).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
     const articles = rankForTaste(chronological, p);
     const top = articles.slice(0, 4);
     const sourcesKey = `notes-sources-visible:${S.source.key}:${p}`;
@@ -2356,7 +2356,7 @@
       sourceThought(top[0], 0, 'The strongest lead is'),
       top[1] ? sourceThought(top[1], 1, 'I’d also look at') : '',
       top[2] ? sourceThought(top[2], 2, 'For another useful angle, keep') : '',
-    ].filter(Boolean).join(' ') : 'Nothing useful has landed yet. New Exa results will appear here when the monitor finds them.';
+    ].filter(Boolean).join(' ') : 'This list is empty for now. Add a source or training example to get it started.';
     const guidance = {
       'Portfolios': 'Pay attention to how the work is explained, not only how the homepage looks.',
       'Models worth trying': 'Check whether the reported benchmark, code, and weights are available before deciding what to test.',
@@ -2367,7 +2367,7 @@
     const agentNote = top.length ? `I’d begin with <b>${esc(displayTitle(top[0]))}</b>. ${guidance}${articles.length > 3 ? ` The first three sources are enough for a quick read; the other ${articles.length - 3} are there when you want more depth.` : ''}` : 'I’m waiting for a strong source before recommending a next read.';
     const nextSteps = {
       'Portfolios': ['Choose one portfolio whose structure fits how you want to present your work', 'Save one interaction or layout detail worth borrowing', 'Write a sharper one-line description for one of your own projects'],
-      'Models worth trying': ['Choose one model you can realistically test today', 'Run it on one Living List or Exa task you already care about', 'Note whether its result is better, faster, or cheaper than your current model'],
+      'Models worth trying': ['Choose one model you can realistically test today', 'Run it on one research task you already care about', 'Note whether its result is better, faster, or cheaper than your current model'],
       'Cool companies': ['Choose the company whose product direction feels most exciting', 'Read the strongest primary source about what they are building', 'Write down the person you would most want to talk to there'],
       'People to follow': ['Follow one person sharing concrete growth, product, or founder lessons', 'Save the post with the most useful experiment or metric', 'Turn that lesson into one small thing to try this week'],
       'Berkeley food reviews': ['Pick the place that best fits what you feel like eating today', 'Check the dish people consistently recommend and its price', 'Save one backup nearby in case the wait is long'],
@@ -2386,7 +2386,13 @@
     view.innerHTML = listTabsHTML() + `<article class="editorial-notes">
       <header class="notes-title"><span class="notes-logo">${imgTag(coverFile(p))}</span><h1>${esc(p)}</h1></header>
       <section><h2>Overview</h2><p class="notes-overview">${overview}</p></section>
-      <section><h2>Important sources</h2><div class="notes-source-grid">${manualSources}${visibleSources.map((e) => `<a href="${esc(e.link)}" target="_blank" rel="noopener"><span>${e.imageFile ? imgTag(e.imageFile) : ''}</span><b>${esc(displayTitle(e))}</b><small>${esc(new URL(e.link).hostname.replace(/^www\./, ''))}</small></a>`).join('')}</div>${sourceLimit < articles.length ? `<button class="notes-more" id="notes-more">More sources <span>${articles.length - sourceLimit}</span></button>` : ''}</section>
+      <section><h2>Important sources</h2><div class="notes-source-grid">${manualSources}${visibleSources.map((e) => {
+        const url = linkOf(e);
+        const open = url ? `<a href="${esc(url)}" target="_blank" rel="noopener">` : '<div class="manual-source-card">';
+        const close = url ? '</a>' : '</div>';
+        const meta = url ? hostOf(url) : (e.tab || e.sourceApp || 'Saved item');
+        return `${open}<span>${e.imageFile ? imgTag(e.imageFile) : ''}</span><b>${esc(displayTitle(e))}</b><small>${esc(meta)}</small>${close}`;
+      }).join('')}</div>${sourceLimit < articles.length ? `<button class="notes-more" id="notes-more">More sources <span>${articles.length - sourceLimit}</span></button>` : ''}</section>
       <section><h2>Note from agent</h2><p class="notes-agent">${agentNote}</p></section>
       <section><div class="notes-section-head"><h2>Next steps for today</h2></div><div class="notes-tasks">
         ${nextSteps.map((step) => `<div><b>${esc(step)}</b><time>today</time></div>`).join('')}

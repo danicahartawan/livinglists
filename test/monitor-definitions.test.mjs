@@ -175,6 +175,14 @@ test('manual notes are rendered first as Important source cards', () => {
   assert.match(notes, /Train your list/);
 });
 
+test('notes summarize saved list items even when they do not have URLs', () => {
+  const app = readFileSync('js/app.js', 'utf8');
+  const notes = app.slice(app.indexOf('function renderDashTab'), app.indexOf('new MutationObserver'));
+  assert.match(notes, /shown\(p\)\.filter\(\(e\) => !e\.deleted\)/);
+  assert.match(notes, /const url = linkOf\(e\)/);
+  assert.doesNotMatch(notes, /New Exa results will appear here/);
+});
+
 test('demo uses the curated companies and model discoveries without inline citation badges', () => {
   const entries = JSON.parse(readFileSync('demo/entries.json', 'utf8'));
   const app = readFileSync('js/app.js', 'utf8');
