@@ -2365,13 +2365,6 @@
       'Berkeley food reviews': 'Use the dish-level details, price, and atmosphere to decide whether the place fits what you want.',
     }[p] || 'Start with the strongest source, verify its evidence, and save only what changes your understanding.';
     const agentNote = top.length ? `I’d begin with <b>${esc(displayTitle(top[0]))}</b>. ${guidance}${articles.length > 3 ? ` The first three sources are enough for a quick read; the other ${articles.length - 3} are there when you want more depth.` : ''}` : 'I’m waiting for a strong source before recommending a next read.';
-    const nextSteps = {
-      'Portfolios': ['Choose one portfolio whose structure fits how you want to present your work', 'Save one interaction or layout detail worth borrowing', 'Write a sharper one-line description for one of your own projects'],
-      'Models worth trying': ['Choose one model you can realistically test today', 'Run it on one research task you already care about', 'Note whether its result is better, faster, or cheaper than your current model'],
-      'Cool companies': ['Choose the company whose product direction feels most exciting', 'Read the strongest primary source about what they are building', 'Write down the person you would most want to talk to there'],
-      'People to follow': ['Follow one person sharing concrete growth, product, or founder lessons', 'Save the post with the most useful experiment or metric', 'Turn that lesson into one small thing to try this week'],
-      'Berkeley food reviews': ['Pick the place that best fits what you feel like eating today', 'Check the dish people consistently recommend and its price', 'Save one backup nearby in case the wait is long'],
-    }[p] || ['Open the source that feels most useful to you', 'Write down why it matters for what you are building', 'Choose one small action you can finish today'];
     const notesKey = captureTasteContext(p).notesKey;
     const manualNotes = ls.get(notesKey, []);
     const manualSources = manualNotes.map((note) => {
@@ -2394,9 +2387,6 @@
         return `${open}<span>${e.imageFile ? imgTag(e.imageFile) : ''}</span><b>${esc(displayTitle(e))}</b><small>${esc(meta)}</small>${close}`;
       }).join('')}</div>${sourceLimit < articles.length ? `<button class="notes-more" id="notes-more">More sources <span>${articles.length - sourceLimit}</span></button>` : ''}</section>
       <section><h2>Note from agent</h2><p class="notes-agent">${agentNote}</p></section>
-      <section><div class="notes-section-head"><h2>Next steps for today</h2></div><div class="notes-tasks">
-        ${nextSteps.map((step) => `<div><b>${esc(step)}</b><time>today</time></div>`).join('')}
-      </div></section>
       <section><div class="notes-section-head"><h2>Train your list</h2></div><form class="notes-composer" id="notes-composer"><textarea placeholder="Add an example, observation, or URL that belongs in this list…" aria-label="Train your list"></textarea><button aria-label="Add training example" data-state="idle"><span class="submit-arrow">↑</span><span class="submit-spinner"></span><span class="submit-check">✓</span></button></form><div class="notes-activity" id="notes-activity">
         ${manualNotes.map((note) => `<div class="activity-note"><span class="activity-icon">▣</span><b>${esc(note.text)}${note.status ? `<small class="taste-status ${esc(note.status)}">${note.status === 'ready' ? 'Used for recommendations' : note.status === 'learning' ? `Learning your taste${note.progress ? ` · ${note.progress}%` : '…'}` : 'Saved as an example · recommendations unavailable'}</small>` : ''}</b><time>${esc(note.date)}</time></div>`).join('') || '<p class="notes-empty">No training examples yet.</p>'}
       </div></section>

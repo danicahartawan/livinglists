@@ -181,6 +181,7 @@ test('notes summarize saved list items even when they do not have URLs', () => {
   assert.match(notes, /shown\(p\)\.filter\(\(e\) => !e\.deleted\)/);
   assert.match(notes, /const url = linkOf\(e\)/);
   assert.doesNotMatch(notes, /New Exa results will appear here/);
+  assert.doesNotMatch(notes, /Next steps for today|nextSteps/);
 });
 
 test('demo uses the curated companies and model discoveries without inline citation badges', () => {
