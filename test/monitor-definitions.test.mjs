@@ -78,11 +78,11 @@ test('timeline entries use monitor highlights as their rationale', () => {
 });
 
 test('product branding is Living List without the Exa prefix', () => {
-  for (const file of ['margin.html', 'js/app.js', 'dash/dashboard.js', '404.html', 'README.md']) {
+  for (const file of ['index.html', 'js/app.js', 'dash/dashboard.js', '404.html', 'README.md']) {
     const source = readFileSync(file, 'utf8');
     assert.doesNotMatch(source, /Exa Living Lists/);
   }
-  assert.match(readFileSync('margin.html', 'utf8'), /<title>Living List<\/title>/);
+  assert.match(readFileSync('index.html', 'utf8'), /<title>Living List<\/title>/);
 });
 
 test('manual notes teach a list through a list-scoped taste record', () => {
@@ -189,18 +189,17 @@ test('demo uses the curated companies and model discoveries without inline citat
 
 test('handoff language is Codex-specific and overview details are bounded', () => {
   const app = readFileSync('js/app.js', 'utf8');
-  const html = readFileSync('margin.html', 'utf8');
+  const html = readFileSync('index.html', 'utf8');
   assert.match(html, /Pass to Codex/);
   assert.doesNotMatch(html, />Hand off</);
   assert.match(app, /detail\.length > 220/);
   assert.match(app, /Posted on/);
 });
 
-test('the app canonicalizes legacy margin URLs to the site root', () => {
-  const html = readFileSync('margin.html', 'utf8');
+test('the app is served exclusively from the site root', () => {
   const serve = readFileSync('serve.json', 'utf8');
   const notFound = readFileSync('404.html', 'utf8');
-  assert.match(html, /history\.replaceState\(null, '', '\/'\)/);
   assert.match(serve, /"destination": "\/index\.html"/);
+  assert.doesNotMatch(serve, /margin\.html/);
   assert.doesNotMatch(notFound, /href="\/margin/);
 });

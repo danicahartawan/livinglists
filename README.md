@@ -34,7 +34,7 @@ EXA_API_KEY=your-key
 
 ## What's where
 
-- `margin.html`, `style.css`, `js/app.js`: the app (timeline, focus view,
+- `index.html`, `style.css`, `js/app.js`: the app (timeline, focus view,
   Share, the New list chat, live monitor states).
 - `js/store.js`, `js/zip.js`: archive reading/writing and hand-off zip.
 - `demo/`: the demo archive (entries, headlines, card images).
