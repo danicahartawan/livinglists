@@ -95,12 +95,14 @@
     get thinkingStates() { return ls.get('thinking-states', true); }, set thinkingStates(v) { ls.set('thinking-states', Boolean(v)); },
   };
 
-  function toast(msg) {
+  function toast(msg, action = null) {
     const t = $('#toast');
     t.textContent = msg;
     t.hidden = false;
+    t.style.cursor = action ? 'pointer' : '';
+    t.onclick = action ? () => { t.onclick = null; action(); t.hidden = true; } : null;
     clearTimeout(toast.timer);
-    toast.timer = setTimeout(() => { t.hidden = true; }, 2600);
+    toast.timer = setTimeout(() => { t.hidden = true; t.onclick = null; }, action ? 6000 : 2600);
   }
 
   let saveTimer = null;
@@ -164,7 +166,7 @@
     return [...pinned, ...[...set].filter((p) => !LIST_DEFS[p]).sort((a, b) => (last[b] || '').localeCompare(last[a] || ''))];
   }
   const projectEntries = (p = S.project) => S.entries.filter((e) => e.project === p);
-  const shown = (p = S.project) => projectEntries(p).filter((e) => !isAutomatic(e) && !isChineseEntry(e));
+  const shown = (p = S.project) => projectEntries(p).filter((e) => !e.dismissed && !isAutomatic(e) && !isChineseEntry(e));
 
   async function showWelcome() {
     $('#app').hidden = true;
@@ -537,6 +539,7 @@
   function visible() {
     const q = S.q.toLowerCase().split(/\s+/).filter(Boolean);
     return projectEntries()
+      .filter((e) => !e.dismissed)
       .filter((e) => S.showAuto || !isAutomatic(e))
       .filter((e) => !S.onlyFav || e.favorite)
       .filter((e) => { if (!q.length) return true; const t = searchText(e); return q.every((w) => t.includes(w)); })
@@ -1123,6 +1126,7 @@
             ${file ? `<span class="tool" data-download title="Download">${icon('download')}</span>` : ''}
             ${imgFile && e.kind !== 'recording' ? `<span class="tool" data-studio title="Export studio">${icon('pencil')}</span>` : ''}
             <span class="tool" data-fav title="Star">${icon(e.favorite ? 'starOn' : 'star')}</span>
+            <span class="tool" data-dismiss title="Dismiss">${icon('close')}</span>
             ${e.original?.image ? `<span class="tool" data-revert title="Back to the original">${icon('revert')}</span>` : ''}
             <span class="tool" data-delete title="Delete">${icon('trash')}</span>
           </div>
@@ -1147,7 +1151,22 @@
       });
     }
     $('[data-close]', overlay).onclick = closeOverlay;
-    $('[data-fav]', overlay).onclick = () => { e.favorite = !e.favorite; if (!e.favorite) delete e.favorite; save(); openFocus(id, frameIndex); };
+    $('[data-fav]', overlay).onclick = () => { e.favorite = !e.favorite; if (!e.favorite) delete e.favorite; save(); applyTasteAction('star', e, Boolean(e.favorite)); openFocus(id, frameIndex); };
+    $('[data-dismiss]', overlay).onclick = () => {
+      const index = S.focusList.indexOf(id);
+      e.dismissed = true;
+      S.focusList = S.focusList.filter((itemId) => itemId !== id);
+      save();
+      applyTasteAction('dismiss', e, true);
+      const next = S.focusList[index] || S.focusList[index - 1];
+      if (next) openFocus(next); else { closeOverlay(); renderAll(); }
+      toast('Dismissed · click to undo', () => {
+        delete e.dismissed;
+        save();
+        applyTasteAction('dismiss', e, false);
+        renderAll();
+      });
+    };
     for (const b of $$('[data-nav]', overlay)) b.onclick = () => nav(+b.dataset.nav);
     for (const b of $$('[data-frame]', overlay)) b.onclick = () => openFocus(id, +b.dataset.frame);
     $('[data-studio]', overlay)?.addEventListener('click', () => openStudio(id, imgFile));
@@ -1271,7 +1290,7 @@
       e.link = trim(url.split('\n')[0]);
       e.title = e.link.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
       e.sourceApp = 'Browser';
-      S.entries.push(e); save(); renderAll(); openFocus(e.id);
+      S.entries.push(e); save(); applyTasteAction('add-url', e); renderAll(); openFocus(e.id);
     }
   });
   function guessKind(f) {
@@ -1323,6 +1342,7 @@
           } else if (r.kind === 'link') e.link = ((await r.f.text()).match(/https?:\/\/[^\s<"]+/) || [''])[0];
           else if (r.kind === 'note') e.body = await r.f.text();
           S.entries.push(e);
+          if (e.kind === 'link' && e.link) applyTasteAction('add-url', e);
           n++;
         } catch (err) { toast(`Could not add ${r.f.name}: ${err.message}`); }
       }
@@ -1604,10 +1624,10 @@
   });
   async function tasteModule() {
     if (!TASTE.module) {
-      const [profile, model, feedback] = await Promise.all([
-        import('./taste-profile.mjs'), import('./taste-model.mjs'), import('./taste-feedback.mjs'),
+      const [profile, model, feedback, actions] = await Promise.all([
+        import('./taste-profile.mjs'), import('./taste-model.mjs'), import('./taste-feedback.mjs'), import('./taste-actions.mjs'),
       ]);
-      TASTE.module = { ...profile, ...model, ...feedback };
+      TASTE.module = { ...profile, ...model, ...feedback, ...actions };
     }
     return TASTE.module;
   }
@@ -1639,7 +1659,7 @@
     const context = captureTasteContext(p);
     const record = TASTE.records.get(tasteKey(p, context));
     if (!record || !Object.keys(record.examples || {}).length || !TASTE.module) return items;
-    return TASTE.module.rankByModel(items, record.model, (item) => record.entries[item.id]);
+    return TASTE.module.rankWithTaste(items, record, (item) => record.entries[item.id]);
   }
   function tasteEntryText(entry) {
     return [displayTitle(entry), entry.rationale, entry.body, entry.ai && entry.ai.visibleText, entry.link]
@@ -1711,6 +1731,23 @@
       TASTE.records.set(key, updated);
       return updated;
     });
+  }
+  async function applyTasteAction(action, entry, active = true) {
+    try {
+      const taste = await tasteModule();
+      const feedback = taste.actionFeedback(action, entry, active);
+      if (feedback.mode === 'none') return;
+      if (feedback.mode === 'remove') await forgetSignal(entry.project, feedback.exampleId);
+      else await (feedback.label ? learnPositive : learnNegative)(entry.project, {
+        id: feedback.exampleId,
+        entryId: entry.id,
+        text: tasteEntryText(entry),
+        kind: feedback.kind,
+        publicText: [displayTitle(entry), entry.link].filter(Boolean).join(' — '),
+        url: entry.link || '',
+      });
+      if (S.project === entry.project && S.screen === 'project') renderView();
+    } catch { /* the action still succeeds when personalization is unavailable */ }
   }
   async function personalizeNote(p, note) {
     const context = captureTasteContext(p);

@@ -47,3 +47,15 @@ test('rankByTaste leaves input order alone when no profile is available', () => 
   const items = [{ id: 'one' }, { id: 'two' }];
   assert.deepEqual(rankByTaste(items, null, () => null), items);
 });
+
+test('timeline personalization never changes the date-group boundary', () => {
+  const groups = [
+    [{ id: 'day-one-low', vector: [-1, 0] }, { id: 'day-one-high', vector: [1, 0] }],
+    [{ id: 'day-two', vector: [0, 1] }],
+  ];
+  const rankedGroups = groups.map((items) => rankByTaste(items, [1, 0], (item) => item.vector));
+  assert.deepEqual(rankedGroups.map((items) => items.map((item) => item.id)), [
+    ['day-one-high', 'day-one-low'],
+    ['day-two'],
+  ]);
+});

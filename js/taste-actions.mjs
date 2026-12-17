@@ -1,0 +1,32 @@
+import { averageNormalized, cosine } from './taste-profile.mjs';
+import { scoreModel } from './taste-model.mjs';
+
+export function actionFeedback(action, entry, active = true) {
+  if (!entry?.id || action === 'open') return { mode: 'none' };
+  const exampleId = `entry:${entry.id}`;
+  if (action === 'add-url') return { mode: 'upsert', exampleId, label: 1, kind: 'added-url' };
+  if (action === 'star') return active
+    ? { mode: 'upsert', exampleId, label: 1, kind: 'star' }
+    : { mode: 'remove', exampleId };
+  if (action === 'dismiss') return active
+    ? { mode: 'upsert', exampleId, label: 0, kind: 'dismiss' }
+    : { mode: 'remove', exampleId };
+  return { mode: 'none' };
+}
+
+export function scoreTaste(record, vector) {
+  const examples = Object.values(record?.examples || {});
+  const labels = new Set(examples.map((example) => example.label));
+  if (labels.has(0) && labels.has(1)) return scoreModel(record.model, vector);
+  const positives = examples.filter((example) => example.label === 1).map((example) => example.vector);
+  const profile = averageNormalized(positives);
+  const similarity = profile && cosine(profile, vector);
+  return similarity === null || similarity === undefined ? null : (similarity + 1) / 2;
+}
+
+export function rankWithTaste(items, record, vectorOf) {
+  return [...items]
+    .map((item, index) => ({ item, index, score: scoreTaste(record, vectorOf(item)) }))
+    .sort((a, b) => (b.score ?? -Infinity) - (a.score ?? -Infinity) || a.index - b.index)
+    .map(({ item }) => item);
+}
