@@ -508,6 +508,11 @@ textarea.input { height: auto; min-height: 56px; padding: 6px 10px; resize: vert
 .adj-screen { padding-top: 16px; max-width: 760px; margin: 0 40px; }
 .adj-card { gap: 6px; }
 .adj-card .nl-row { grid-template-columns: 92px 1fr; }
+.taste-card { margin-top: 12px; }
+.taste-card p { margin: 8px 0 4px; color: var(--ink3); font-size: 12px; line-height: 1.5; }
+.taste-actions { display: flex; gap: 8px; margin-top: 8px; }
+.taste-personalized { color: var(--green, #287a43); }
+.taste-unavailable { color: var(--red); }
 .adj-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
 .adj-head b { font-weight: 500; font-size: 14px; }
 .adj-st { font: 11px var(--mono); color: var(--ink3); display: inline-flex; align-items: center; gap: 6px; }

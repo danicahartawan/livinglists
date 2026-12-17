@@ -49,7 +49,8 @@ EXA_API_KEY=your-key
 ## Using the lists
 
 - Each list has three tabs: **Timeline**, **Notes** (the editable dashboard-style view: click text to type, × to hide, ★ to pin, notes & to-dos) and **Settings** (chat to change the monitor: “run every 6 hours”, “exclude github”, “get 25 results”).
-- Manual notes also teach their list what to prioritize. On first use, the browser downloads and caches a quantized MiniLM model; the note and learned profile stay local. Pasted URLs are enriched through Exa Contents when an Exa key is connected, and future finds are reordered within their timeline period by semantic similarity.
+- Every list has its own **385-parameter taste model**: 384 weights over a fixed MiniLM text embedding plus one bias. Adding a URL, writing a manual note, or starring an item is positive training data; dismissing an item is negative training data; opening a link is neutral. Training, weights, and dismissals stay in the browser. The model reorders finds only within their timeline period, and its learning can be reset from the list's Settings tab.
+- On first use, the browser downloads and caches the fixed quantized MiniLM encoder. Pasted URLs in manual notes are enriched through Exa Contents when an Exa key is connected. Once a list has public positive examples, a refresh can run one supplemental Exa search guided by their public titles and URLs; raw weights, negative examples, and private note text are never sent. Automatic personalized discovery is limited to once per list per day.
 - Click a card to open its page; ⌥-click (or the **i** on hover) for details.
 - ⌘/⇧-click to select, drag to move items between lists.
 - Each day shows two GitHub projects; the rest fold into a "+N more on GitHub" tile.

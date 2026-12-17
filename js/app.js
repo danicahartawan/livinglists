@@ -75,7 +75,7 @@
     scale: 0, mapStep: 2, q: '', showAuto: false, onlyFav: false,
     selection: new Set(), focusList: [], chat: [],
   };
-  const TASTE = { module: null, records: new Map(), loading: new Map(), jobs: new Map() };
+  const TASTE = { module: null, records: new Map(), loading: new Map(), jobs: new Map(), errors: new Map() };
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1648,10 +1648,11 @@
       const taste = await tasteModule();
       const record = taste.migrateTasteRecord(saved, ls.get(context.notesKey, []));
       if (JSON.stringify(saved || null) !== JSON.stringify(record)) await Store.kvSet(key, record);
+      TASTE.errors.delete(key);
       TASTE.records.set(key, record);
       if (S.source === context.source && S.project === p && S.screen === 'project') renderView();
       return record;
-    }).finally(() => TASTE.loading.delete(key));
+    }).catch((error) => { TASTE.errors.set(key, error); throw error; }).finally(() => TASTE.loading.delete(key));
     TASTE.loading.set(key, loading);
     return loading;
   }
@@ -1828,6 +1829,19 @@
       TASTE.records.set(key, updated);
     });
     return count;
+  }
+
+  async function resetTaste(project) {
+    const context = captureTasteContext(project);
+    const taste = await tasteModule();
+    const key = tasteKey(project, context);
+    const record = TASTE.records.get(key) || emptyTaste();
+    const dimension = record.model?.weights?.length || 384;
+    const reset = taste.resetTasteRecord(record, dimension);
+    await Store.kvSet(key, reset);
+    TASTE.errors.delete(key);
+    TASTE.records.set(key, reset);
+    renderView();
   }
 
   /* Pull a list's monitor runs into the list. */
@@ -2639,6 +2653,9 @@
   }
   function renderSettingsTab(view) {
     const p = S.project, a = adjOf(p), cur = adjCurrent(p), id = listMon(p);
+    const tasteContext = captureTasteContext(p), tasteRecordId = tasteKey(p, tasteContext);
+    const tasteRecord = TASTE.records.get(tasteRecordId), tasteError = TASTE.errors.get(tasteRecordId);
+    const tasteState = TASTE.module?.tasteStatus(tasteRecord, tasteError) || { label: 'Learning', detail: 'Loading local model…', exampleCount: 0, parameterCount: 385 };
     if (!a.loaded) adjLoad(p);
     if (!a.log.length) a.log.push({ me: false, t: `Ask me to change how “${p}” is tracked, like “run every 6 hours” or “exclude github”. I’ll show you the change before applying it.` });
     const row = (k, v, cls = '') => `<div class="nl-row"><span>${esc(k)}</span><b class="${cls}">${esc(v)}</b></div>`;
@@ -2654,11 +2671,18 @@
       ${row('Monitor', id ? `${cur.name} · ${id}` : 'Not turned on yet', 'mono-s')}
       ${a.err ? `<div class="adj-err">Couldn’t read the monitor: ${esc(a.err)}</div>` : ''}
       ${!settings.exaKey && id ? '<div class="adj-err">Add your Exa key in Settings to read and change the monitor.</div>' : ''}</div>`;
+    const tasteCard = `<div class="nl-plan adj-card taste-card">
+      <div class="adj-head"><b>Taste model</b><span class="adj-st taste-${tasteState.label.toLowerCase()}">${esc(tasteState.label)}</span></div>
+      ${row('Model', `${tasteState.parameterCount} parameters`)}
+      ${row('Training data', tasteState.detail)}
+      <p>Your actions train this list’s tiny model in this browser. Weights and dismissals stay local; only public titles and URLs from things you liked may guide an Exa discovery search.</p>
+      <div class="taste-actions"><button class="btn" data-taste-discover ${!settings.exaKey || !tasteState.exampleCount ? 'disabled' : ''}>Discover now</button><button class="btn" data-taste-reset ${!tasteState.exampleCount ? 'disabled' : ''}>Reset learning</button></div>
+    </div>`;
     const pend = a.pending;
     const diff = pend ? `<div class="nl-plan adj-diff">${pend.changes.map((c) => c.kind === 'action' ? `<div class="nl-row"><span>${esc(c.label)}</span><b>${esc(c.to)}</b></div>` : `<div class="nl-row"><span>${esc(c.label)}</span><b><s>${esc(c.from)}</s> → <ins>${esc(c.to)}</ins>${c.kind === 'local' ? ' <i class="dim">(this app only)</i>' : ''}</b></div>`).join('')}
       <div class="nl-acts"><button class="btn ink" data-adj="apply" ${a.busy ? 'disabled' : ''}>${a.busy ? 'Applying…' : 'Apply'}</button><button class="btn" data-adj="cancel" ${a.busy ? 'disabled' : ''}>Cancel</button></div></div>` : '';
     const lastPlan = a.log.map((m) => !!m.plan).lastIndexOf(true);
-    view.innerHTML = listTabsHTML() + `<div class="nl-screen adj-screen">${card}
+    view.innerHTML = listTabsHTML() + `<div class="nl-screen adj-screen">${card}${tasteCard}
       <div class="nl-thread" id="adj-thread">${a.log.map((m, i) => `<div class="bubble ${m.me ? 'me' : ''} ${m.err ? 'err' : ''} ${m.ok ? 'ok' : ''}">${esc(m.t)}</div>${m.plan && i === lastPlan && pend ? diff : ''}`).join('')}</div>
       <div class="nl-chips">${ADJ_EXAMPLES.map((c) => `<button class="chip" data-chip="${esc(c)}">${esc(c)}</button>`).join('')}</div>
       <form class="nl-form" id="adj-form"><input class="input" id="adj-in" autocomplete="off" placeholder="Tell me what to change…" ${a.busy ? 'disabled' : ''}><button class="btn" ${a.busy ? 'disabled' : ''}>Send</button></form></div>`;
@@ -2667,6 +2691,17 @@
     $('#adj-form', view).onsubmit = (ev) => { ev.preventDefault(); const v = $('#adj-in').value; adjSend(p, v); setTimeout(() => $('#adj-in')?.focus(), 0); };
     $('[data-adj="apply"]', view)?.addEventListener('click', () => adjApply(p));
     $('[data-adj="cancel"]', view)?.addEventListener('click', () => { a.pending = null; a.log.push({ me: false, t: 'Okay, nothing changed.' }); renderView(); });
+    $('[data-taste-discover]', view)?.addEventListener('click', async (ev) => {
+      ev.currentTarget.disabled = true;
+      ev.currentTarget.textContent = 'Discovering…';
+      try { const n = await runTasteDiscovery(p, true); toast(n ? `Found ${n} new for your taste` : 'No new matches this time'); }
+      catch (error) { toast(error.message || 'Personalized discovery failed'); }
+      renderView();
+    });
+    $('[data-taste-reset]', view)?.addEventListener('click', async () => {
+      if (!window.confirm('Reset this list’s learned taste? Your notes and saved items will stay.')) return;
+      try { await resetTaste(p); toast('Taste model reset'); } catch (error) { toast(error.message || 'Could not reset taste model'); }
+    });
     if (!a.busy) setTimeout(() => $('#adj-in')?.focus(), 0);
   }
 

@@ -1,5 +1,6 @@
 import { averageNormalized, cosine } from './taste-profile.mjs';
 import { scoreModel } from './taste-model.mjs';
+import { emptyFeedbackRecord } from './taste-feedback.mjs';
 
 export function actionFeedback(action, entry, active = true) {
   if (!entry?.id || action === 'open') return { mode: 'none' };
@@ -29,4 +30,22 @@ export function rankWithTaste(items, record, vectorOf) {
     .map((item, index) => ({ item, index, score: scoreTaste(record, vectorOf(item)) }))
     .sort((a, b) => (b.score ?? -Infinity) - (a.score ?? -Infinity) || a.index - b.index)
     .map(({ item }) => item);
+}
+
+export function tasteStatus(record, error = null) {
+  if (!record || error) return {
+    label: 'Unavailable', detail: error?.message || 'Personalization storage is unavailable.', exampleCount: 0, parameterCount: 385,
+  };
+  const exampleCount = Object.keys(record.examples || {}).length;
+  const parameterCount = (record.model?.weights?.length || 384) + 1;
+  return {
+    label: record.trainedAt && exampleCount ? 'Personalized' : 'Learning',
+    detail: exampleCount ? `${exampleCount} training example${exampleCount === 1 ? '' : 's'}` : 'No training examples yet',
+    exampleCount,
+    parameterCount,
+  };
+}
+
+export function resetTasteRecord(_record, dimension = 384) {
+  return emptyFeedbackRecord(dimension);
 }
