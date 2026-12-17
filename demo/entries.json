@@ -57,7 +57,8 @@
    ],
    "seen": "AI infrastructure that helps European companies deploy models on the right GPU systems.",
    "visibleText": "Lyceum"
-  }
+  },
+  "imageFile": "official-lyceum.png"
  },
  {
   "id": "CURATED-COMPANY-03",
@@ -117,7 +118,8 @@
    ],
    "seen": "AI agents for manufacturers and distributors, built directly alongside customers.",
    "visibleText": "Modern Industrials"
-  }
+  },
+  "imageFile": "official-modern-industrials.png"
  },
  {
   "id": "CURATED-COMPANY-05",
@@ -147,7 +149,8 @@
    ],
    "seen": "Proactive AI agents designed for enterprise knowledge workers.",
    "visibleText": "Eragon"
-  }
+  },
+  "imageFile": "official-eragon.png"
  },
  {
   "id": "CURATED-COMPANY-06",
@@ -177,7 +180,8 @@
    ],
    "seen": "Detection tools for AI-generated text, images, and video.",
    "visibleText": "Pangram"
-  }
+  },
+  "imageFile": "official-pangram.png"
  },
  {
   "id": "CURATED-COMPANY-07",
@@ -207,7 +211,8 @@
    ],
    "seen": "A personal AI that works across email, calendars, documents, and Slack.",
    "visibleText": "Town"
-  }
+  },
+  "imageFile": "official-town.png"
  },
  {
   "id": "CURATED-COMPANY-08",
@@ -267,7 +272,8 @@
    ],
    "seen": "Agentic software that helps construction professionals discover, specify, and procure building materials.",
    "visibleText": "Parspec"
-  }
+  },
+  "imageFile": "official-parspec.png"
  },
  {
   "id": "CURATED-COMPANY-10",
@@ -327,7 +333,8 @@
    ],
    "seen": "AI evaluation infrastructure from the creators of Terminal-Bench and Harbor.",
    "visibleText": "Manifest"
-  }
+  },
+  "imageFile": "official-manifest.png"
  },
  {
   "id": "CURATED-COMPANY-12",
@@ -357,7 +364,8 @@
    ],
    "seen": "Lets nontechnical teams build and operate their own business software.",
    "visibleText": "Hercules"
-  }
+  },
+  "imageFile": "official-hercules.png"
  },
  {
   "id": "CURATED-COMPANY-13",
@@ -417,7 +425,8 @@
    ],
    "seen": "Developer documentation infrastructure for humans and AI agents.",
    "visibleText": "Mintlify"
-  }
+  },
+  "imageFile": "official-mintlify.png"
  },
  {
   "id": "CURATED-COMPANY-15",
@@ -447,7 +456,8 @@
    ],
    "seen": "AI that automates healthcare referrals and administrative paperwork.",
    "visibleText": "Tennr"
-  }
+  },
+  "imageFile": "official-tennr.png"
  },
  {
   "id": "CURATED-COMPANY-16",
@@ -507,7 +517,8 @@
    ],
    "seen": "Speech synthesis models as small as 4.5M parameters, with browser CPU, WebGPU, Core ML, Qualcomm NPU, Python, Rust, and C support.",
    "visibleText": "Phonon 0.9"
-  }
+  },
+  "imageFile": "official-phonon.png"
  },
  {
   "id": "CURATED-MODEL-02",
@@ -537,7 +548,8 @@
    ],
    "seen": "A full-duplex conversation runtime improving first-word timing, excessive silence, and turn-taking behavior.",
    "visibleText": "Sophon-Realtime 2.0.3"
-  }
+  },
+  "imageFile": "official-sophon.png"
  },
  {
   "id": "CURATED-MODEL-03",
@@ -567,7 +579,8 @@
    ],
    "seen": "Adds local speech-recognition training, PPO integration, persistent speaker identity, SmolVLA support, and better memory management on Apple Silicon.",
    "visibleText": "MLX-VLM 0.8.5"
-  }
+  },
+  "imageFile": "official-mlx-vlm.png"
  },
  {
   "id": "CURATED-MODEL-04",
@@ -597,7 +610,8 @@
    ],
    "seen": "Real-time multimodal inference infrastructure with native speech recognition, speculative decoding, batching, mobile streaming, and voice evaluation.",
    "visibleText": "SGLang-Omni 0.3.0"
-  }
+  },
+  "imageFile": "official-sglang-omni.png"
  },
  {
   "id": "CURATED-MODEL-05",
@@ -627,7 +641,8 @@
    ],
    "seen": "Local transcription behind an OpenAI-compatible endpoint, with faster supported speech-model inference on Macs.",
    "visibleText": "FluidVoice 1.6.15"
-  }
+  },
+  "imageFile": "official-fluidvoice.png"
  },
  {
   "id": "CURATED-MODEL-06",
@@ -657,7 +672,8 @@
    ],
    "seen": "An open-weight streaming model for acknowledgments, interruptions, incomplete thoughts, background speakers, and conversational turn-taking.",
    "visibleText": "Fish Audio ATD"
-  }
+  },
+  "imageFile": "official-fish-atd.png"
  },
  {
   "id": "CURATED-MODEL-07",
@@ -687,7 +703,8 @@
    ],
    "seen": "Typed decision guardrails that inspect incoming speech, outgoing sentences, and completed turns to block, redirect, or invoke tools.",
    "visibleText": "LiveKit DecisionGuardrail"
-  }
+  },
+  "imageFile": "official-livekit.png"
  },
  {
   "id": "CURATED-MODEL-08",
@@ -717,7 +734,8 @@
    ],
    "seen": "A speech-native reasoning model that can respond and invoke tools directly from acoustic input without a transcription-first pipeline.",
    "visibleText": "Fish Audio Realtime1-Mini"
-  }
+  },
+  "imageFile": "official-fish-realtime.png"
  },
  {
   "id": "CURATED-MODEL-09",
@@ -747,7 +765,8 @@
    ],
    "seen": "Personalized offline dictation with a small private correction layer that learns recurring edits and vocabulary.",
    "visibleText": "Chime 0.41.1"
-  }
+  },
+  "imageFile": "official-chime.png"
  },
  {
   "id": "CURATED-MODEL-10",
@@ -777,7 +796,8 @@
    ],
    "seen": "Local audio processing with pause-aligned segmentation, speaker diarization, long-recording support, and persistent speaker corrections.",
    "visibleText": "OpenWhispr 1.12.7"
-  }
+  },
+  "imageFile": "official-openwhispr.png"
  },
  {
   "id": "EXA-P-01",

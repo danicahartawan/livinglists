@@ -290,7 +290,7 @@
       parts.push(S.screen === 'project' ? `<span class="here">${esc(S.project)}</span>` : `<a data-go="project">${esc(S.project)}</a>`);
     }
     if (S.screen === 'newlist') { c.innerHTML = '<a data-go="home">Lists</a><span class="sep">/</span><span class="here">New list</span>'; for (const a of $$('[data-go]', c)) a.onclick = () => go(a.dataset.go); return; }
-    if (S.screen === 'handoff') parts.push('<span class="sep">/</span><span class="here">Hand off</span>');
+    if (S.screen === 'handoff') parts.push('<span class="sep">/</span><span class="here">Pass to Codex</span>');
     c.innerHTML = parts.join('');
     for (const a of $$('[data-go]', c)) a.onclick = () => go(a.dataset.go);
   }
@@ -1044,7 +1044,7 @@
           { name: 'moments.json', data: Store.pretty(list) },
         );
         const safe = S.project.replace(/[\/:\\?%*|"<>]/g, '-');
-        await download(Zip.build(files.map((f) => ({ ...f, name: `${safe}/${f.name}` }))), `${safe} hand off.zip`);
+        await download(Zip.build(files.map((f) => ({ ...f, name: `${safe}/${f.name}` }))), `${safe} for Codex.zip`);
         ls.set(handoffKey(), Store.isoDate(new Date()));
       } finally { renderView(); }
     };
@@ -2337,7 +2337,16 @@
     const sourcesKey = `notes-sources-visible:${S.source.key}:${p}`;
     const sourceLimit = Math.max(6, Number(ls.get(sourcesKey, 6)) || 6);
     const visibleSources = articles.slice(0, sourceLimit);
-    const detailOf = (e) => (trim(e.rationale) || trim(e.body)).split(/\n/)[0].replace(/[.!?]+$/, '');
+    const detailOf = (e) => {
+      let detail = (trim(e.rationale) || trim(e.body)).split(/\n/)[0]
+        .replace(/#{1,6}\s*/g, '')
+        .replace(/^.*?Posted on [A-Z][a-z]+ \d{1,2}, \d{4}\s+Author\s+[^.]+?(?:No Comments on\s+)?/i, '')
+        .replace(new RegExp(`^${String(displayTitle(e)).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[\s:–—-]*`, 'i'), '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (detail.length > 220) detail = detail.slice(0, 217).replace(/\s+\S*$/, '') + '…';
+      return detail.replace(/[.!?]+$/, '');
+    };
     const lowerFirst = (s) => s ? s[0].toLowerCase() + s.slice(1) : '';
     const sourceThought = (e, i, lead) => {
       const detail = detailOf(e);
@@ -2368,8 +2377,8 @@
     const manualSources = manualNotes.map((note) => {
       const found = String(note.text || '').match(/https?:\/\/[^\s<>"']+/i);
       const url = found ? safeUrl(found[0].replace(/[,.!?;]+$/, '')) : '';
-      const title = trim(String(note.text || '').replace(found ? found[0] : '', '')) || url || 'Manual note';
-      const meta = url ? hostOf(url) : 'Manual note';
+      const title = trim(String(note.text || '').replace(found ? found[0] : '', '')) || url || 'Training note';
+      const meta = url ? hostOf(url) : 'Training note';
       const open = url ? `<a class="manual-source-card" href="${esc(url)}" target="_blank" rel="noopener">` : '<div class="manual-source-card">';
       const close = url ? '</a>' : '</div>';
       return `${open}<span class="manual-source-preview">✦</span><b>${esc(title)}</b><small>${esc(meta)}</small>${close}`;
@@ -2382,8 +2391,8 @@
       <section><div class="notes-section-head"><h2>Next steps for today</h2></div><div class="notes-tasks">
         ${nextSteps.map((step) => `<div><b>${esc(step)}</b><time>today</time></div>`).join('')}
       </div></section>
-      <section><div class="notes-section-head"><h2>Manual notes</h2></div><form class="notes-composer" id="notes-composer"><textarea placeholder="Add your own note about this coverage…" aria-label="Add a manual note"></textarea><button aria-label="Add note" data-state="idle"><span class="submit-arrow">↑</span><span class="submit-spinner"></span><span class="submit-check">✓</span></button></form><div class="notes-activity" id="notes-activity">
-        ${manualNotes.map((note) => `<div class="activity-note"><span class="activity-icon">▣</span><b>${esc(note.text)}${note.status ? `<small class="taste-status ${esc(note.status)}">${note.status === 'ready' ? 'Used for recommendations' : note.status === 'learning' ? `Learning your taste${note.progress ? ` · ${note.progress}%` : '…'}` : 'Saved as a note · recommendations unavailable'}</small>` : ''}</b><time>${esc(note.date)}</time></div>`).join('') || '<p class="notes-empty">No manual notes yet.</p>'}
+      <section><div class="notes-section-head"><h2>Train your list</h2></div><form class="notes-composer" id="notes-composer"><textarea placeholder="Add an example, observation, or URL that belongs in this list…" aria-label="Train your list"></textarea><button aria-label="Add training example" data-state="idle"><span class="submit-arrow">↑</span><span class="submit-spinner"></span><span class="submit-check">✓</span></button></form><div class="notes-activity" id="notes-activity">
+        ${manualNotes.map((note) => `<div class="activity-note"><span class="activity-icon">▣</span><b>${esc(note.text)}${note.status ? `<small class="taste-status ${esc(note.status)}">${note.status === 'ready' ? 'Used for recommendations' : note.status === 'learning' ? `Learning your taste${note.progress ? ` · ${note.progress}%` : '…'}` : 'Saved as an example · recommendations unavailable'}</small>` : ''}</b><time>${esc(note.date)}</time></div>`).join('') || '<p class="notes-empty">No training examples yet.</p>'}
       </div></section>
     </article>`;
     hydrate(view);

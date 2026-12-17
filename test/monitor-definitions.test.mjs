@@ -172,7 +172,7 @@ test('manual notes are rendered first as Important source cards', () => {
   assert.match(notes, /const manualSources = manualNotes\.map/);
   assert.match(notes, /manual-source-card/);
   assert.match(notes, /\$\{manualSources\}\$\{visibleSources\.map/);
-  assert.match(notes, /Manual note/);
+  assert.match(notes, /Train your list/);
 });
 
 test('demo uses the curated companies and model discoveries without inline citation badges', () => {
@@ -185,4 +185,13 @@ test('demo uses the curated companies and model discoveries without inline citat
   assert.ok(models.includes('Phonon 0.9'));
   assert.ok(models.includes('Fish Audio ATD'));
   assert.doesNotMatch(app, /class="note-cite/);
+});
+
+test('handoff language is Codex-specific and overview details are bounded', () => {
+  const app = readFileSync('js/app.js', 'utf8');
+  const html = readFileSync('margin.html', 'utf8');
+  assert.match(html, /Pass to Codex/);
+  assert.doesNotMatch(html, />Hand off</);
+  assert.match(app, /detail\.length > 220/);
+  assert.match(app, /Posted on/);
 });
