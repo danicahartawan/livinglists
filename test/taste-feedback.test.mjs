@@ -9,7 +9,7 @@ import {
   tasteRecordKey,
 } from '../js/taste-feedback.mjs';
 
-const vector = (x = 1) => [x, 0];
+const vector = (x = 1) => [x, ...Array(383).fill(0)];
 
 test('upsertFeedback is idempotent for a repeated action', () => {
   const original = emptyFeedbackRecord();
@@ -66,6 +66,19 @@ test('migrateTasteRecord safely recovers from a corrupt record', () => {
     assert.deepEqual(migrated.examples, {});
     assert.deepEqual(migrated.entries, {});
   }
+});
+
+test('migrateTasteRecord rejects v2 records with the wrong embedding dimension', () => {
+  const migrated = migrateTasteRecord({
+    version: 2,
+    examples: { a: { id: 'a', label: 1, vector: [1, 0] } },
+    entries: {},
+    model: { weights: [0, 0], bias: 0 },
+    trainedAt: '2026-12-16T12:00:00Z',
+  });
+  assert.equal(migrated.model.weights.length, 384);
+  assert.deepEqual(migrated.examples, {});
+  assert.equal(migrated.trainedAt, null);
 });
 
 test('tasteRecordKey isolates archives and lists', () => {

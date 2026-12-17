@@ -180,6 +180,7 @@ const Store = (() => {
       }
       this.key = 'files:' + root;
       this.label = root;
+      this.rootName = root;
     }
     async readJSON(name) {
       const f = this.files.get(name);
@@ -192,15 +193,15 @@ const Store = (() => {
   async function rememberFolder(handle) { try { await kvSet('lastFolder', handle); } catch { /* not cloneable */ } }
   async function lastFolder() { try { return await kvGet('lastFolder'); } catch { return null; } }
 
-  function fingerprintFiles(files) {
-    const input = [...files.keys()].sort().join('|');
+  function fingerprintFiles(rootName) {
+    const input = String(rootName || 'archive');
     let hash = 2166136261;
     for (const char of input) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
     return `files-${(hash >>> 0).toString(36)}`;
   }
   async function archiveIdentity(source) {
     if (source instanceof DemoSource) return 'demo';
-    if (source instanceof FilesSource) return fingerprintFiles(source.files);
+    if (source instanceof FilesSource) return fingerprintFiles(source.rootName);
     if (source instanceof FolderSource && source.dir && typeof source.dir.isSameEntry === 'function') {
       try {
         const identities = (await kvGet('archive-identities')) || [];

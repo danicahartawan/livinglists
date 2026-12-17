@@ -147,7 +147,23 @@ test('read-only archive identity survives content and timestamp updates', () => 
   const fingerprint = store.slice(store.indexOf('function fingerprintFiles'), store.indexOf('async function archiveIdentity'));
 
   assert.doesNotMatch(fingerprint, /lastModified|\.size/);
-  assert.match(fingerprint, /files\.keys\(\)/);
+  assert.match(fingerprint, /rootName/);
+  assert.doesNotMatch(fingerprint, /files\.keys\(\)/);
+});
+
+test('taste reset is serialized and discovery cannot merge into a switched archive', () => {
+  const app = readFileSync('js/app.js', 'utf8');
+  const reset = app.slice(app.indexOf('async function resetTaste'), app.indexOf('/* Pull a list'));
+  const discovery = app.slice(app.indexOf('async function runTasteDiscovery'), app.indexOf('async function resetTaste'));
+  assert.match(reset, /queueTasteJob\(context/);
+  assert.match(discovery, /S\.source !== context\.source/);
+});
+
+test('taste action failures are visible in model status', () => {
+  const app = readFileSync('js/app.js', 'utf8');
+  const action = app.slice(app.indexOf('async function applyTasteAction'), app.indexOf('async function personalizeNote'));
+  assert.match(action, /TASTE\.errors\.set/);
+  assert.match(action, /TASTE\.errors\.delete/);
 });
 
 test('manual notes are rendered first as Important source cards', () => {

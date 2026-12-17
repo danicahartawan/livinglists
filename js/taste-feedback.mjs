@@ -18,23 +18,23 @@ export function emptyFeedbackRecord(dimension = 384) {
   };
 }
 
-function cloneRecord(record) {
+function cloneRecord(record, dimension = 384) {
   const examples = {};
   for (const [id, example] of Object.entries(objectMap(record.examples))) {
     const vector = copyVector(example?.vector);
-    if (vector && (example.label === 0 || example.label === 1)) examples[id] = { ...example, id, vector };
+    if (vector?.length === dimension && (example.label === 0 || example.label === 1)) examples[id] = { ...example, id, vector };
   }
   const entries = {};
   for (const [id, vector] of Object.entries(objectMap(record.entries))) {
     const copy = copyVector(vector);
-    if (copy) entries[id] = copy;
+    if (copy?.length === dimension) entries[id] = copy;
   }
   const weights = copyVector(record.model?.weights);
   return {
     version: 2,
     examples,
     entries,
-    model: weights && Number.isFinite(record.model?.bias) ? { weights, bias: record.model.bias } : createModel(),
+    model: weights?.length === dimension && Number.isFinite(record.model?.bias) ? { weights, bias: record.model.bias } : createModel(dimension),
     trainedAt: typeof record.trainedAt === 'string' ? record.trainedAt : null,
     discovery: record.discovery && typeof record.discovery === 'object' ? { ...record.discovery } : null,
   };
@@ -67,24 +67,24 @@ export function retrainFeedback(record, options = {}) {
 
 export function migrateTasteRecord(record, notes = []) {
   if (record?.version === 2 && record.examples && typeof record.examples === 'object' && !Array.isArray(record.examples)
-    && record.entries && typeof record.entries === 'object' && !Array.isArray(record.entries)) return cloneRecord(record);
+    && record.entries && typeof record.entries === 'object' && !Array.isArray(record.entries)) {
+    const cloned = cloneRecord(record, 384);
+    if (record.model?.weights?.length !== 384) return emptyFeedbackRecord(384);
+    return cloned;
+  }
   if (!record || typeof record !== 'object' || Array.isArray(record)) return emptyFeedbackRecord();
 
   const legacyReferences = objectMap(record.references);
   const legacyEntries = objectMap(record.entries);
   if (!Object.keys(legacyReferences).length && !Object.keys(legacyEntries).length) return emptyFeedbackRecord();
-  let migrated = emptyFeedbackRecord(
-    Object.values(legacyReferences).find(Array.isArray)?.length
-      || Object.values(legacyEntries).find(Array.isArray)?.length
-      || 384,
-  );
+  let migrated = emptyFeedbackRecord(384);
   migrated.entries = Object.fromEntries(Object.entries(legacyEntries)
     .map(([id, vector]) => [id, copyVector(vector)])
-    .filter(([, vector]) => vector));
+    .filter(([, vector]) => vector?.length === 384));
   const noteIds = new Set((notes || []).map((note) => String(note.id)));
   for (const [id, rawVector] of Object.entries(legacyReferences)) {
     const vector = copyVector(rawVector);
-    if (!vector || (noteIds.size && !noteIds.has(String(id)))) continue;
+    if (vector?.length !== 384 || (noteIds.size && !noteIds.has(String(id)))) continue;
     migrated = upsertFeedback(migrated, { id: `note:${id}`, label: 1, vector, kind: 'manual-note' });
   }
   return retrainFeedback(migrated);

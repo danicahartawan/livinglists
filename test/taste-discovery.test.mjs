@@ -27,7 +27,7 @@ test('discovery excludes negative examples and private manual-note text', () => 
   const request = buildDiscoveryRequest(definition, [
     { label: 0, publicText: 'Do not send this negative', text: 'private negative' },
     { label: 1, kind: 'manual-note', text: 'my private health research note' },
-    { label: 1, publicText: 'Public liked source', text: 'private annotation' },
+    { label: 1, publicText: 'Public liked source', url: 'https://public.example/source', text: 'private annotation' },
   ], [], new Date('2026-12-16T12:00:00Z'));
   assert.match(request.objective, /Public liked source/);
   assert.doesNotMatch(request.objective, /negative|health|private annotation/i);
@@ -37,6 +37,7 @@ test('discovery objective is bounded and does not serialize the seen URL history
   const positives = Array.from({ length: 20 }, (_, index) => ({
     label: 1,
     publicText: `Public source ${index} ${'x'.repeat(500)}`,
+    url: `https://example.com/source-${index}`,
   }));
   const request = buildDiscoveryRequest(definition, positives, ['https://secret.example/history'], new Date('2026-12-16T12:00:00Z'));
   assert.ok(request.objective.length <= 2000);
@@ -47,6 +48,7 @@ test('discovery objective is bounded and does not serialize the seen URL history
 test('buildDiscoveryRequest skips when there is no safe positive metadata', () => {
   assert.equal(buildDiscoveryRequest(definition, [], [], new Date()), null);
   assert.equal(buildDiscoveryRequest(definition, [{ label: 1, text: 'private only' }], [], new Date()), null);
+  assert.equal(buildDiscoveryRequest(definition, [{ label: 1, publicText: 'private title without a public link', url: '' }], [], new Date()), null);
 });
 
 test('shouldRunDiscovery throttles automatic searches for 24 hours', () => {

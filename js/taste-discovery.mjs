@@ -10,7 +10,10 @@ export function buildDiscoveryRequest(listDefinition, examples, _seenUrls = [], 
   const query = String(listDefinition?.query || '').trim();
   if (!query) return null;
   const preferences = (examples || [])
-    .filter((example) => example?.label === 1 && typeof example.publicText === 'string' && example.publicText.trim())
+    .filter((example) => {
+      if (example?.label !== 1 || typeof example.publicText !== 'string' || !example.publicText.trim()) return false;
+      try { return ['http:', 'https:'].includes(new URL(example.url).protocol); } catch { return false; }
+    })
     .slice(0, 5)
     .map((example) => example.publicText.trim().slice(0, 280));
   if (!preferences.length) return null;

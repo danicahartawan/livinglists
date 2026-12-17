@@ -4,7 +4,7 @@ import { emptyFeedbackRecord } from './taste-feedback.mjs';
 
 export function actionFeedback(action, entry, active = true) {
   if (!entry?.id || action === 'open') return { mode: 'none' };
-  const exampleId = `entry:${entry.id}`;
+  const exampleId = `${action}:entry:${entry.id}`;
   if (action === 'add-url') return { mode: 'upsert', exampleId, label: 1, kind: 'added-url' };
   if (action === 'star') return active
     ? { mode: 'upsert', exampleId, label: 1, kind: 'star' }
@@ -20,9 +20,13 @@ export function scoreTaste(record, vector) {
   const labels = new Set(examples.map((example) => example.label));
   if (labels.has(0) && labels.has(1)) return scoreModel(record.model, vector);
   const positives = examples.filter((example) => example.label === 1).map((example) => example.vector);
-  const profile = averageNormalized(positives);
+  const negatives = examples.filter((example) => example.label === 0).map((example) => example.vector);
+  const inverse = !positives.length && negatives.length;
+  const profile = averageNormalized(inverse ? negatives : positives);
   const similarity = profile && cosine(profile, vector);
-  return similarity === null || similarity === undefined ? null : (similarity + 1) / 2;
+  if (similarity === null || similarity === undefined) return null;
+  const score = (similarity + 1) / 2;
+  return inverse ? 1 - score : score;
 }
 
 export function rankWithTaste(items, record, vectorOf) {

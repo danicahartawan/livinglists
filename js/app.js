@@ -1734,6 +1734,8 @@
     });
   }
   async function applyTasteAction(action, entry, active = true) {
+    const context = captureTasteContext(entry.project);
+    const key = tasteKey(entry.project, context);
     try {
       const taste = await tasteModule();
       const feedback = taste.actionFeedback(action, entry, active);
@@ -1744,11 +1746,15 @@
         entryId: entry.id,
         text: tasteEntryText(entry),
         kind: feedback.kind,
-        publicText: [displayTitle(entry), entry.link].filter(Boolean).join(' — '),
-        url: entry.link || '',
+        publicText: safeUrl(entry.link) ? [displayTitle(entry), entry.link].filter(Boolean).join(' — ') : '',
+        url: safeUrl(entry.link) || '',
       });
+      TASTE.errors.delete(key);
       if (S.project === entry.project && S.screen === 'project') renderView();
-    } catch { /* the action still succeeds when personalization is unavailable */ }
+    } catch (error) {
+      TASTE.errors.set(key, error);
+      if (S.project === entry.project && S.screen === 'project') renderView();
+    }
   }
   async function personalizeNote(p, note) {
     const context = captureTasteContext(p);
@@ -1819,6 +1825,7 @@
     const request = taste.buildDiscoveryRequest(def, Object.values(record.examples || {}), seen, now);
     if (!request) return 0;
     const response = await exaPost('/search', request);
+    if (S.source !== context.source) return 0;
     const count = addResults(project, response.results || [], null, 'Personalized discovery');
     await queueTasteJob(context, async () => {
       const latest = await loadTaste(project, context);
@@ -1833,14 +1840,16 @@
 
   async function resetTaste(project) {
     const context = captureTasteContext(project);
-    const taste = await tasteModule();
-    const key = tasteKey(project, context);
-    const record = TASTE.records.get(key) || emptyTaste();
-    const dimension = record.model?.weights?.length || 384;
-    const reset = taste.resetTasteRecord(record, dimension);
-    await Store.kvSet(key, reset);
-    TASTE.errors.delete(key);
-    TASTE.records.set(key, reset);
+    await queueTasteJob(context, async () => {
+      const taste = await tasteModule();
+      const key = tasteKey(project, context);
+      const record = TASTE.records.get(key) || emptyTaste();
+      const dimension = record.model?.weights?.length || 384;
+      const reset = taste.resetTasteRecord(record, dimension);
+      await Store.kvSet(key, reset);
+      TASTE.errors.delete(key);
+      TASTE.records.set(key, reset);
+    });
     renderView();
   }
 
