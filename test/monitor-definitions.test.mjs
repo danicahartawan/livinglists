@@ -174,3 +174,15 @@ test('manual notes are rendered first as Important source cards', () => {
   assert.match(notes, /\$\{manualSources\}\$\{visibleSources\.map/);
   assert.match(notes, /Manual note/);
 });
+
+test('demo uses the curated companies and model discoveries without inline citation badges', () => {
+  const entries = JSON.parse(readFileSync('demo/entries.json', 'utf8'));
+  const app = readFileSync('js/app.js', 'utf8');
+  const companies = entries.filter((entry) => entry.project === 'Cool companies').map((entry) => entry.title);
+  const models = entries.filter((entry) => entry.project === 'Models worth trying').map((entry) => entry.title);
+
+  assert.deepEqual(companies.slice(0, 4), ['Sonder', 'Lyceum', 'Schemata', 'Modern Industrials']);
+  assert.ok(models.includes('Phonon 0.9'));
+  assert.ok(models.includes('Fish Audio ATD'));
+  assert.doesNotMatch(app, /class="note-cite/);
+});

@@ -1550,11 +1550,11 @@
       period: '1d', numResults: 30, contents: { highlights: true }, outputSchema: STRUCTURED_RUN_OUTPUT,
       metadata: { intent: 'emerging-ai-technology-radar', listSlug: 'models-worth-trying', configVersion: 2 },
     },
-    'Devtools': {
-      sub: 'Developer tools that materially improve building, debugging or shipping.',
-      query: 'Newly released or materially updated English-language developer tools, SDKs, infrastructure, debugging tools, deployment systems, and open-source projects. Require an official changelog, GitHub release, substantive repository update, technical launch post, or hands-on demo showing a concrete new capability. Prioritize primary sources with a dated change, working artifact, and clear developer use case. Exclude evergreen homepages, old announcements, generic directories, sponsored listicles, and thin product summaries.',
+    'Cool companies': {
+      sub: 'Early-stage teams building thoughtful AI products for real workflows.',
+      query: 'Recently launched or meaningfully updated early-stage AI companies building technically ambitious products for real human workflows. Prioritize primary launch posts, technical writing, working products, credible funding announcements, and evidence of thoughtful product engineering. Exclude generic directories, affiliate lists, copied funding summaries, and companies with no concrete product evidence.',
       period: '1d', numResults: 25, contents: { highlights: true }, outputSchema: STRUCTURED_RUN_OUTPUT,
-      metadata: { intent: 'developer-tools', listSlug: 'devtools', configVersion: 2 },
+      metadata: { intent: 'cool-companies', listSlug: 'cool-companies', configVersion: 1 },
     },
     'People to follow': {
       sub: 'High-signal voices in growth, product and company building.',
@@ -2337,12 +2337,11 @@
     const sourcesKey = `notes-sources-visible:${S.source.key}:${p}`;
     const sourceLimit = Math.max(6, Number(ls.get(sourcesKey, 6)) || 6);
     const visibleSources = articles.slice(0, sourceLimit);
-    const cite = (e, i) => `<a class="note-cite c${i % 4}" href="${esc(e.link)}" target="_blank" rel="noopener" title="${esc(displayTitle(e))}">${e.imageFile ? imgTag(e.imageFile) : esc(new URL(e.link).hostname.replace(/^www\./, '').slice(0, 1).toUpperCase())}</a>`;
     const detailOf = (e) => (trim(e.rationale) || trim(e.body)).split(/\n/)[0].replace(/[.!?]+$/, '');
     const lowerFirst = (s) => s ? s[0].toLowerCase() + s.slice(1) : '';
     const sourceThought = (e, i, lead) => {
       const detail = detailOf(e);
-      return `${lead} <b>${esc(displayTitle(e))}</b>${detail ? `: ${esc(lowerFirst(detail))}` : ''}. ${cite(e, i)}`;
+      return `${lead} <b>${esc(displayTitle(e))}</b>${detail ? `: ${esc(lowerFirst(detail))}` : ''}.`;
     };
     const overview = top.length ? [
       sourceThought(top[0], 0, 'The strongest lead is'),
@@ -2352,15 +2351,15 @@
     const guidance = {
       'Portfolios': 'Pay attention to how the work is explained, not only how the homepage looks.',
       'Models worth trying': 'Check whether the reported benchmark, code, and weights are available before deciding what to test.',
-      'Devtools': 'Open the release notes and try the smallest working example before investing more time.',
+      'Cool companies': 'Start with the teams whose product direction overlaps most with the work you want to do.',
       'People to follow': 'Start with the post containing the clearest experiment, metric, or operating lesson.',
       'Berkeley food reviews': 'Use the dish-level details, price, and atmosphere to decide whether the place fits what you want.',
     }[p] || 'Start with the strongest source, verify its evidence, and save only what changes your understanding.';
-    const agentNote = top.length ? `I’d begin with <b>${esc(displayTitle(top[0]))}</b> ${cite(top[0], 0)} ${guidance}${articles.length > 3 ? ` The first three sources are enough for a quick read; the other ${articles.length - 3} are there when you want more depth.` : ''}` : 'I’m waiting for a strong source before recommending a next read.';
+    const agentNote = top.length ? `I’d begin with <b>${esc(displayTitle(top[0]))}</b>. ${guidance}${articles.length > 3 ? ` The first three sources are enough for a quick read; the other ${articles.length - 3} are there when you want more depth.` : ''}` : 'I’m waiting for a strong source before recommending a next read.';
     const nextSteps = {
       'Portfolios': ['Choose one portfolio whose structure fits how you want to present your work', 'Save one interaction or layout detail worth borrowing', 'Write a sharper one-line description for one of your own projects'],
       'Models worth trying': ['Choose one model you can realistically test today', 'Run it on one Living List or Exa task you already care about', 'Note whether its result is better, faster, or cheaper than your current model'],
-      'Devtools': ['Pick one tool that could remove friction from your current build', 'Try its smallest example inside a throwaway branch', 'Keep it only if it saves you time today'],
+      'Cool companies': ['Choose the company whose product direction feels most exciting', 'Read the strongest primary source about what they are building', 'Write down the person you would most want to talk to there'],
       'People to follow': ['Follow one person sharing concrete growth, product, or founder lessons', 'Save the post with the most useful experiment or metric', 'Turn that lesson into one small thing to try this week'],
       'Berkeley food reviews': ['Pick the place that best fits what you feel like eating today', 'Check the dish people consistently recommend and its price', 'Save one backup nearby in case the wait is long'],
     }[p] || ['Open the source that feels most useful to you', 'Write down why it matters for what you are building', 'Choose one small action you can finish today'];

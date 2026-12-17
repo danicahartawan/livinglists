@@ -1,5 +1,785 @@
 [
  {
+  "id": "CURATED-COMPANY-01",
+  "kind": "link",
+  "project": "Cool companies",
+  "title": "Sonder",
+  "label": "Danica’s research",
+  "windowTitle": "Sonder",
+  "rationale": "A tiny team exploring on-device inference, human workflows, and how AI can preserve judgment and creative process.",
+  "body": "",
+  "link": "",
+  "sourceApp": "Danica’s research",
+  "createdAt": "2026-12-16T18:00:00.000Z",
+  "tab": "Human–AI tools",
+  "tags": [
+   "human–ai tools"
+  ],
+  "alternatives": "",
+  "seed": true,
+  "ai": {
+   "createdAt": "2026-12-16T18:00:00.000Z",
+   "model": "curated",
+   "title": "Sonder",
+   "topic": "Human–AI tools",
+   "tags": [
+    "human–ai tools"
+   ],
+   "seen": "A tiny team exploring on-device inference, human workflows, and how AI can preserve judgment and creative process.",
+   "visibleText": "Sonder"
+  }
+ },
+ {
+  "id": "CURATED-COMPANY-02",
+  "kind": "link",
+  "project": "Cool companies",
+  "title": "Lyceum",
+  "label": "Danica’s research",
+  "windowTitle": "Lyceum",
+  "rationale": "AI infrastructure that helps European companies deploy models on the right GPU systems.",
+  "body": "",
+  "link": "",
+  "sourceApp": "Danica’s research",
+  "createdAt": "2026-12-16T17:00:00.000Z",
+  "tab": "AI infrastructure",
+  "tags": [
+   "ai infrastructure"
+  ],
+  "alternatives": "",
+  "seed": true,
+  "ai": {
+   "createdAt": "2026-12-16T17:00:00.000Z",
+   "model": "curated",
+   "title": "Lyceum",
+   "topic": "AI infrastructure",
+   "tags": [
+    "ai infrastructure"
+   ],
+   "seen": "AI infrastructure that helps European companies deploy models on the right GPU systems.",
+   "visibleText": "Lyceum"
+  }
+ },
+ {
+  "id": "CURATED-COMPANY-03",
+  "kind": "link",
+  "project": "Cool companies",
+  "title": "Schemata",
+  "label": "Danica’s research",
+  "windowTitle": "Schemata",
+  "rationale": "Turns equipment scans and videos into interactive 3D models with an offline AI assistant.",
+  "body": "",
+  "link": "",
+  "sourceApp": "Danica’s research",
+  "createdAt": "2026-12-16T16:00:00.000Z",
+  "tab": "Spatial AI",
+  "tags": [
+   "spatial ai"
+  ],
+  "alternatives": "",
+  "seed": true,
+  "ai": {
+   "createdAt": "2026-12-16T16:00:00.000Z",
+   "model": "curated",
+   "title": "Schemata",
+   "topic": "Spatial AI",
+   "tags": [
+    "spatial ai"
+   ],
+   "seen": "Turns equipment scans and videos into interactive 3D models with an offline AI assistant.",
+   "visibleText": "Schemata"
+  }
+ },
+ {
+  "id": "CURATED-COMPANY-04",
+  "kind": "link",
+  "project": "Cool companies",
+  "title": "Modern Industrials",
+  "label": "Danica’s research",
+  "windowTitle": "Modern Industrials",
+  "rationale": "AI agents for manufacturers and distributors, built directly alongside customers.",
+  "body": "",
+  "link": "",
+  "sourceApp": "Danica’s research",
+  "createdAt": "2026-12-16T15:00:00.000Z",
+  "tab": "Industrial AI",
+  "tags": [
+   "industrial ai"
+  ],
+  "alternatives": "",
+  "seed": true,
+  "ai": {
+   "createdAt": "2026-12-16T15:00:00.000Z",
+   "model": "curated",
+   "title": "Modern Industrials",
+   "topic": "Industrial AI",
+   "tags": [
+    "industrial ai"
+   ],
+   "seen": "AI agents for manufacturers and distributors, built directly alongside customers.",
+   "visibleText": "Modern Industrials"
+  }
+ },
+ {
+  "id": "CURATED-COMPANY-05",
+  "kind": "link",
+  "project": "Cool companies",
+  "title": "Eragon",
+  "label": "Danica’s research",
+  "windowTitle": "Eragon",
+  "rationale": "Proactive AI agents designed for enterprise knowledge workers.",
+  "body": "",
+  "link": "",
+  "sourceApp": "Danica’s research",
+  "createdAt": "2026-12-16T14:00:00.000Z",
+  "tab": "Enterprise AI",
+  "tags": [
+   "enterprise ai"
+  ],
+  "alternatives": "",
+  "seed": true,
+  "ai": {
+   "createdAt": "2026-12-16T14:00:00.000Z",
+   "model": "curated",
+   "title": "Eragon",
+   "topic": "Enterprise AI",
+   "tags": [
+    "enterprise ai"
+   ],
+   "seen": "Proactive AI agents designed for enterprise knowledge workers.",
+   "visibleText": "Eragon"
+  }
+ },
+ {
+  "id": "CURATED-COMPANY-06",
+  "kind": "link",
+  "project": "Cool companies",
+  "title": "Pangram",
+  "label": "Danica’s research",
+  "windowTitle": "Pangram",
+  "rationale": "Detection tools for AI-generated text, images, and video.",
+  "body": "",
+  "link": "",
+  "sourceApp": "Danica’s research",
+  "createdAt": "2026-12-15T18:00:00.000Z",
+  "tab": "Trust & safety",
+  "tags": [
+   "trust & safety"
+  ],
+  "alternatives": "",
+  "seed": true,
+  "ai": {
+   "createdAt": "2026-12-15T18:00:00.000Z",
+   "model": "curated",
+   "title": "Pangram",
+   "topic": "Trust & safety",
+   "tags": [
+    "trust & safety"
+   ],
+   "seen": "Detection tools for AI-generated text, images, and video.",
+   "visibleText": "Pangram"
+  }
+ },
+ {
+  "id": "CURATED-COMPANY-07",
+  "kind": "link",
+  "project": "Cool companies",
+  "title": "Town",
+  "label": "Danica’s research",
+  "windowTitle": "Town",
+  "rationale": "A personal AI that works across email, calendars, documents, and Slack.",
+  "body": "",
+  "link": "",
+  "sourceApp": "Danica’s research",
+  "createdAt": "2026-12-15T17:00:00.000Z",
+  "tab": "Personal AI",
+  "tags": [
+   "personal ai"
+  ],
+  "alternatives": "",
+  "seed": true,
+  "ai": {
+   "createdAt": "2026-12-15T17:00:00.000Z",
+   "model": "curated",
+   "title": "Town",
+   "topic": "Personal AI",
+   "tags": [
+    "personal ai"
+   ],
+   "seen": "A personal AI that works across email, calendars, documents, and Slack.",
+   "visibleText": "Town"
+  }
+ },
+ {
+  "id": "CURATED-COMPANY-08",
+  "kind": "link",
+  "project": "Cool companies",
+  "title": "Gimlet Labs",
+  "label": "Danica’s research",
+  "windowTitle": "Gimlet Labs",
+  "rationale": "Infrastructure that distributes AI workloads across different kinds of chips.",
+  "body": "",
+  "link": "",
+  "sourceApp": "Danica’s research",
+  "createdAt": "2026-12-15T16:00:00.000Z",
+  "tab": "AI infrastructure",
+  "tags": [
+   "ai infrastructure"
+  ],
+  "alternatives": "",
+  "seed": true,
+  "ai": {
+   "createdAt": "2026-12-15T16:00:00.000Z",
+   "model": "curated",
+   "title": "Gimlet Labs",
+   "topic": "AI infrastructure",
+   "tags": [
+    "ai infrastructure"
+   ],
+   "seen": "Infrastructure that distributes AI workloads across different kinds of chips.",
+   "visibleText": "Gimlet Labs"
+  }
+ },
+ {
+  "id": "CURATED-COMPANY-09",
+  "kind": "link",
+  "project": "Cool companies",
+  "title": "Parspec",
+  "label": "Danica’s research",
+  "windowTitle": "Parspec",
+  "rationale": "Agentic software that helps construction professionals discover, specify, and procure building materials.",
+  "body": "",
+  "link": "",
+  "sourceApp": "Danica’s research",
+  "createdAt": "2026-12-15T15:00:00.000Z",
+  "tab": "Construction AI",
+  "tags": [
+   "construction ai"
+  ],
+  "alternatives": "",
+  "seed": true,
+  "ai": {
+   "createdAt": "2026-12-15T15:00:00.000Z",
+   "model": "curated",
+   "title": "Parspec",
+   "topic": "Construction AI",
+   "tags": [
+    "construction ai"
+   ],
+   "seen": "Agentic software that helps construction professionals discover, specify, and procure building materials.",
+   "visibleText": "Parspec"
+  }
+ },
+ {
+  "id": "CURATED-COMPANY-10",
+  "kind": "link",
+  "project": "Cool companies",
+  "title": "Tessera Labs",
+  "label": "Danica’s research",
+  "windowTitle": "Tessera Labs",
+  "rationale": "AI agents that rebuild and automate difficult enterprise software workflows.",
+  "body": "",
+  "link": "",
+  "sourceApp": "Danica’s research",
+  "createdAt": "2026-12-15T14:00:00.000Z",
+  "tab": "Enterprise AI",
+  "tags": [
+   "enterprise ai"
+  ],
+  "alternatives": "",
+  "seed": true,
+  "ai": {
+   "createdAt": "2026-12-15T14:00:00.000Z",
+   "model": "curated",
+   "title": "Tessera Labs",
+   "topic": "Enterprise AI",
+   "tags": [
+    "enterprise ai"
+   ],
+   "seen": "AI agents that rebuild and automate difficult enterprise software workflows.",
+   "visibleText": "Tessera Labs"
+  }
+ },
+ {
+  "id": "CURATED-COMPANY-11",
+  "kind": "link",
+  "project": "Cool companies",
+  "title": "Manifest",
+  "label": "Danica’s research",
+  "windowTitle": "Manifest",
+  "rationale": "AI evaluation infrastructure from the creators of Terminal-Bench and Harbor.",
+  "body": "",
+  "link": "",
+  "sourceApp": "Danica’s research",
+  "createdAt": "2026-12-14T18:00:00.000Z",
+  "tab": "AI evaluation",
+  "tags": [
+   "ai evaluation"
+  ],
+  "alternatives": "",
+  "seed": true,
+  "ai": {
+   "createdAt": "2026-12-14T18:00:00.000Z",
+   "model": "curated",
+   "title": "Manifest",
+   "topic": "AI evaluation",
+   "tags": [
+    "ai evaluation"
+   ],
+   "seen": "AI evaluation infrastructure from the creators of Terminal-Bench and Harbor.",
+   "visibleText": "Manifest"
+  }
+ },
+ {
+  "id": "CURATED-COMPANY-12",
+  "kind": "link",
+  "project": "Cool companies",
+  "title": "Hercules",
+  "label": "Danica’s research",
+  "windowTitle": "Hercules",
+  "rationale": "Lets nontechnical teams build and operate their own business software.",
+  "body": "",
+  "link": "",
+  "sourceApp": "Danica’s research",
+  "createdAt": "2026-12-14T17:00:00.000Z",
+  "tab": "Business software",
+  "tags": [
+   "business software"
+  ],
+  "alternatives": "",
+  "seed": true,
+  "ai": {
+   "createdAt": "2026-12-14T17:00:00.000Z",
+   "model": "curated",
+   "title": "Hercules",
+   "topic": "Business software",
+   "tags": [
+    "business software"
+   ],
+   "seen": "Lets nontechnical teams build and operate their own business software.",
+   "visibleText": "Hercules"
+  }
+ },
+ {
+  "id": "CURATED-COMPANY-13",
+  "kind": "link",
+  "project": "Cool companies",
+  "title": "Mirage",
+  "label": "Danica’s research",
+  "windowTitle": "Mirage",
+  "rationale": "AI filmmaking, video generation, editing tools, and developer APIs.",
+  "body": "",
+  "link": "",
+  "sourceApp": "Danica’s research",
+  "createdAt": "2026-12-14T16:00:00.000Z",
+  "tab": "Creative AI",
+  "tags": [
+   "creative ai"
+  ],
+  "alternatives": "",
+  "seed": true,
+  "ai": {
+   "createdAt": "2026-12-14T16:00:00.000Z",
+   "model": "curated",
+   "title": "Mirage",
+   "topic": "Creative AI",
+   "tags": [
+    "creative ai"
+   ],
+   "seen": "AI filmmaking, video generation, editing tools, and developer APIs.",
+   "visibleText": "Mirage"
+  }
+ },
+ {
+  "id": "CURATED-COMPANY-14",
+  "kind": "link",
+  "project": "Cool companies",
+  "title": "Mintlify",
+  "label": "Danica’s research",
+  "windowTitle": "Mintlify",
+  "rationale": "Developer documentation infrastructure for humans and AI agents.",
+  "body": "",
+  "link": "",
+  "sourceApp": "Danica’s research",
+  "createdAt": "2026-12-14T15:00:00.000Z",
+  "tab": "Developer tools",
+  "tags": [
+   "developer tools"
+  ],
+  "alternatives": "",
+  "seed": true,
+  "ai": {
+   "createdAt": "2026-12-14T15:00:00.000Z",
+   "model": "curated",
+   "title": "Mintlify",
+   "topic": "Developer tools",
+   "tags": [
+    "developer tools"
+   ],
+   "seen": "Developer documentation infrastructure for humans and AI agents.",
+   "visibleText": "Mintlify"
+  }
+ },
+ {
+  "id": "CURATED-COMPANY-15",
+  "kind": "link",
+  "project": "Cool companies",
+  "title": "Tennr",
+  "label": "Danica’s research",
+  "windowTitle": "Tennr",
+  "rationale": "AI that automates healthcare referrals and administrative paperwork.",
+  "body": "",
+  "link": "",
+  "sourceApp": "Danica’s research",
+  "createdAt": "2026-12-14T14:00:00.000Z",
+  "tab": "Healthcare AI",
+  "tags": [
+   "healthcare ai"
+  ],
+  "alternatives": "",
+  "seed": true,
+  "ai": {
+   "createdAt": "2026-12-14T14:00:00.000Z",
+   "model": "curated",
+   "title": "Tennr",
+   "topic": "Healthcare AI",
+   "tags": [
+    "healthcare ai"
+   ],
+   "seen": "AI that automates healthcare referrals and administrative paperwork.",
+   "visibleText": "Tennr"
+  }
+ },
+ {
+  "id": "CURATED-COMPANY-16",
+  "kind": "link",
+  "project": "Cool companies",
+  "title": "Prosper AI",
+  "label": "Danica’s research",
+  "windowTitle": "Prosper AI",
+  "rationale": "Voice agents that handle healthcare administrative calls.",
+  "body": "",
+  "link": "",
+  "sourceApp": "Danica’s research",
+  "createdAt": "2026-12-13T18:00:00.000Z",
+  "tab": "Voice AI",
+  "tags": [
+   "voice ai"
+  ],
+  "alternatives": "",
+  "seed": true,
+  "ai": {
+   "createdAt": "2026-12-13T18:00:00.000Z",
+   "model": "curated",
+   "title": "Prosper AI",
+   "topic": "Voice AI",
+   "tags": [
+    "voice ai"
+   ],
+   "seen": "Voice agents that handle healthcare administrative calls.",
+   "visibleText": "Prosper AI"
+  }
+ },
+ {
+  "id": "CURATED-MODEL-01",
+  "kind": "link",
+  "project": "Models worth trying",
+  "title": "Phonon 0.9",
+  "label": "Danica’s research",
+  "windowTitle": "Phonon 0.9",
+  "rationale": "Speech synthesis models as small as 4.5M parameters, with browser CPU, WebGPU, Core ML, Qualcomm NPU, Python, Rust, and C support.",
+  "body": "",
+  "link": "",
+  "sourceApp": "Danica’s research",
+  "createdAt": "2026-12-16T18:00:00.000Z",
+  "tab": "Local speech",
+  "tags": [
+   "local speech"
+  ],
+  "alternatives": "",
+  "seed": true,
+  "ai": {
+   "createdAt": "2026-12-16T18:00:00.000Z",
+   "model": "curated",
+   "title": "Phonon 0.9",
+   "topic": "Local speech",
+   "tags": [
+    "local speech"
+   ],
+   "seen": "Speech synthesis models as small as 4.5M parameters, with browser CPU, WebGPU, Core ML, Qualcomm NPU, Python, Rust, and C support.",
+   "visibleText": "Phonon 0.9"
+  }
+ },
+ {
+  "id": "CURATED-MODEL-02",
+  "kind": "link",
+  "project": "Models worth trying",
+  "title": "Sophon-Realtime 2.0.3",
+  "label": "Danica’s research",
+  "windowTitle": "Sophon-Realtime 2.0.3",
+  "rationale": "A full-duplex conversation runtime improving first-word timing, excessive silence, and turn-taking behavior.",
+  "body": "",
+  "link": "",
+  "sourceApp": "Danica’s research",
+  "createdAt": "2026-12-16T17:00:00.000Z",
+  "tab": "Voice agents",
+  "tags": [
+   "voice agents"
+  ],
+  "alternatives": "",
+  "seed": true,
+  "ai": {
+   "createdAt": "2026-12-16T17:00:00.000Z",
+   "model": "curated",
+   "title": "Sophon-Realtime 2.0.3",
+   "topic": "Voice agents",
+   "tags": [
+    "voice agents"
+   ],
+   "seen": "A full-duplex conversation runtime improving first-word timing, excessive silence, and turn-taking behavior.",
+   "visibleText": "Sophon-Realtime 2.0.3"
+  }
+ },
+ {
+  "id": "CURATED-MODEL-03",
+  "kind": "link",
+  "project": "Models worth trying",
+  "title": "MLX-VLM 0.8.5",
+  "label": "Danica’s research",
+  "windowTitle": "MLX-VLM 0.8.5",
+  "rationale": "Adds local speech-recognition training, PPO integration, persistent speaker identity, SmolVLA support, and better memory management on Apple Silicon.",
+  "body": "",
+  "link": "",
+  "sourceApp": "Danica’s research",
+  "createdAt": "2026-12-16T16:00:00.000Z",
+  "tab": "Local training",
+  "tags": [
+   "local training"
+  ],
+  "alternatives": "",
+  "seed": true,
+  "ai": {
+   "createdAt": "2026-12-16T16:00:00.000Z",
+   "model": "curated",
+   "title": "MLX-VLM 0.8.5",
+   "topic": "Local training",
+   "tags": [
+    "local training"
+   ],
+   "seen": "Adds local speech-recognition training, PPO integration, persistent speaker identity, SmolVLA support, and better memory management on Apple Silicon.",
+   "visibleText": "MLX-VLM 0.8.5"
+  }
+ },
+ {
+  "id": "CURATED-MODEL-04",
+  "kind": "link",
+  "project": "Models worth trying",
+  "title": "SGLang-Omni 0.3.0",
+  "label": "Danica’s research",
+  "windowTitle": "SGLang-Omni 0.3.0",
+  "rationale": "Real-time multimodal inference infrastructure with native speech recognition, speculative decoding, batching, mobile streaming, and voice evaluation.",
+  "body": "",
+  "link": "",
+  "sourceApp": "Danica’s research",
+  "createdAt": "2026-12-16T15:00:00.000Z",
+  "tab": "Inference infrastructure",
+  "tags": [
+   "inference infrastructure"
+  ],
+  "alternatives": "",
+  "seed": true,
+  "ai": {
+   "createdAt": "2026-12-16T15:00:00.000Z",
+   "model": "curated",
+   "title": "SGLang-Omni 0.3.0",
+   "topic": "Inference infrastructure",
+   "tags": [
+    "inference infrastructure"
+   ],
+   "seen": "Real-time multimodal inference infrastructure with native speech recognition, speculative decoding, batching, mobile streaming, and voice evaluation.",
+   "visibleText": "SGLang-Omni 0.3.0"
+  }
+ },
+ {
+  "id": "CURATED-MODEL-05",
+  "kind": "link",
+  "project": "Models worth trying",
+  "title": "FluidVoice 1.6.15",
+  "label": "Danica’s research",
+  "windowTitle": "FluidVoice 1.6.15",
+  "rationale": "Local transcription behind an OpenAI-compatible endpoint, with faster supported speech-model inference on Macs.",
+  "body": "",
+  "link": "",
+  "sourceApp": "Danica’s research",
+  "createdAt": "2026-12-16T14:00:00.000Z",
+  "tab": "Local transcription",
+  "tags": [
+   "local transcription"
+  ],
+  "alternatives": "",
+  "seed": true,
+  "ai": {
+   "createdAt": "2026-12-16T14:00:00.000Z",
+   "model": "curated",
+   "title": "FluidVoice 1.6.15",
+   "topic": "Local transcription",
+   "tags": [
+    "local transcription"
+   ],
+   "seen": "Local transcription behind an OpenAI-compatible endpoint, with faster supported speech-model inference on Macs.",
+   "visibleText": "FluidVoice 1.6.15"
+  }
+ },
+ {
+  "id": "CURATED-MODEL-06",
+  "kind": "link",
+  "project": "Models worth trying",
+  "title": "Fish Audio ATD",
+  "label": "Danica’s research",
+  "windowTitle": "Fish Audio ATD",
+  "rationale": "An open-weight streaming model for acknowledgments, interruptions, incomplete thoughts, background speakers, and conversational turn-taking.",
+  "body": "",
+  "link": "",
+  "sourceApp": "Danica’s research",
+  "createdAt": "2026-12-15T18:00:00.000Z",
+  "tab": "Turn taking",
+  "tags": [
+   "turn taking"
+  ],
+  "alternatives": "",
+  "seed": true,
+  "ai": {
+   "createdAt": "2026-12-15T18:00:00.000Z",
+   "model": "curated",
+   "title": "Fish Audio ATD",
+   "topic": "Turn taking",
+   "tags": [
+    "turn taking"
+   ],
+   "seen": "An open-weight streaming model for acknowledgments, interruptions, incomplete thoughts, background speakers, and conversational turn-taking.",
+   "visibleText": "Fish Audio ATD"
+  }
+ },
+ {
+  "id": "CURATED-MODEL-07",
+  "kind": "link",
+  "project": "Models worth trying",
+  "title": "LiveKit DecisionGuardrail",
+  "label": "Danica’s research",
+  "windowTitle": "LiveKit DecisionGuardrail",
+  "rationale": "Typed decision guardrails that inspect incoming speech, outgoing sentences, and completed turns to block, redirect, or invoke tools.",
+  "body": "",
+  "link": "",
+  "sourceApp": "Danica’s research",
+  "createdAt": "2026-12-15T17:00:00.000Z",
+  "tab": "Agent decisions",
+  "tags": [
+   "agent decisions"
+  ],
+  "alternatives": "",
+  "seed": true,
+  "ai": {
+   "createdAt": "2026-12-15T17:00:00.000Z",
+   "model": "curated",
+   "title": "LiveKit DecisionGuardrail",
+   "topic": "Agent decisions",
+   "tags": [
+    "agent decisions"
+   ],
+   "seen": "Typed decision guardrails that inspect incoming speech, outgoing sentences, and completed turns to block, redirect, or invoke tools.",
+   "visibleText": "LiveKit DecisionGuardrail"
+  }
+ },
+ {
+  "id": "CURATED-MODEL-08",
+  "kind": "link",
+  "project": "Models worth trying",
+  "title": "Fish Audio Realtime1-Mini",
+  "label": "Danica’s research",
+  "windowTitle": "Fish Audio Realtime1-Mini",
+  "rationale": "A speech-native reasoning model that can respond and invoke tools directly from acoustic input without a transcription-first pipeline.",
+  "body": "",
+  "link": "",
+  "sourceApp": "Danica’s research",
+  "createdAt": "2026-12-15T16:00:00.000Z",
+  "tab": "Speech reasoning",
+  "tags": [
+   "speech reasoning"
+  ],
+  "alternatives": "",
+  "seed": true,
+  "ai": {
+   "createdAt": "2026-12-15T16:00:00.000Z",
+   "model": "curated",
+   "title": "Fish Audio Realtime1-Mini",
+   "topic": "Speech reasoning",
+   "tags": [
+    "speech reasoning"
+   ],
+   "seen": "A speech-native reasoning model that can respond and invoke tools directly from acoustic input without a transcription-first pipeline.",
+   "visibleText": "Fish Audio Realtime1-Mini"
+  }
+ },
+ {
+  "id": "CURATED-MODEL-09",
+  "kind": "link",
+  "project": "Models worth trying",
+  "title": "Chime 0.41.1",
+  "label": "Danica’s research",
+  "windowTitle": "Chime 0.41.1",
+  "rationale": "Personalized offline dictation with a small private correction layer that learns recurring edits and vocabulary.",
+  "body": "",
+  "link": "",
+  "sourceApp": "Danica’s research",
+  "createdAt": "2026-12-15T15:00:00.000Z",
+  "tab": "Offline dictation",
+  "tags": [
+   "offline dictation"
+  ],
+  "alternatives": "",
+  "seed": true,
+  "ai": {
+   "createdAt": "2026-12-15T15:00:00.000Z",
+   "model": "curated",
+   "title": "Chime 0.41.1",
+   "topic": "Offline dictation",
+   "tags": [
+    "offline dictation"
+   ],
+   "seen": "Personalized offline dictation with a small private correction layer that learns recurring edits and vocabulary.",
+   "visibleText": "Chime 0.41.1"
+  }
+ },
+ {
+  "id": "CURATED-MODEL-10",
+  "kind": "link",
+  "project": "Models worth trying",
+  "title": "OpenWhispr 1.12.7",
+  "label": "Danica’s research",
+  "windowTitle": "OpenWhispr 1.12.7",
+  "rationale": "Local audio processing with pause-aligned segmentation, speaker diarization, long-recording support, and persistent speaker corrections.",
+  "body": "",
+  "link": "",
+  "sourceApp": "Danica’s research",
+  "createdAt": "2026-12-15T14:00:00.000Z",
+  "tab": "Audio tooling",
+  "tags": [
+   "audio tooling"
+  ],
+  "alternatives": "",
+  "seed": true,
+  "ai": {
+   "createdAt": "2026-12-15T14:00:00.000Z",
+   "model": "curated",
+   "title": "OpenWhispr 1.12.7",
+   "topic": "Audio tooling",
+   "tags": [
+    "audio tooling"
+   ],
+   "seen": "Local audio processing with pause-aligned segmentation, speaker diarization, long-recording support, and persistent speaker corrections.",
+   "visibleText": "OpenWhispr 1.12.7"
+  }
+ },
+ {
   "id": "EXA-P-01",
   "kind": "link",
   "project": "Portfolios",
@@ -109,234 +889,6 @@
   "tab": "Exa picks",
   "tags": [
    "portfolio"
-  ],
-  "alternatives": "",
-  "seed": true
- },
- {
-  "id": "EXA-M-01",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "GPT-6.3 Astra",
-  "label": "OpenAI",
-  "windowTitle": "GPT-6.3 Astra",
-  "rationale": "OpenAI’s flagship model for demanding coding, visual design, and professional work.",
-  "body": "",
-  "link": "https://openai.com/index/introducing-gpt-6-3-astra/",
-  "sourceApp": "Exa",
-  "createdAt": "2026-12-11T18:20:00Z",
-  "tab": "Official",
-  "tags": [
-   "model"
-  ],
-  "alternatives": "",
-  "seed": true
- },
- {
-  "id": "EXA-M-02",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "Latest Gemini models",
-  "label": "Google AI Studio",
-  "windowTitle": "Latest Gemini models",
-  "rationale": "Google’s current model lineup for reasoning, coding, multimodal work, and native media generation.",
-  "body": "",
-  "link": "https://aistudio.google.com/docs/latest-model",
-  "sourceApp": "Exa",
-  "createdAt": "2026-12-11T18:19:00Z",
-  "tab": "Official",
-  "tags": [
-   "model"
-  ],
-  "alternatives": "",
-  "seed": true
- },
- {
-  "id": "EXA-M-03",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "ByteDance Seed models",
-  "label": "ByteDance Seed",
-  "windowTitle": "Seed models",
-  "rationale": "A broad model family spanning agentic productivity, code engineering, image, and video.",
-  "body": "",
-  "link": "https://seed.bytedance.com/en/models",
-  "sourceApp": "Exa",
-  "createdAt": "2026-12-11T18:18:00Z",
-  "tab": "Official",
-  "tags": [
-   "model"
-  ],
-  "alternatives": "",
-  "seed": true
- },
- {
-  "id": "EXA-M-04",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "Seed2.1 Pro and Turbo",
-  "label": "ByteDance Seed",
-  "windowTitle": "Seed2.1",
-  "rationale": "Two productivity-focused models designed for general agents and difficult coding work.",
-  "body": "",
-  "link": "https://seed.bytedance.com/en/seed2_1",
-  "sourceApp": "Exa",
-  "createdAt": "2026-12-11T18:17:00Z",
-  "tab": "Official",
-  "tags": [
-   "model"
-  ],
-  "alternatives": "",
-  "seed": true
- },
- {
-  "id": "EXA-M-05",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "GPT-6.2 Astra and Sol",
-  "label": "OpenAI",
-  "windowTitle": "GPT-6.2 Astra and Sol",
-  "rationale": "A frontier model for complex projects paired with an efficient everyday model.",
-  "body": "",
-  "link": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
-  "sourceApp": "Exa",
-  "createdAt": "2026-12-11T18:16:00Z",
-  "tab": "Official",
-  "tags": [
-   "model"
-  ],
-  "alternatives": "",
-  "seed": true
- },
- {
-  "id": "EXA-M-06",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "Qwen3.8-Max",
-  "label": "QwenCloud",
-  "windowTitle": "Qwen3.8-Max",
-  "rationale": "A long-context multimodal model aimed at coding and long-horizon professional work.",
-  "body": "",
-  "link": "https://www.qwencloud.com/news/qwen-3-8-max",
-  "sourceApp": "Exa",
-  "createdAt": "2026-12-11T18:15:00Z",
-  "tab": "Official",
-  "tags": [
-   "model"
-  ],
-  "alternatives": "",
-  "seed": true
- },
- {
-  "id": "EXA-D-01",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "LangSmith Managed Agents",
-  "label": "LangChain",
-  "windowTitle": "LangSmith Managed Agents",
-  "rationale": "Infrastructure for persistent agents that run in the background across sessions and surfaces.",
-  "body": "",
-  "link": "https://www.langchain.com/blog/langsmith-managed-agents",
-  "sourceApp": "Exa",
-  "createdAt": "2026-12-11T18:20:00Z",
-  "tab": "Agent tools",
-  "tags": [
-   "devtool"
-  ],
-  "alternatives": "",
-  "seed": true
- },
- {
-  "id": "EXA-D-02",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Eve 1.0",
-  "label": "Vercel",
-  "windowTitle": "Eve 1.0",
-  "rationale": "An open-source framework for building and operating production-ready agents.",
-  "body": "",
-  "link": "https://vercel.com/blog/eve-is-now-generally-available",
-  "sourceApp": "Exa",
-  "createdAt": "2026-12-11T18:19:00Z",
-  "tab": "Agent tools",
-  "tags": [
-   "devtool"
-  ],
-  "alternatives": "",
-  "seed": true
- },
- {
-  "id": "EXA-D-03",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Builder 2.0",
-  "label": "Builder.io",
-  "windowTitle": "Builder 2.0",
-  "rationale": "A collaborative AI development workspace for teams building alongside coding agents.",
-  "body": "",
-  "link": "https://www.builder.io/blog/builder-2-0",
-  "sourceApp": "Exa",
-  "createdAt": "2026-12-11T18:18:00Z",
-  "tab": "Build tools",
-  "tags": [
-   "devtool"
-  ],
-  "alternatives": "",
-  "seed": true
- },
- {
-  "id": "EXA-D-04",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Genkit",
-  "label": "Google",
-  "windowTitle": "Genkit",
-  "rationale": "An open-source SDK for full-stack agentic applications in TypeScript, Go, Dart, and Python.",
-  "body": "",
-  "link": "https://genkit.dev/",
-  "sourceApp": "Exa",
-  "createdAt": "2026-12-11T18:17:00Z",
-  "tab": "Agent tools",
-  "tags": [
-   "devtool"
-  ],
-  "alternatives": "",
-  "seed": true
- },
- {
-  "id": "EXA-D-05",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "OpenAI AgentKit",
-  "label": "OpenAI",
-  "windowTitle": "AgentKit",
-  "rationale": "Tools for building, deploying, evaluating, and improving agent workflows.",
-  "body": "",
-  "link": "https://openai.com/index/introducing-agentkit/",
-  "sourceApp": "Exa",
-  "createdAt": "2026-12-11T18:16:00Z",
-  "tab": "Agent tools",
-  "tags": [
-   "devtool"
-  ],
-  "alternatives": "",
-  "seed": true
- },
- {
-  "id": "EXA-D-06",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "TanStack AI",
-  "label": "TanStack",
-  "windowTitle": "TanStack AI",
-  "rationale": "TypeScript building blocks for agent loops, provider adapters, tools, sandboxes, and durability.",
-  "body": "",
-  "link": "https://tanstack.com/ai/latest",
-  "sourceApp": "Exa",
-  "createdAt": "2026-12-11T18:15:00Z",
-  "tab": "Build tools",
-  "tags": [
-   "devtool"
   ],
   "alternatives": "",
   "seed": true
@@ -565,132 +1117,6 @@
   "tab": "Reviews",
   "tags": [
    "food"
-  ],
-  "alternatives": "",
-  "seed": true
- },
- {
-  "id": "EXA-RADAR-01",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "AmphionLive — full-duplex voice interaction agent",
-  "label": "arXiv",
-  "windowTitle": "AmphionLive",
-  "rationale": "An open-source voice-agent ecosystem with training data, models, asynchronous execution, and unusually strong reported interruption results.",
-  "body": "",
-  "link": "https://arxiv.org/abs/2612.13684v1",
-  "sourceApp": "Exa",
-  "createdAt": "2026-12-11T18:46:00Z",
-  "imageFile": "exa-radar-01.jpg",
-  "tab": "Research radar",
-  "tags": [
-   "voice",
-   "open-source"
-  ],
-  "alternatives": "",
-  "seed": true
- },
- {
-  "id": "EXA-RADAR-02",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "TranscribePsy-250M — multilingual speech recognition on-device",
-  "label": "arXiv",
-  "windowTitle": "TranscribePsy-250M",
-  "rationale": "A compact multilingual speech-recognition model aimed at the quality and efficiency tradeoffs that matter on small devices.",
-  "body": "",
-  "link": "https://arxiv.org/abs/2612.01891",
-  "sourceApp": "Exa",
-  "createdAt": "2026-12-11T18:45:00Z",
-  "imageFile": "exa-radar-02.jpg",
-  "tab": "Research radar",
-  "tags": [
-   "speech",
-   "on-device"
-  ],
-  "alternatives": "",
-  "seed": true
- },
- {
-  "id": "EXA-RADAR-03",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "MNN-Pocket-0.3B — a tiny on-device model",
-  "label": "arXiv",
-  "windowTitle": "MNN-Pocket-0.3B",
-  "rationale": "A 0.3B-parameter system worth testing where memory, latency, and offline operation matter more than raw scale.",
-  "body": "",
-  "link": "https://arxiv.org/abs/2611.12311v1",
-  "sourceApp": "Exa",
-  "createdAt": "2026-12-11T18:44:00Z",
-  "imageFile": "exa-radar-03.jpg",
-  "tab": "Research radar",
-  "tags": [
-   "small-model",
-   "on-device"
-  ],
-  "alternatives": "",
-  "seed": true
- },
- {
-  "id": "EXA-RADAR-04",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "Millie 2 — streaming a 177B model on phones",
-  "label": "arXiv",
-  "windowTitle": "Millie 2",
-  "rationale": "A technically surprising system claiming phone-based streaming of a 177B model with million-token context; the implementation details deserve scrutiny.",
-  "body": "",
-  "link": "https://arxiv.org/abs/2611.41874",
-  "sourceApp": "Exa",
-  "createdAt": "2026-12-11T18:43:00Z",
-  "imageFile": "exa-radar-04.jpg",
-  "tab": "Research radar",
-  "tags": [
-   "mobile",
-   "inference"
-  ],
-  "alternatives": "",
-  "seed": true
- },
- {
-  "id": "EXA-RADAR-05",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "MobileLLM-R2 — on-device reasoning and agents",
-  "label": "arXiv",
-  "windowTitle": "MobileLLM-R2",
-  "rationale": "Research focused on moving small on-device language models beyond chat toward reasoning and agentic tasks.",
-  "body": "",
-  "link": "https://arxiv.org/html/2611.39870v1",
-  "sourceApp": "Exa",
-  "createdAt": "2026-12-11T18:42:00Z",
-  "imageFile": "exa-radar-05.jpg",
-  "tab": "Research radar",
-  "tags": [
-   "mobile",
-   "agents"
-  ],
-  "alternatives": "",
-  "seed": true
- },
- {
-  "id": "EXA-RADAR-06",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "vLLM-Omni — one runtime for multimodal generation",
-  "label": "arXiv",
-  "windowTitle": "vLLM-Omni",
-  "rationale": "A unified serving runtime for multimodal generation, useful for testing whether omni-model infrastructure can become as practical as text serving.",
-  "body": "",
-  "link": "https://doi.org/10.48550/arxiv.2610.09307",
-  "sourceApp": "Exa",
-  "createdAt": "2026-12-11T18:41:00Z",
-  "imageFile": "exa-radar-06.jpg",
-  "tab": "Research radar",
-  "tags": [
-   "multimodal",
-   "runtime"
   ],
   "alternatives": "",
   "seed": true
@@ -1897,2302 +2323,6 @@
    ],
    "seen": "GEOFF BENNETT Design Engineer & Creative Technologist ## About Geoff Bennett is a design engineer with a decade’s experience building interactive products and experiences with artists, independent labels and global brands like PUMA, Meta, M",
    "visibleText": "Geoff Bennett | Design Engineer & Creative Technologist"
-  }
- },
- {
-  "id": "2F2366DD-8701-424C-B590-59EACEAD8A35",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
-  "label": "huggingface.co",
-  "windowTitle": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
-  "rationale": "#  Published December 3, 2026 Kyle Wiggers We're introducing Molmo 3, a vision-language family of models with open weights, data, and code that brings together scene geometry understanding, 3D grounding, and spatial and embodied reasoning w",
-  "body": "",
-  "link": "https://huggingface.co/blog/allenai/molmo3",
-  "sourceApp": "huggingface.co",
-  "createdAt": "2026-12-03T00:00:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-12-03T00:00:00Z",
-   "model": "exa-enrichment",
-   "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "#  Published December 3, 2026 Kyle Wiggers We're introducing Molmo 3, a vision-language family of models with open weights, data, and code that brings together scene geometry understanding, 3D grounding, and spatial and embodied reasoning w",
-   "visibleText": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model"
-  }
- },
- {
-  "id": "3DCBE89C-834F-4033-A477-486209435068",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "meta-muse-spark-open.md",
-  "label": "github.com",
-  "windowTitle": "meta-muse-spark-open.md",
-  "rationale": "# Welcome Muse Spark Open: open-weight frontier multimodal mixture-of-experts model from Meta Muse Spark Open is an open-weight model from Meta.",
-  "body": "",
-  "link": "https://github.com/huggingface/blog/blob/main/meta-muse-spark-open.md",
-  "sourceApp": "github.com",
-  "createdAt": "2026-11-20T12:22:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-20T12:22:00Z",
-   "model": "exa-enrichment",
-   "title": "meta-muse-spark-open.md",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "# Welcome Muse Spark Open: open-weight frontier multimodal mixture-of-experts model from Meta Muse Spark Open is an open-weight model from Meta.",
-   "visibleText": "meta-muse-spark-open.md"
-  }
- },
- {
-  "id": "9FF4425C-E537-4A09-9D68-9D7553A6E1A9",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "allenai/molmoweb2_9B · Hugging Face",
-  "label": "huggingface.co",
-  "windowTitle": "allenai/molmoweb2_9B · Hugging Face",
-  "rationale": "# MolmoWeb2-9B This is MolmoWeb2-9B, the final (RL) model at the 9B size.",
-  "body": "",
-  "link": "https://huggingface.co/allenai/molmoweb2_9B",
-  "sourceApp": "huggingface.co",
-  "createdAt": "2026-11-19T12:23:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-19T12:23:00Z",
-   "model": "exa-enrichment",
-   "title": "allenai/molmoweb2_9B · Hugging Face",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "# MolmoWeb2-9B This is MolmoWeb2-9B, the final (RL) model at the 9B size.",
-   "visibleText": "allenai/molmoweb2_9B · Hugging Face"
-  }
- },
- {
-  "id": "73357C4E-CE7C-4655-86F1-6E47FE866279",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "zgcagi/ZGCM-1.5-27B · Hugging Face",
-  "label": "huggingface.co",
-  "windowTitle": "zgcagi/ZGCM-1.5-27B · Hugging Face",
-  "rationale": "ZGCM Team · Zhongguancun Academy · Zhongguancun Institute of Artificial Intelligence ## Introduction ZGCM-1.5-27B is a fully open 27B-parameter multimodal agentic language model post-trained from Qwen3.8-27B, supporting 262,144 tokens (256K",
-  "body": "",
-  "link": "https://huggingface.co/zgcagi/ZGCM-1.5-27B",
-  "sourceApp": "huggingface.co",
-  "createdAt": "2026-11-18T12:24:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-18T12:24:00Z",
-   "model": "exa-enrichment",
-   "title": "zgcagi/ZGCM-1.5-27B · Hugging Face",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "ZGCM Team · Zhongguancun Academy · Zhongguancun Institute of Artificial Intelligence ## Introduction ZGCM-1.5-27B is a fully open 27B-parameter multimodal agentic language model post-trained from Qwen3.8-27B, supporting 262,144 tokens (256K",
-   "visibleText": "zgcagi/ZGCM-1.5-27B · Hugging Face"
-  }
- },
- {
-  "id": "6036CD8B-3C6B-4D9A-A7E4-2826B2CA6F7A",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "MolmoWeb: An open agent for automating web tasks  | Ai2",
-  "label": "allenai.org",
-  "windowTitle": "MolmoWeb: An open agent for automating web tasks  | Ai2",
-  "rationale": "# MolmoWeb: An open agent for automating web tasks March 24, 2026 Update April 10: MolmoWeb code release We're releasing the full MolmoWeb codebase—the training code, eval harness, an annotation collection tool, a synthetic data generation",
-  "body": "",
-  "link": "https://allenai.org/blog/molmoweb",
-  "sourceApp": "allenai.org",
-  "createdAt": "2026-03-24T00:00:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-03-24T00:00:00Z",
-   "model": "exa-enrichment",
-   "title": "MolmoWeb: An open agent for automating web tasks  | Ai2",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "# MolmoWeb: An open agent for automating web tasks March 24, 2026 Update April 10: MolmoWeb code release We're releasing the full MolmoWeb codebase—the training code, eval harness, an annotation collection tool, a synthetic data generation",
-   "visibleText": "MolmoWeb: An open agent for automating web tasks  | Ai2"
-  }
- },
- {
-  "id": "0817346B-CF1D-4400-A63D-935583A5316A",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "fara | Fara1.5 – A family of frontier computer use agent models",
-  "label": "microsoft.github.io",
-  "windowTitle": "fara | Fara1.5 – A family of frontier computer use agent models",
-  "rationale": "## Updates - 2026-07-22 — Fara1.5 released!",
-  "body": "",
-  "link": "https://microsoft.github.io/fara/",
-  "sourceApp": "microsoft.github.io",
-  "createdAt": "2026-11-16T12:26:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-16T12:26:00Z",
-   "model": "exa-enrichment",
-   "title": "fara | Fara1.5 – A family of frontier computer use agent models",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "## Updates - 2026-07-22 — Fara1.5 released!",
-   "visibleText": "fara | Fara1.5 – A family of frontier computer use agent models"
-  }
- },
- {
-  "id": "FB6101DA-0EAE-41EE-B81F-159D86532ED8",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "Meta is back with Muse Glimmer: local, agentic, multimodal, and open source",
-  "label": "huggingface.co",
-  "windowTitle": "Meta is back with Muse Glimmer: local, agentic, multimodal, and open source",
-  "rationale": "# ! Published August 10, 2026 Pedro Cuenca pcuenq Great news from the OGs of open source LLMs!",
-  "body": "",
-  "link": "https://huggingface.co/blog/muse-glimmer",
-  "sourceApp": "huggingface.co",
-  "createdAt": "2026-08-10T00:00:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-08-10T00:00:00Z",
-   "model": "exa-enrichment",
-   "title": "Meta is back with Muse Glimmer: local, agentic, multimodal, and open source",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "# ! Published August 10, 2026 Pedro Cuenca pcuenq Great news from the OGs of open source LLMs!",
-   "visibleText": "Meta is back with Muse Glimmer: local, agentic, multimodal, and open source"
-  }
- },
- {
-  "id": "054F940D-56B6-4984-B811-90C39DA31775",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "moonshotai/Kimi-K2.5 · Hugging Face",
-  "label": "huggingface.co",
-  "windowTitle": "moonshotai/Kimi-K2.5 · Hugging Face",
-  "rationale": "## 1. Model Introduction Kimi K2.5 is an open-source, native multimodal agentic model built through continual pretraining on approximately 15 trillion mixed visual and text tokens atop Kimi-K2-Base.",
-  "body": "",
-  "link": "https://huggingface.co/moonshotai/Kimi-K2.5",
-  "sourceApp": "huggingface.co",
-  "createdAt": "2026-11-14T12:28:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-14T12:28:00Z",
-   "model": "exa-enrichment",
-   "title": "moonshotai/Kimi-K2.5 · Hugging Face",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "## 1. Model Introduction Kimi K2.5 is an open-source, native multimodal agentic model built through continual pretraining on approximately 15 trillion mixed visual and text tokens atop Kimi-K2-Base.",
-   "visibleText": "moonshotai/Kimi-K2.5 · Hugging Face"
-  }
- },
- {
-  "id": "1F464EF7-9E5C-413B-90BD-F6461EFD2480",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "microsoft/Magma-8B · Hugging Face",
-  "label": "huggingface.co",
-  "windowTitle": "microsoft/Magma-8B · Hugging Face",
-  "rationale": "### Model Description Magma is a multimodal agentic AI model that can generate text based on the input text and image.",
-  "body": "",
-  "link": "https://huggingface.co/microsoft/Magma-8B",
-  "sourceApp": "huggingface.co",
-  "createdAt": "2026-11-13T12:29:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-13T12:29:00Z",
-   "model": "exa-enrichment",
-   "title": "microsoft/Magma-8B · Hugging Face",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "### Model Description Magma is a multimodal agentic AI model that can generate text based on the input text and image.",
-   "visibleText": "microsoft/Magma-8B · Hugging Face"
-  }
- },
- {
-  "id": "0AF7A3DA-B7C4-45B1-8D3E-4ED9948680FB",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "IFM/K2-Horizon-375B-A23B · Hugging Face",
-  "label": "huggingface.co",
-  "windowTitle": "IFM/K2-Horizon-375B-A23B · Hugging Face",
-  "rationale": "# K2-Horizon-375B-A23B K2-Horizon-375B-A23B is the flagship of the K2-Horizon family: a sparse Mixture-of-Experts model that stores 375B parameters and runs 23B per token, with a 512K context window.",
-  "body": "",
-  "link": "https://huggingface.co/IFM/K2-Horizon-375B-A23B",
-  "sourceApp": "huggingface.co",
-  "createdAt": "2026-09-28T00:00:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-09-28T00:00:00Z",
-   "model": "exa-enrichment",
-   "title": "IFM/K2-Horizon-375B-A23B · Hugging Face",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "# K2-Horizon-375B-A23B K2-Horizon-375B-A23B is the flagship of the K2-Horizon family: a sparse Mixture-of-Experts model that stores 375B parameters and runs 23B per token, with a 512K context window.",
-   "visibleText": "IFM/K2-Horizon-375B-A23B · Hugging Face"
-  }
- },
- {
-  "id": "B8219DD4-7177-4660-9D07-091FDE0FBF7B",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "microsoft/Magma",
-  "label": "github.com",
-  "windowTitle": "microsoft/Magma",
-  "rationale": "## :sparkles: Highlights * **Digital and Physical Worlds:** Magma is the first-ever foundation model for multimodal AI agents, designed to handle complex interactions across both virtual and real environments!",
-  "body": "",
-  "link": "https://github.com/microsoft/Magma",
-  "sourceApp": "github.com",
-  "createdAt": "2026-11-11T12:31:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-11T12:31:00Z",
-   "model": "exa-enrichment",
-   "title": "microsoft/Magma",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "## :sparkles: Highlights * **Digital and Physical Worlds:** Magma is the first-ever foundation model for multimodal AI agents, designed to handle complex interactions across both virtual and real environments!",
-   "visibleText": "microsoft/Magma"
-  }
- },
- {
-  "id": "4B2B952E-142D-480D-99A9-C8CFB7B13C3A",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "Molmo 3 brings open-source 3D spatial understanding to compact vision models",
-  "label": "the-decoder.com",
-  "windowTitle": "Molmo 3 brings open-source 3D spatial understanding to compact vision models",
-  "rationale": "Jonathan ... LinkedIn Profile of Jonathan Kemper Dec 12, 2026 ...",
-  "body": "",
-  "link": "https://the-decoder.com/molmo-3-brings-open-source-3d-spatial-understanding-to-compact-vision-models/",
-  "sourceApp": "the-decoder.com",
-  "createdAt": "2026-12-12T12:41:15Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-12-12T12:41:15Z",
-   "model": "exa-enrichment",
-   "title": "Molmo 3 brings open-source 3D spatial understanding to compact vision models",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "Jonathan ... LinkedIn Profile of Jonathan Kemper Dec 12, 2026 ...",
-   "visibleText": "Molmo 3 brings open-source 3D spatial understanding to compact vision models"
-  }
- },
- {
-  "id": "ED1D03DD-2767-4286-BCA3-425E36F903DA",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "ETA0-27B | Open-Weight Embodied Agentic Model — OpenETA",
-  "label": "openmoss.ai",
-  "windowTitle": "ETA0-27B | Open-Weight Embodied Agentic Model — OpenETA",
-  "rationale": "OpenETA Phase 2 · December 2026 # ETA0-27B An Open-Weight Embodied Agentic Model for Physical Closed Loops.",
-  "body": "",
-  "link": "https://openmoss.ai/OpenETA/",
-  "sourceApp": "openmoss.ai",
-  "createdAt": "2026-11-09T12:33:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-09T12:33:00Z",
-   "model": "exa-enrichment",
-   "title": "ETA0-27B | Open-Weight Embodied Agentic Model — OpenETA",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "OpenETA Phase 2 · December 2026 # ETA0-27B An Open-Weight Embodied Agentic Model for Physical Closed Loops.",
-   "visibleText": "ETA0-27B | Open-Weight Embodied Agentic Model — OpenETA"
-  }
- },
- {
-  "id": "216EA664-1F54-481C-B8AD-1FABFF3A4B77",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "README.md · allenai/MolmoWeb-8B at main",
-  "label": "huggingface.co",
-  "windowTitle": "README.md · allenai/MolmoWeb-8B at main",
-  "rationale": "MolmoWeb is a family of fully open multimodal web agents.",
-  "body": "",
-  "link": "https://huggingface.co/allenai/MolmoWeb-8B/blob/main/README.md",
-  "sourceApp": "huggingface.co",
-  "createdAt": "2026-11-08T12:34:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-08T12:34:00Z",
-   "model": "exa-enrichment",
-   "title": "README.md · allenai/MolmoWeb-8B at main",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "MolmoWeb is a family of fully open multimodal web agents.",
-   "visibleText": "README.md · allenai/MolmoWeb-8B at main"
-  }
- },
- {
-  "id": "2F7FD56B-CAAA-430D-B853-E20BC9F12FB2",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "OpenGVLab/ScaleCUA-7B · Hugging Face",
-  "label": "huggingface.co",
-  "windowTitle": "OpenGVLab/ScaleCUA-7B · Hugging Face",
-  "rationale": "# SCALECUA: SCALING UP COMPUTER USE AGENTS WITH CROSS-PLATFORM DATA [📂 GitHub] [📜 Paper] [🚀 Quick Start] ## Introduction Recent advances in Vision-Language Models have enabled the development of agents capable of automating interactions",
-  "body": "",
-  "link": "https://huggingface.co/OpenGVLab/ScaleCUA-7B",
-  "sourceApp": "huggingface.co",
-  "createdAt": "2026-11-07T12:35:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-07T12:35:00Z",
-   "model": "exa-enrichment",
-   "title": "OpenGVLab/ScaleCUA-7B · Hugging Face",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "# SCALECUA: SCALING UP COMPUTER USE AGENTS WITH CROSS-PLATFORM DATA [📂 GitHub] [📜 Paper] [🚀 Quick Start] ## Introduction Recent advances in Vision-Language Models have enabled the development of agents capable of automating interactions",
-   "visibleText": "OpenGVLab/ScaleCUA-7B · Hugging Face"
-  }
- },
- {
-  "id": "19611B63-ABD2-4585-8D46-38C7ADD5213F",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "Multimedia-Semantic-Analytics-Lab/PerceptionDLM",
-  "label": "github.com",
-  "windowTitle": "Multimedia-Semantic-Analytics-Lab/PerceptionDLM",
-  "rationale": "- Created: 2026-06-19T03:38:53Z ...",
-  "body": "",
-  "link": "https://github.com/MSALab-PKU/PerceptionDLM",
-  "sourceApp": "github.com",
-  "createdAt": "2026-11-06T12:36:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-06T12:36:00Z",
-   "model": "exa-enrichment",
-   "title": "Multimedia-Semantic-Analytics-Lab/PerceptionDLM",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "- Created: 2026-06-19T03:38:53Z ...",
-   "visibleText": "Multimedia-Semantic-Analytics-Lab/PerceptionDLM"
-  }
- },
- {
-  "id": "416E90BF-91CC-45BA-B247-5E2B5D55BEE7",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "Multiverse Computing Ash: the offline robot model for an 8 GB Jetson, its benchmarks, setup and license | OpenTools",
-  "label": "opentools.ai",
-  "windowTitle": "Multiverse Computing Ash: the offline robot model for an 8 GB Jetson, its benchmarks, setup and license | OpenTools",
-  "rationale": "By OpenTools Team · December 11, 2026 Multiverse Computing's Ash compresses the pi0.5 robot model to about 1.5B parameters so it runs offline on an 8 GB Jetson.",
-  "body": "",
-  "link": "https://opentools.ai/news/multiverse-computing-ash-robot-model-jetson-license-setup-guide",
-  "sourceApp": "opentools.ai",
-  "createdAt": "2026-12-11T12:16:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-12-11T12:16:00Z",
-   "model": "exa-enrichment",
-   "title": "Multiverse Computing Ash: the offline robot model for an 8 GB Jetson, its benchmarks, setup and license | OpenTools",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "By OpenTools Team · December 11, 2026 Multiverse Computing's Ash compresses the pi0.5 robot model to about 1.5B parameters so it runs offline on an 8 GB Jetson.",
-   "visibleText": "Multiverse Computing Ash: the offline robot model for an 8 GB Jetson, its benchmarks, setup and license | OpenTools"
-  }
- },
- {
-  "id": "35461987-9838-467D-81A7-19C6921823B2",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "Agnes-AI/Agnes-3.0-Flash · Hugging Face",
-  "label": "huggingface.co",
-  "windowTitle": "Agnes-AI/Agnes-3.0-Flash · Hugging Face",
-  "rationale": "# Agnes-3.0-Flash Preview ## Model version clarification This repository contains an earlier open-weight Preview checkpoint of Agnes 3.0 Flash.",
-  "body": "",
-  "link": "https://huggingface.co/Agnes-AI/Agnes-3.0-Flash",
-  "sourceApp": "huggingface.co",
-  "createdAt": "2026-11-04T12:38:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-04T12:38:00Z",
-   "model": "exa-enrichment",
-   "title": "Agnes-AI/Agnes-3.0-Flash · Hugging Face",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "# Agnes-3.0-Flash Preview ## Model version clarification This repository contains an earlier open-weight Preview checkpoint of Agnes 3.0 Flash.",
-   "visibleText": "Agnes-AI/Agnes-3.0-Flash · Hugging Face"
-  }
- },
- {
-  "id": "8D886D12-382E-4B42-8442-64EA2C36EC34",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "RUC-NLPIR/OmniAtlas-Qwen2.5-7B · Hugging Face",
-  "label": "huggingface.co",
-  "windowTitle": "RUC-NLPIR/OmniAtlas-Qwen2.5-7B · Hugging Face",
-  "rationale": "# O m n i Atlas: Omni-Modal Foundation Agent This is the official checkpoint for the OmniAtlas-Qwen2.5-7B model, as introduced in the paper OmniGAIA: Towards Native Omni-Modal AI Agents.",
-  "body": "",
-  "link": "https://huggingface.co/RUC-NLPIR/OmniAtlas-Qwen2.5-7B",
-  "sourceApp": "huggingface.co",
-  "createdAt": "2026-11-03T12:39:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-03T12:39:00Z",
-   "model": "exa-enrichment",
-   "title": "RUC-NLPIR/OmniAtlas-Qwen2.5-7B · Hugging Face",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "# O m n i Atlas: Omni-Modal Foundation Agent This is the official checkpoint for the OmniAtlas-Qwen2.5-7B model, as introduced in the paper OmniGAIA: Towards Native Omni-Modal AI Agents.",
-   "visibleText": "RUC-NLPIR/OmniAtlas-Qwen2.5-7B · Hugging Face"
-  }
- },
- {
-  "id": "22184ECE-C067-4F97-A80E-67EDDCAE1B97",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "README.md",
-  "label": "github.com",
-  "windowTitle": "README.md",
-  "rationale": "# 🪐 SenseNova-MARS: Empowering Multimodal Agentic Reasoning and Search via Reinforcement Learning ## News - 2026.04.09: We are excited that our paper has been accepted to CVPR 2026 as a Highlight paper!",
-  "body": "",
-  "link": "https://github.com/OpenSenseNova/SenseNova-MARS/blob/main/README.md",
-  "sourceApp": "github.com",
-  "createdAt": "2026-11-02T12:40:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-02T12:40:00Z",
-   "model": "exa-enrichment",
-   "title": "README.md",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "# 🪐 SenseNova-MARS: Empowering Multimodal Agentic Reasoning and Search via Reinforcement Learning ## News - 2026.04.09: We are excited that our paper has been accepted to CVPR 2026 as a Highlight paper!",
-   "visibleText": "README.md"
-  }
- },
- {
-  "id": "23668B99-7A02-4A0A-B326-BCC36CFB86BB",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "MultiverseComputingCAI/Comet_60B_A12B_BF16 · Hugging Face",
-  "label": "huggingface.co",
-  "windowTitle": "MultiverseComputingCAI/Comet_60B_A12B_BF16 · Hugging Face",
-  "rationale": "# Comet 60B 50% Fewer Parameters · Text, Image & Video Input · MTP Speculative Decoding ...",
-  "body": "",
-  "link": "https://huggingface.co/MultiverseComputingCAI/Comet_60B_A12B_BF16",
-  "sourceApp": "huggingface.co",
-  "createdAt": "2026-11-01T12:41:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-01T12:41:00Z",
-   "model": "exa-enrichment",
-   "title": "MultiverseComputingCAI/Comet_60B_A12B_BF16 · Hugging Face",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "# Comet 60B 50% Fewer Parameters · Text, Image & Video Input · MTP Speculative Decoding ...",
-   "visibleText": "MultiverseComputingCAI/Comet_60B_A12B_BF16 · Hugging Face"
-  }
- },
- {
-  "id": "6440F219-08BF-4AB3-9CFA-F145CEAC6307",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "Search code, repositories, users, issues, pull requests...",
-  "label": "github.com",
-  "windowTitle": "Search code, repositories, users, issues, pull requests...",
-  "rationale": "# HPT - Open Multimodal Large Language Models Hyper-Pretrained Transformers (HPT) is a novel multimodal LLM framework from HyperGAI, and has been trained for vision-language models that are capable of understanding both textual and visual inputs.",
-  "body": "",
-  "link": "https://github.com/hypergai/hpt",
-  "sourceApp": "github.com",
-  "createdAt": "2024-03-19T01:31:08Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2024-03-19T01:31:08Z",
-   "model": "exa-enrichment",
-   "title": "Search code, repositories, users, issues, pull requests...",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "# HPT - Open Multimodal Large Language Models Hyper-Pretrained Transformers (HPT) is a novel multimodal LLM framework from HyperGAI, and has been trained for vision-language models that are capable of understanding both textual and visual inputs.",
-   "visibleText": "Search code, repositories, users, issues, pull requests..."
-  }
- },
- {
-  "id": "830E9EB2-9F85-4DCF-B4B0-6B3426F39351",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "TypeSafeAI/Step-5-Preview-BF16 · Hugging Face",
-  "label": "huggingface.co",
-  "windowTitle": "TypeSafeAI/Step-5-Preview-BF16 · Hugging Face",
-  "rationale": "# Step-5-Preview 🔥 Step-5-Preview is now available!",
-  "body": "",
-  "link": "https://huggingface.co/TypeSafeAI/Step-5-Preview-BF16",
-  "sourceApp": "huggingface.co",
-  "createdAt": "2026-10-30T12:43:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-10-30T12:43:00Z",
-   "model": "exa-enrichment",
-   "title": "TypeSafeAI/Step-5-Preview-BF16 · Hugging Face",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "# Step-5-Preview 🔥 Step-5-Preview is now available!",
-   "visibleText": "TypeSafeAI/Step-5-Preview-BF16 · Hugging Face"
-  }
- },
- {
-  "id": "7CAB4F06-D9C5-48E9-B9F7-848ED3A3BE95",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "allenai/MolmoAct-7B-O-0812 · Hugging Face",
-  "label": "huggingface.co",
-  "windowTitle": "allenai/MolmoAct-7B-O-0812 · Hugging Face",
-  "rationale": "# MolmoAct 7B-O MolmoAct is a fully open-source action reasoning model for robotic manipulation developed by the Allen Institute for AI.",
-  "body": "",
-  "link": "https://huggingface.co/allenai/MolmoAct-7B-O-0812",
-  "sourceApp": "huggingface.co",
-  "createdAt": "2026-10-29T12:44:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-10-29T12:44:00Z",
-   "model": "exa-enrichment",
-   "title": "allenai/MolmoAct-7B-O-0812 · Hugging Face",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "# MolmoAct 7B-O MolmoAct is a fully open-source action reasoning model for robotic manipulation developed by the Allen Institute for AI.",
-   "visibleText": "allenai/MolmoAct-7B-O-0812 · Hugging Face"
-  }
- },
- {
-  "id": "4E4FB02F-EFF0-41D7-B754-19FECB28749D",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "om-ai-lab/VLX-Decide",
-  "label": "github.com",
-  "windowTitle": "om-ai-lab/VLX-Decide",
-  "rationale": "- Default branch: main - Created: 2026-12-06T07:59:15Z ...",
-  "body": "",
-  "link": "https://github.com/om-ai-lab/vlx-decide",
-  "sourceApp": "github.com",
-  "createdAt": "2026-12-12T12:45:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-12-12T12:45:00Z",
-   "model": "exa-enrichment",
-   "title": "om-ai-lab/VLX-Decide",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "- Default branch: main - Created: 2026-12-06T07:59:15Z ...",
-   "visibleText": "om-ai-lab/VLX-Decide"
-  }
- },
- {
-  "id": "A5B44E97-FEB6-4B1C-962F-CB66AE60E58A",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "Molmo 3: Run a 3D-Seeing Vision Model on One GPU — Setup, Scores, and Where It Actually Wins - DEV Community",
-  "label": "dev.to",
-  "windowTitle": "Molmo 3: Run a 3D-Seeing Vision Model on One GPU — Setup, Scores, and Where It Actually Wins - DEV Community",
-  "rationale": "By Shivam Kumar · 7 December 2026 Ai2 dropped Molmo 3 on 3 December 2026, and it does something most vision models cannot: it understands the space inside a photo.",
-  "body": "",
-  "link": "https://dev.to/shivaysinghrajput/molmo-3-run-a-3d-seeing-vision-model-on-one-gpu-setup-scores-and-where-it-actually-wins-5c7",
-  "sourceApp": "dev.to",
-  "createdAt": "2026-12-07T04:31:43Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-12-07T04:31:43Z",
-   "model": "exa-enrichment",
-   "title": "Molmo 3: Run a 3D-Seeing Vision Model on One GPU — Setup, Scores, and Where It Actually Wins - DEV Community",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "By Shivam Kumar · 7 December 2026 Ai2 dropped Molmo 3 on 3 December 2026, and it does something most vision models cannot: it understands the space inside a photo.",
-   "visibleText": "Molmo 3: Run a 3D-Seeing Vision Model on One GPU — Setup, Scores, and Where It Actually Wins - DEV Community"
-  }
- },
- {
-  "id": "DDECA4D1-E414-4AAE-B38D-5CC142DF7BD9",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "Fara-7B: An Efficient Agentic Model for Computer Use - Microsoft Research",
-  "label": "microsoft.com",
-  "windowTitle": "Fara-7B: An Efficient Agentic Model for Computer Use - Microsoft Research",
-  "rationale": "# Fara-7B: An Efficient Agentic Model for Computer Use Published November 24, 2025 By Ahmed Awadallah , Partner Research Manager Akshay Nambi , Principal Researcher Alexey Taymanov , Principal Software Engineer Aravind Rajeswaran , Principa",
-  "body": "",
-  "link": "https://www.microsoft.com/en-us/research/blog/fara-7b-an-efficient-agentic-model-for-computer-use/",
-  "sourceApp": "microsoft.com",
-  "createdAt": "2025-11-24T18:00:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2025-11-24T18:00:00Z",
-   "model": "exa-enrichment",
-   "title": "Fara-7B: An Efficient Agentic Model for Computer Use - Microsoft Research",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "# Fara-7B: An Efficient Agentic Model for Computer Use Published November 24, 2025 By Ahmed Awadallah , Partner Research Manager Akshay Nambi , Principal Researcher Alexey Taymanov , Principal Software Engineer Aravind Rajeswaran , Principa",
-   "visibleText": "Fara-7B: An Efficient Agentic Model for Computer Use - Microsoft Research"
-  }
- },
- {
-  "id": "C55BCB2C-8EBD-41B1-98CF-72C17ABB889F",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "Muse Spark Open | OpenLM.ai",
-  "label": "openlm.ai",
-  "windowTitle": "Muse Spark Open | OpenLM.ai",
-  "rationale": "# Muse Spark Open ## Research❖ Meta Muse Spark Open is an 816B total/42B active parameter open weights model with a context window of 1M tokens.",
-  "body": "",
-  "link": "https://openlm.ai/muse-spark-open/",
-  "sourceApp": "openlm.ai",
-  "createdAt": "2026-10-15T00:00:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-10-15T00:00:00Z",
-   "model": "exa-enrichment",
-   "title": "Muse Spark Open | OpenLM.ai",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "# Muse Spark Open ## Research❖ Meta Muse Spark Open is an 816B total/42B active parameter open weights model with a context window of 1M tokens.",
-   "visibleText": "Muse Spark Open | OpenLM.ai"
-  }
- },
- {
-  "id": "A6BF1436-F6B7-4C5C-9D0B-E0C096CA02F4",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "N/A",
-  "label": "huggingface.co",
-  "windowTitle": "N/A",
-  "rationale": "and ... The model is designed for research purposes and aimed at knowledge-sharing and accelerating research in ...",
-  "body": "",
-  "link": "https://huggingface.co/microsoft/Magma-8B/raw/main/README.md",
-  "sourceApp": "huggingface.co",
-  "createdAt": "2026-12-08T12:49:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-12-08T12:49:00Z",
-   "model": "exa-enrichment",
-   "title": "N/A",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "and ... The model is designed for research purposes and aimed at knowledge-sharing and accelerating research in ...",
-   "visibleText": "N/A"
-  }
- },
- {
-  "id": "78079692-A2DF-42FE-8948-13A6B83680D3",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "Molmo2",
-  "label": "datocms-assets.com",
-  "windowTitle": "Molmo2",
-  "rationale": "##  Open Weights and Data for Vision-Language Models with Video Understanding and Grounding ...",
-  "body": "",
-  "link": "https://www.datocms-assets.com/64837/1765901660-molmo_v2_2026-techreport-3.pdf",
-  "sourceApp": "datocms-assets.com",
-  "createdAt": "2026-12-07T12:50:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-12-07T12:50:00Z",
-   "model": "exa-enrichment",
-   "title": "Molmo2",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "##  Open Weights and Data for Vision-Language Models with Video Understanding and Grounding ...",
-   "visibleText": "Molmo2"
-  }
- },
- {
-  "id": "1D5B2455-1D95-4EA9-8CAE-EB46F12761C5",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "allenai/MolmoWeb-4B · Hugging Face",
-  "label": "huggingface.co",
-  "windowTitle": "allenai/MolmoWeb-4B · Hugging Face",
-  "rationale": "# MolmoWeb-4B ... Check out the new ... MolmoWeb is a family of fully open multimodal web agents.",
-  "body": "",
-  "link": "https://huggingface.co/allenai/MolmoWeb-4B",
-  "sourceApp": "huggingface.co",
-  "createdAt": "2026-12-06T12:51:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-12-06T12:51:00Z",
-   "model": "exa-enrichment",
-   "title": "allenai/MolmoWeb-4B · Hugging Face",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "# MolmoWeb-4B ... Check out the new ... MolmoWeb is a family of fully open multimodal web agents.",
-   "visibleText": "allenai/MolmoWeb-4B · Hugging Face"
-  }
- },
- {
-  "id": "E169973D-D711-4871-83B8-68BF7666D0EE",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "microsoft/Fara-7B · Hugging Face",
-  "label": "huggingface.co",
-  "windowTitle": "microsoft/Fara-7B · Hugging Face",
-  "rationale": "Developer: Microsoft Research Description: Fara-7B is Microsoft's first agentic small language model (SLM) designed specifically for computer use.",
-  "body": "",
-  "link": "https://huggingface.co/microsoft/Fara-7B",
-  "sourceApp": "huggingface.co",
-  "createdAt": "2026-12-05T12:52:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-12-05T12:52:00Z",
-   "model": "exa-enrichment",
-   "title": "microsoft/Fara-7B · Hugging Face",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "Developer: Microsoft Research Description: Fara-7B is Microsoft's first agentic small language model (SLM) designed specifically for computer use.",
-   "visibleText": "microsoft/Fara-7B · Hugging Face"
-  }
- },
- {
-  "id": "F8D57723-4616-4315-BBEE-2BF1212EE97D",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "K2 Horizon | OpenLM.ai",
-  "label": "openlm.ai",
-  "windowTitle": "K2 Horizon | OpenLM.ai",
-  "rationale": "## Research❖ IFM K2-Horizon-375B-A23B is the flagship of the K2 Horizon family: a sparse Mixture-of-Experts model that has 375B total parameters and activates 23B per token, with a 512K context window.",
-  "body": "",
-  "link": "https://openlm.ai/k2-horizon/",
-  "sourceApp": "openlm.ai",
-  "createdAt": "2026-12-04T12:53:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-12-04T12:53:00Z",
-   "model": "exa-enrichment",
-   "title": "K2 Horizon | OpenLM.ai",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "## Research❖ IFM K2-Horizon-375B-A23B is the flagship of the K2 Horizon family: a sparse Mixture-of-Experts model that has 375B total parameters and activates 23B per token, with a 512K context window.",
-   "visibleText": "K2 Horizon | OpenLM.ai"
-  }
- },
- {
-  "id": "8D3261E4-1274-4D69-8B43-C402ECA653FD",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "github- HPT :Features,Alternatives  | Toolerific",
-  "label": "toolerific.ai",
-  "windowTitle": "github- HPT :Features,Alternatives  | Toolerific",
-  "rationale": "- [5/03] 🔥 Releasing HPT 1.5 Air, our best open-sourced 8B Multimodal LLM with Llama 3.",
-  "body": "",
-  "link": "https://toolerific.ai/ai-tools/opensource/HyperGAI-HPT",
-  "sourceApp": "toolerific.ai",
-  "createdAt": "2026-12-03T12:54:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-12-03T12:54:00Z",
-   "model": "exa-enrichment",
-   "title": "github- HPT :Features,Alternatives  | Toolerific",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "- [5/03] 🔥 Releasing HPT 1.5 Air, our best open-sourced 8B Multimodal LLM with Llama 3.",
-   "visibleText": "github- HPT :Features,Alternatives  | Toolerific"
-  }
- },
- {
-  "id": "3D0F6F16-237E-4DCC-A4C4-E4F2E3171792",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "ATH-MaaS/Awesome-Unified-Multimodal-Models",
-  "label": "github.com",
-  "windowTitle": "ATH-MaaS/Awesome-Unified-Multimodal-Models",
-  "rationale": "This repository provides a comprehensive collection of resources related to unified multimodal models, featuring: - A survey of advances, challenges, and timelines for unified models ...",
-  "body": "",
-  "link": "https://github.com/ATH-MaaS/Awesome-Unified-Multimodal-Models",
-  "sourceApp": "github.com",
-  "createdAt": "2026-12-02T12:55:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-12-02T12:55:00Z",
-   "model": "exa-enrichment",
-   "title": "ATH-MaaS/Awesome-Unified-Multimodal-Models",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "This repository provides a comprehensive collection of resources related to unified multimodal models, featuring: - A survey of advances, challenges, and timelines for unified models ...",
-   "visibleText": "ATH-MaaS/Awesome-Unified-Multimodal-Models"
-  }
- },
- {
-  "id": "C5E310A9-5E0A-42E7-AA48-768DB7FB9B2B",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "Molmo  | Ai2",
-  "label": "allenai.org",
-  "windowTitle": "Molmo  | Ai2",
-  "rationale": "# Molmo A family of open state-of-the-art multimodal AI models September 25, 2024 # Introducing Molmo Molmo is a family of open state-of-the-art multimodal AI models.",
-  "body": "",
-  "link": "https://allenai.org/blog/molmo",
-  "sourceApp": "allenai.org",
-  "createdAt": "2024-09-25T00:00:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2024-09-25T00:00:00Z",
-   "model": "exa-enrichment",
-   "title": "Molmo  | Ai2",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "# Molmo A family of open state-of-the-art multimodal AI models September 25, 2024 # Introducing Molmo Molmo is a family of open state-of-the-art multimodal AI models.",
-   "visibleText": "Molmo  | Ai2"
-  }
- },
- {
-  "id": "5E8CA3A4-BAA8-4C4B-B011-AAC526E97100",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "ATH-MaaS/Awesome-Unified-Multimodal-Models",
-  "label": "github.com",
-  "windowTitle": "ATH-MaaS/Awesome-Unified-Multimodal-Models",
-  "rationale": "This repository provides a comprehensive collection of resources related to unified multimodal models, featuring: ...",
-  "body": "",
-  "link": "https://github.com/AIDC-AI/Awesome-Unified-Multimodal-Models/",
-  "sourceApp": "github.com",
-  "createdAt": "2026-11-30T12:57:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-30T12:57:00Z",
-   "model": "exa-enrichment",
-   "title": "ATH-MaaS/Awesome-Unified-Multimodal-Models",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "This repository provides a comprehensive collection of resources related to unified multimodal models, featuring: ...",
-   "visibleText": "ATH-MaaS/Awesome-Unified-Multimodal-Models"
-  }
- },
- {
-  "id": "7CBE12EA-F345-4300-9543-733F7E3B8810",
-  "kind": "link",
-  "project": "Models worth trying",
-  "title": "README.md",
-  "label": "github.com",
-  "windowTitle": "README.md",
-  "rationale": "- Categorized lists of diffusion-based, autoregressive (MLLM), and hybrid architectures for unified image–text ...",
-  "body": "",
-  "link": "https://github.com/AIDC-AI/Awesome-Unified-Multimodal-Models/blob/main/README.md",
-  "sourceApp": "github.com",
-  "createdAt": "2026-11-29T12:58:00Z",
-  "tab": "Model",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-29T12:58:00Z",
-   "model": "exa-enrichment",
-   "title": "README.md",
-   "topic": "Model",
-   "tags": [
-    "model"
-   ],
-   "seen": "- Categorized lists of diffusion-based, autoregressive (MLLM), and hybrid architectures for unified image–text ...",
-   "visibleText": "README.md"
-  }
- },
- {
-  "id": "7A46C41E-0575-4381-BB87-C32558B77B80",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Build, ship, and debug apps with DigitalOcean Harness Runtime and App Platform | DigitalOcean",
-  "label": "digitalocean.com",
-  "windowTitle": "Build, ship, and debug apps with DigitalOcean Harness Runtime and App Platform | DigitalOcean",
-  "rationale": "# Build, ship, and debug apps with DigitalOcean Harness Runtime and App Platform By DigitalOcean - Updated: December 9, 2026 - 4 min read Table of contents An agent in a DigitalOcean Harness Runtime session can build a working app.",
-  "body": "",
-  "link": "https://www.digitalocean.com/blog/harness-runtime-app-platform-integration",
-  "sourceApp": "digitalocean.com",
-  "createdAt": "2026-12-09T18:30:09Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-12-09T18:30:09Z",
-   "model": "exa-enrichment",
-   "title": "Build, ship, and debug apps with DigitalOcean Harness Runtime and App Platform | DigitalOcean",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "# Build, ship, and debug apps with DigitalOcean Harness Runtime and App Platform By DigitalOcean - Updated: December 9, 2026 - 4 min read Table of contents An agent in a DigitalOcean Harness Runtime session can build a working app.",
-   "visibleText": "Build, ship, and debug apps with DigitalOcean Harness Runtime and App Platform | DigitalOcean"
-  }
- },
- {
-  "id": "CF67FF4A-28DA-4E53-B842-20A850FC3EAE",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Programmatic tool calling in GitHub Copilot - GitHub Changelog",
-  "label": "blog.github.com",
-  "windowTitle": "Programmatic tool calling in GitHub Copilot - GitHub Changelog",
-  "rationale": "December 10, 2026• 1 minute read # Programmatic tool calling in GitHub Copilot How it works You can now opt in to programmatic tool calling in GitHub Copilot CLI, the GitHub Copilot app, Visual Studio Code, and the Copilot SDK, available in public preview.",
-  "body": "",
-  "link": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/",
-  "sourceApp": "blog.github.com",
-  "createdAt": "2026-12-10T19:34:24Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-12-10T19:34:24Z",
-   "model": "exa-enrichment",
-   "title": "Programmatic tool calling in GitHub Copilot - GitHub Changelog",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "December 10, 2026• 1 minute read # Programmatic tool calling in GitHub Copilot How it works You can now opt in to programmatic tool calling in GitHub Copilot CLI, the GitHub Copilot app, Visual Studio Code, and the Copilot SDK, available in public preview.",
-   "visibleText": "Programmatic tool calling in GitHub Copilot - GitHub Changelog"
-  }
- },
- {
-  "id": "35DAE46C-5A80-493E-A1CD-453FC9B6DF52",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Genie Code CLI is Generally Available: A local coding agent for data and AI | Databricks Blog",
-  "label": "databricks.com",
-  "windowTitle": "Genie Code CLI is Generally Available: A local coding agent for data and AI | Databricks Blog",
-  "rationale": "December 10, 2026 # Genie Code CLI is Generally Available: A local coding agent for data and AI by Tanishq Maheshwari Summary - Work across local projects and Databricks: Genie Code CLI edits local files, builds resources, and runs queries",
-  "body": "",
-  "link": "https://www.databricks.com/blog/genie-code-cli-generally-available-local-coding-agent-data-and-ai",
-  "sourceApp": "databricks.com",
-  "createdAt": "2026-12-10T16:50:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-12-10T16:50:00Z",
-   "model": "exa-enrichment",
-   "title": "Genie Code CLI is Generally Available: A local coding agent for data and AI | Databricks Blog",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "December 10, 2026 # Genie Code CLI is Generally Available: A local coding agent for data and AI by Tanishq Maheshwari Summary - Work across local projects and Databricks: Genie Code CLI edits local files, builds resources, and runs queries",
-   "visibleText": "Genie Code CLI is Generally Available: A local coding agent for data and AI | Databricks Blog"
-  }
- },
- {
-  "id": "AC622443-8BBB-4EB1-8C6B-B970DC46493D",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Chrome DevTools for agents  |  Chrome for Developers",
-  "label": "developer.chrome.com",
-  "windowTitle": "Chrome DevTools for agents  |  Chrome for Developers",
-  "rationale": "# Chrome DevTools for agents Help your agent build, debug, and verify your code correctly.",
-  "body": "",
-  "link": "https://developer.chrome.com/docs/devtools/agents",
-  "sourceApp": "developer.chrome.com",
-  "createdAt": "2026-11-11T12:31:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-11T12:31:00Z",
-   "model": "exa-enrichment",
-   "title": "Chrome DevTools for agents  |  Chrome for Developers",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "# Chrome DevTools for agents Help your agent build, debug, and verify your code correctly.",
-   "visibleText": "Chrome DevTools for agents  |  Chrome for Developers"
-  }
- },
- {
-  "id": "77D7B604-A304-426A-95AD-403B37162F61",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Turf 1.0 — Turf",
-  "label": "turf.build",
-  "windowTitle": "Turf 1.0 — Turf",
-  "rationale": "# Turf 1.0 Released 2026-10-19. Turf™ 1.0 is here.",
-  "body": "",
-  "link": "https://turf.build/docs/releases/1-0/",
-  "sourceApp": "turf.build",
-  "createdAt": "2026-11-10T12:32:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-10T12:32:00Z",
-   "model": "exa-enrichment",
-   "title": "Turf 1.0 — Turf",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "# Turf 1.0 Released 2026-10-19. Turf™ 1.0 is here.",
-   "visibleText": "Turf 1.0 — Turf"
-  }
- },
- {
-  "id": "93A7DFEF-3A2A-4A42-9BD8-F334E4D5E82F",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Aspire: Compose distributed apps in code",
-  "label": "aspire.dev",
-  "windowTitle": "Aspire: Compose distributed apps in code",
-  "rationale": "## Install Aspire CLI Installs Aspire 17.0.0 · Released November 17, 2026 Release notes ### macOS curl -sSL https://aspire.dev/install.sh | bash curl -sSL https://aspire.dev/install.sh | bash -s -- -q staging curl -sSL https://aspire.dev/in",
-  "body": "",
-  "link": "https://aspire.dev/",
-  "sourceApp": "aspire.dev",
-  "createdAt": "2026-11-09T12:33:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-09T12:33:00Z",
-   "model": "exa-enrichment",
-   "title": "Aspire: Compose distributed apps in code",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "## Install Aspire CLI Installs Aspire 17.0.0 · Released November 17, 2026 Release notes ### macOS curl -sSL https://aspire.dev/install.sh | bash curl -sSL https://aspire.dev/install.sh | bash -s -- -q staging curl -sSL https://aspire.dev/in",
-   "visibleText": "Aspire: Compose distributed apps in code"
-  }
- },
- {
-  "id": "BDBEDD36-9111-4C8D-8118-CE4ACC917000",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Introducing Semaphore for AI Agents: An AI-Native Developer Experience for CI/CD",
-  "label": "semaphore.io",
-  "windowTitle": "Introducing Semaphore for AI Agents: An AI-Native Developer Experience for CI/CD",
-  "rationale": "#  14 May 2026 Written by: Pete Miloravac Pete Miloravac Pete Miloravac is a software engineer and educator at Semaphore.",
-  "body": "",
-  "link": "https://semaphore.io/blog/introducing-semaphore-for-ai-agents-an-ai-native-developer-experience-for-ci-cd",
-  "sourceApp": "semaphore.io",
-  "createdAt": "2026-11-08T12:34:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-08T12:34:00Z",
-   "model": "exa-enrichment",
-   "title": "Introducing Semaphore for AI Agents: An AI-Native Developer Experience for CI/CD",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "#  14 May 2026 Written by: Pete Miloravac Pete Miloravac Pete Miloravac is a software engineer and educator at Semaphore.",
-   "visibleText": "Introducing Semaphore for AI Agents: An AI-Native Developer Experience for CI/CD"
-  }
- },
- {
-  "id": "5518226F-6644-42CC-A1E7-4B47E8F55002",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Streamline your AI coding workflow with Chrome DevTools for agents 1.0  |  Blog  |  Chrome for Developers",
-  "label": "developer.chrome.com",
-  "windowTitle": "Streamline your AI coding workflow with Chrome DevTools for agents 1.0  |  Blog  |  Chrome for Developers",
-  "rationale": "Matthias Rohmer José Luis Zapata Published: May 19, 2026 AI coding tools are incredibly powerful at writing code, but they are often disconnected from its execution.",
-  "body": "",
-  "link": "https://developer.chrome.com/blog/devtools-for-agents-v1",
-  "sourceApp": "developer.chrome.com",
-  "createdAt": "2026-05-19T00:00:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-05-19T00:00:00Z",
-   "model": "exa-enrichment",
-   "title": "Streamline your AI coding workflow with Chrome DevTools for agents 1.0  |  Blog  |  Chrome for Developers",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "Matthias Rohmer José Luis Zapata Published: May 19, 2026 AI coding tools are incredibly powerful at writing code, but they are often disconnected from its execution.",
-   "visibleText": "Streamline your AI coding workflow with Chrome DevTools for agents 1.0  |  Blog  |  Chrome for Developers"
-  }
- },
- {
-  "id": "44C0E9FF-744A-48FC-B11B-842FBA6D27C1",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Launch AI tools without storing API keys",
-  "label": "pydantic.dev",
-  "windowTitle": "Launch AI tools without storing API keys",
-  "rationale": "> By Jiri Kuncar · 2026-05-18 · Pydantic AI Gateway, Pydantic Logfire, Company, New Features, Announcements > ...",
-  "body": "",
-  "link": "https://pydantic.dev/articles/logfire-gateway-launch",
-  "sourceApp": "pydantic.dev",
-  "createdAt": "2026-11-06T12:36:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-06T12:36:00Z",
-   "model": "exa-enrichment",
-   "title": "Launch AI tools without storing API keys",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "> By Jiri Kuncar · 2026-05-18 · Pydantic AI Gateway, Pydantic Logfire, Company, New Features, Announcements > ...",
-   "visibleText": "Launch AI tools without storing API keys"
-  }
- },
- {
-  "id": "0D1A0A0C-DD50-44BB-B64C-3C66A5B9D855",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Your Cloud should come with an app builder | Railway Blog",
-  "label": "blog.railway.com",
-  "windowTitle": "Your Cloud should come with an app builder | Railway Blog",
-  "rationale": "Mahmoud Abdelwahab Aug 13, 2026 # Your Cloud should come with an app builder Twenty minutes is apparently enough time for an agent to build and deploy an online multiplayer first-person shooter.",
-  "body": "",
-  "link": "https://blog.railway.com/p/dev-new",
-  "sourceApp": "blog.railway.com",
-  "createdAt": "2026-08-13T08:07:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-08-13T08:07:00Z",
-   "model": "exa-enrichment",
-   "title": "Your Cloud should come with an app builder | Railway Blog",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "Mahmoud Abdelwahab Aug 13, 2026 # Your Cloud should come with an app builder Twenty minutes is apparently enough time for an agent to build and deploy an online multiplayer first-person shooter.",
-   "visibleText": "Your Cloud should come with an app builder | Railway Blog"
-  }
- },
- {
-  "id": "52D9E6F0-27C7-4732-B07F-4BF7BA80B8F7",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Introducing eve - Vercel",
-  "label": "vercel.com",
-  "windowTitle": "Introducing eve - Vercel",
-  "rationale": "# Introducing eve +8 Shar Dara, Kevin Corbett, Casey Gowrie, Andrew Barba, Allen Zhou, Dima Voytenko, JJ Kasper, John Phamous, Timo Lins, Rui Conti 17 Jun 2026 Today, we are proud to introduce eve, an open-source agent framework for buildin",
-  "body": "",
-  "link": "https://vercel.com/blog/introducing-eve",
-  "sourceApp": "vercel.com",
-  "createdAt": "2026-06-17T04:00:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-06-17T04:00:00Z",
-   "model": "exa-enrichment",
-   "title": "Introducing eve - Vercel",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "# Introducing eve +8 Shar Dara, Kevin Corbett, Casey Gowrie, Andrew Barba, Allen Zhou, Dima Voytenko, JJ Kasper, John Phamous, Timo Lins, Rui Conti 17 Jun 2026 Today, we are proud to introduce eve, an open-source agent framework for buildin",
-   "visibleText": "Introducing eve - Vercel"
-  }
- },
- {
-  "id": "28FCFD5B-E05B-4353-A8A2-8D3865554BF4",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "AWS Blocks | Build local full-stack apps in seconds, deploy to AWS when ready",
-  "label": "aws.amazon.com",
-  "windowTitle": "AWS Blocks | Build local full-stack apps in seconds, deploy to AWS when ready",
-  "rationale": "# Build applications locally in seconds, deploy to AWS when ready Ship applications on AWS with confidence.",
-  "body": "",
-  "link": "https://aws.amazon.com/products/developer-tools/blocks/",
-  "sourceApp": "aws.amazon.com",
-  "createdAt": "2026-11-03T12:39:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-03T12:39:00Z",
-   "model": "exa-enrichment",
-   "title": "AWS Blocks | Build local full-stack apps in seconds, deploy to AWS when ready",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "# Build applications locally in seconds, deploy to AWS when ready Ship applications on AWS with confidence.",
-   "visibleText": "AWS Blocks | Build local full-stack apps in seconds, deploy to AWS when ready"
-  }
- },
- {
-  "id": "D118C027-EBB8-4631-8790-23C9FCDA4B36",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Introducing a Guided Copilot Experience for Building Azure Apps in VS Code | Microsoft Community Hub",
-  "label": "techcommunity.microsoft.com",
-  "windowTitle": "Introducing a Guided Copilot Experience for Building Azure Apps in VS Code | Microsoft Community Hub",
-  "rationale": "# Introducing a Guided Copilot Experience for Building Azure Apps in VS Code fiveisprime Sep 16, 2026 ## You type a prompt; Copilot generates a project… and then what?",
-  "body": "",
-  "link": "https://techcommunity.microsoft.com/blog/appsonazureblog/introducing-a-guided-copilot-experience-for-building-azure-apps-in-vs-code/4557120",
-  "sourceApp": "techcommunity.microsoft.com",
-  "createdAt": "2026-09-16T00:00:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-09-16T00:00:00Z",
-   "model": "exa-enrichment",
-   "title": "Introducing a Guided Copilot Experience for Building Azure Apps in VS Code | Microsoft Community Hub",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "# Introducing a Guided Copilot Experience for Building Azure Apps in VS Code fiveisprime Sep 16, 2026 ## You type a prompt; Copilot generates a project… and then what?",
-   "visibleText": "Introducing a Guided Copilot Experience for Building Azure Apps in VS Code | Microsoft Community Hub"
-  }
- },
- {
-  "id": "20F19130-210A-4CA4-8764-4C3F773445B1",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "cloudflare/vibesdk",
-  "label": "github.com",
-  "windowTitle": "cloudflare/vibesdk",
-  "rationale": "## What is VibeSDK? VibeSDK lets people build full-stack applications by working with an AI coding agent.",
-  "body": "",
-  "link": "https://github.com/cloudflare/vibesdk",
-  "sourceApp": "github.com",
-  "createdAt": "2026-11-01T12:41:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-01T12:41:00Z",
-   "model": "exa-enrichment",
-   "title": "cloudflare/vibesdk",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "## What is VibeSDK? VibeSDK lets people build full-stack applications by working with an AI coding agent.",
-   "visibleText": "cloudflare/vibesdk"
-  }
- },
- {
-  "id": "672E798A-46D8-4409-90DD-E235656723FE",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Introducing Pax and the Pydantic AI Harness beta, on the road to 1.0",
-  "label": "pydantic.dev",
-  "windowTitle": "Introducing Pax and the Pydantic AI Harness beta, on the road to 1.0",
-  "rationale": "> Markdown version of  — the canonical HTML page.",
-  "body": "",
-  "link": "https://pydantic.dev/articles/pax-harness-beta.md",
-  "sourceApp": "pydantic.dev",
-  "createdAt": "2026-10-31T12:42:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-10-31T12:42:00Z",
-   "model": "exa-enrichment",
-   "title": "Introducing Pax and the Pydantic AI Harness beta, on the road to 1.0",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "> Markdown version of  — the canonical HTML page.",
-   "visibleText": "Introducing Pax and the Pydantic AI Harness beta, on the road to 1.0"
-  }
- },
- {
-  "id": "6E44101B-2993-4FDA-9E76-0986B51481F1",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "OSS AI Vibe Coding Platform",
-  "label": "vercel.com",
-  "windowTitle": "OSS AI Vibe Coding Platform",
-  "rationale": "#  The AI Vibe Coding Platform represents a new paradigm in development environments where AI doesn't just assist with code completion, but actively generates entire applications based on natural language descriptions.",
-  "body": "",
-  "link": "https://vercel.com/docs/platforms/examples/oss-coding-agent",
-  "sourceApp": "vercel.com",
-  "createdAt": "2026-06-26T00:00:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-06-26T00:00:00Z",
-   "model": "exa-enrichment",
-   "title": "OSS AI Vibe Coding Platform",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "#  The AI Vibe Coding Platform represents a new paradigm in development environments where AI doesn't just assist with code completion, but actively generates entire applications based on natural language descriptions.",
-   "visibleText": "OSS AI Vibe Coding Platform"
-  }
- },
- {
-  "id": "A474E500-A7CB-4CBF-8361-0EF947AE72CA",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "New and improved Inspector: DevTools for AI Agents, now with Automatic Learning | Blog | CopilotKit",
-  "label": "copilotkit.ai",
-  "windowTitle": "New and improved Inspector: DevTools for AI Agents, now with Automatic Learning | Blog | CopilotKit",
-  "rationale": "# New and improved Inspector: DevTools for AI Agents, now with Automatic Learning By Anmol Baranwal and Eli Berman September 10, 2026 We're excited to launch the new Inspector - Developer Tools for AI agents.",
-  "body": "",
-  "link": "https://www.copilotkit.ai/blog/inspector-upgrades",
-  "sourceApp": "copilotkit.ai",
-  "createdAt": "2026-09-10T16:07:39Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-09-10T16:07:39Z",
-   "model": "exa-enrichment",
-   "title": "New and improved Inspector: DevTools for AI Agents, now with Automatic Learning | Blog | CopilotKit",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "# New and improved Inspector: DevTools for AI Agents, now with Automatic Learning By Anmol Baranwal and Eli Berman September 10, 2026 We're excited to launch the new Inspector - Developer Tools for AI agents.",
-   "visibleText": "New and improved Inspector: DevTools for AI Agents, now with Automatic Learning | Blog | CopilotKit"
-  }
- },
- {
-  "id": "49B94CEF-E0C4-4AEB-9D2E-211E18C27E79",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Build with agents. Ship to users. – jack",
-  "label": "docs.getjack.org",
-  "windowTitle": "Build with agents. Ship to users. – jack",
-  "rationale": "Build with agents. Ship to users. Jack takes agent-built apps to live URLs and keeps shipping reliable.",
-  "body": "",
-  "link": "https://docs.getjack.org/",
-  "sourceApp": "docs.getjack.org",
-  "createdAt": "2026-12-12T12:45:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-12-12T12:45:00Z",
-   "model": "exa-enrichment",
-   "title": "Build with agents. Ship to users. – jack",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "Build with agents. Ship to users. Jack takes agent-built apps to live URLs and keeps shipping reliable.",
-   "visibleText": "Build with agents. Ship to users. – jack"
-  }
- },
- {
-  "id": "4D91B63E-B7E2-4400-ABED-6BC893635597",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Phoenix.new – The Remote AI Runtime for Phoenix",
-  "label": "fly.io",
-  "windowTitle": "Phoenix.new – The Remote AI Runtime for Phoenix",
-  "rationale": "#  I’m Chris McCord, the creator of Elixir’s Phoenix framework.",
-  "body": "",
-  "link": "https://fly.io/blog/phoenix-new-the-remote-ai-runtime",
-  "sourceApp": "fly.io",
-  "createdAt": "2026-12-11T12:46:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-12-11T12:46:00Z",
-   "model": "exa-enrichment",
-   "title": "Phoenix.new – The Remote AI Runtime for Phoenix",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "#  I’m Chris McCord, the creator of Elixir’s Phoenix framework.",
-   "visibleText": "Phoenix.new – The Remote AI Runtime for Phoenix"
-  }
- },
- {
-  "id": "D7D031B1-5082-4D36-830A-F5655511DF7C",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Announcing Vite+ Alpha | VoidZero",
-  "label": "voidzero.dev",
-  "windowTitle": "Announcing Vite+ Alpha | VoidZero",
-  "rationale": "# Announcing Vite+ Alpha MAR 13, 2026 LONG Yinan, MK, WANG Chi, Evan You, and Christoph Nakazawa We’re excited to open-source Vite+ under the MIT license.",
-  "body": "",
-  "link": "https://voidzero.dev/posts/announcing-vite-plus-alpha",
-  "sourceApp": "voidzero.dev",
-  "createdAt": "2026-12-10T12:47:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-12-10T12:47:00Z",
-   "model": "exa-enrichment",
-   "title": "Announcing Vite+ Alpha | VoidZero",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "# Announcing Vite+ Alpha MAR 13, 2026 LONG Yinan, MK, WANG Chi, Evan You, and Christoph Nakazawa We’re excited to open-source Vite+ under the MIT license.",
-   "visibleText": "Announcing Vite+ Alpha | VoidZero"
-  }
- },
- {
-  "id": "697545DC-B9E4-4868-B822-50E5FAFD70F6",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Introducing TrueForge: the open-source agent harness we run in production",
-  "label": "truefoundry.com",
-  "windowTitle": "Introducing TrueForge: the open-source agent harness we run in production",
-  "rationale": "#  - URL: https://www.truefoundry.com/blog/engineering/trueforge-open-source-agent-harness/ - Published: 2026-08-18T06:34:17.000Z - Updated: 2026-08-19T16:08:49.000Z - Author: Shubham Agarwal - Tags: Open Source, AI Agents, Agent Harness, E",
-  "body": "",
-  "link": "https://www.truefoundry.com/blog/engineering/trueforge-open-source-agent-harness.md",
-  "sourceApp": "truefoundry.com",
-  "createdAt": "2026-12-09T12:48:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-12-09T12:48:00Z",
-   "model": "exa-enrichment",
-   "title": "Introducing TrueForge: the open-source agent harness we run in production",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "#  - URL: https://www.truefoundry.com/blog/engineering/trueforge-open-source-agent-harness/ - Published: 2026-08-18T06:34:17.000Z - Updated: 2026-08-19T16:08:49.000Z - Author: Shubham Agarwal - Tags: Open Source, AI Agents, Agent Harness, E",
-   "visibleText": "Introducing TrueForge: the open-source agent harness we run in production"
-  }
- },
- {
-  "id": "25A46BBB-D08B-46D6-9E08-DEB25C4E60DA",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "TanStack AI Beta: The Switzerland of AI Tooling Grows Up | TanStack Blog",
-  "label": "tanstack.com",
-  "windowTitle": "TanStack AI Beta: The Switzerland of AI Tooling Grows Up | TanStack Blog",
-  "rationale": "Tuesday, June 9, 2026 # TanStack AI Beta: The Switzerland of AI Tooling Grows Up Posted by Tom Beckenham @tombeckenham The TanStack team is thrilled to announce the Beta release of TanStack AI, the framework-agnostic, provider-agnostic AI t",
-  "body": "",
-  "link": "https://tanstack.com/blog/tanstack-ai-beta",
-  "sourceApp": "tanstack.com",
-  "createdAt": "2026-06-09T22:29:51Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-06-09T22:29:51Z",
-   "model": "exa-enrichment",
-   "title": "TanStack AI Beta: The Switzerland of AI Tooling Grows Up | TanStack Blog",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "Tuesday, June 9, 2026 # TanStack AI Beta: The Switzerland of AI Tooling Grows Up Posted by Tom Beckenham @tombeckenham The TanStack team is thrilled to announce the Beta release of TanStack AI, the framework-agnostic, provider-agnostic AI t",
-   "visibleText": "TanStack AI Beta: The Switzerland of AI Tooling Grows Up | TanStack Blog"
-  }
- },
- {
-  "id": "92749D90-19E7-43FB-A2A5-7F2D998AAC80",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Run untrusted code with Vercel Sandbox, now generally available",
-  "label": "vercel.com",
-  "windowTitle": "Run untrusted code with Vercel Sandbox, now generally available",
-  "rationale": "#  Harpreet Arora, Dan Fein 30 Jan 2026 AI agents are changing how software gets built.",
-  "body": "",
-  "link": "https://vercel.com/blog/vercel-sandbox-is-now-generally-available",
-  "sourceApp": "vercel.com",
-  "createdAt": "2026-01-30T00:00:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-01-30T00:00:00Z",
-   "model": "exa-enrichment",
-   "title": "Run untrusted code with Vercel Sandbox, now generally available",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "#  Harpreet Arora, Dan Fein 30 Jan 2026 AI agents are changing how software gets built.",
-   "visibleText": "Run untrusted code with Vercel Sandbox, now generally available"
-  }
- },
- {
-  "id": "32C1BF0D-E5D7-434D-9370-887A1E630BCC",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Developer tools · The AI Gazette",
-  "label": "ravilution.ai",
-  "windowTitle": "Developer tools · The AI Gazette",
-  "rationale": "# Developer tools New and updated tools for building with AI: agent command lines and editors, SDKs, MCP servers, and browsers and sandboxes for agents, with what each release changes.",
-  "body": "",
-  "link": "https://ravilution.ai/gazette/topics/developer-tools",
-  "sourceApp": "ravilution.ai",
-  "createdAt": "2026-12-06T12:51:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-12-06T12:51:00Z",
-   "model": "exa-enrichment",
-   "title": "Developer tools · The AI Gazette",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "# Developer tools New and updated tools for building with AI: agent command lines and editors, SDKs, MCP servers, and browsers and sandboxes for agents, with what each release changes.",
-   "visibleText": "Developer tools · The AI Gazette"
-  }
- },
- {
-  "id": "8F5B5C6F-C865-400F-BF09-DAEB1447D9EB",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "AI app development on production infrastructure with Netlify",
-  "label": "netlify.com",
-  "windowTitle": "AI app development on production infrastructure with Netlify",
-  "rationale": "# Start a Netlify project from a prompt Build and ship web apps faster with AI and Netlify.",
-  "body": "",
-  "link": "https://www.netlify.com/blog/start-a-netlify-project-from-a-prompt/",
-  "sourceApp": "netlify.com",
-  "createdAt": "2026-03-18T16:00:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-03-18T16:00:00Z",
-   "model": "exa-enrichment",
-   "title": "AI app development on production infrastructure with Netlify",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "# Start a Netlify project from a prompt Build and ship web apps faster with AI and Netlify.",
-   "visibleText": "AI app development on production infrastructure with Netlify"
-  }
- },
- {
-  "id": "D9A997C6-7DBB-4AE5-AE37-70746C4D5D19",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Build an agent into any app with the GitHub Copilot SDK - The GitHub Blog",
-  "label": "blog.github.com",
-  "windowTitle": "Build an agent into any app with the GitHub Copilot SDK - The GitHub Blog",
-  "rationale": "# Build an agent into any app with the GitHub Copilot SDK Now in technical preview, the GitHub Copilot SDK can plan, invoke tools, edit files, and run commands as a programmable layer you can use in any application.",
-  "body": "",
-  "link": "https://blog.github.com/news-insights/company-news/build-an-agent-into-any-app-with-the-github-copilot-sdk/",
-  "sourceApp": "blog.github.com",
-  "createdAt": "2026-01-22T15:01:44Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-01-22T15:01:44Z",
-   "model": "exa-enrichment",
-   "title": "Build an agent into any app with the GitHub Copilot SDK - The GitHub Blog",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "# Build an agent into any app with the GitHub Copilot SDK Now in technical preview, the GitHub Copilot SDK can plan, invoke tools, edit files, and run commands as a programmable layer you can use in any application.",
-   "visibleText": "Build an agent into any app with the GitHub Copilot SDK - The GitHub Blog"
-  }
- },
- {
-  "id": "B3BF6085-FC5E-4CD0-BF72-D961F83153B6",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "d3k - Browser and server evidence for your coding agent | Vercel Labs",
-  "label": "dev3000.ai",
-  "windowTitle": "d3k - Browser and server evidence for your coding agent | Vercel Labs",
-  "rationale": "# Your coding agent should see what your app is doing.",
-  "body": "",
-  "link": "https://dev3000.ai/",
-  "sourceApp": "dev3000.ai",
-  "createdAt": "2026-12-03T12:54:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-12-03T12:54:00Z",
-   "model": "exa-enrichment",
-   "title": "d3k - Browser and server evidence for your coding agent | Vercel Labs",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "# Your coding agent should see what your app is doing.",
-   "visibleText": "d3k - Browser and server evidence for your coding agent | Vercel Labs"
-  }
- },
- {
-  "id": "ECA77970-7D6D-4815-8998-50E0F26EA431",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Behind the Universe demo: From prompt to production with VS Code, GitHub Copilot and the Microsoft Agent Framework - Microsoft for Developers",
-  "label": "developer.microsoft.com",
-  "windowTitle": "Behind the Universe demo: From prompt to production with VS Code, GitHub Copilot and the Microsoft Agent Framework - Microsoft for Developers",
-  "rationale": "October 31st, 2025 # Behind the Universe demo: From prompt to production with VS Code, GitHub Copilot and the Microsoft Agent Framework Amanda , Rong , Shayne ...",
-  "body": "",
-  "link": "https://developer.microsoft.com/blog/behind-the-universe-demo-with-vs-code-copilot-and-agent-framework/",
-  "sourceApp": "developer.microsoft.com",
-  "createdAt": "2025-10-31T19:00:45Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2025-10-31T19:00:45Z",
-   "model": "exa-enrichment",
-   "title": "Behind the Universe demo: From prompt to production with VS Code, GitHub Copilot and the Microsoft Agent Framework - Microsoft for Developers",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "October 31st, 2025 # Behind the Universe demo: From prompt to production with VS Code, GitHub Copilot and the Microsoft Agent Framework Amanda , Rong , Shayne ...",
-   "visibleText": "Behind the Universe demo: From prompt to production with VS Code, GitHub Copilot and the Microsoft Agent Framework - Microsoft for Developers"
-  }
- },
- {
-  "id": "0BC2F498-9FD6-4651-90D6-F0BA479F7043",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Shipped: New AI Developer Tool Releases (December 2026) | VibePicks",
-  "label": "vibepicks.dev",
-  "windowTitle": "Shipped: New AI Developer Tool Releases (December 2026) | VibePicks",
-  "rationale": "Short answer: Latest: Claude Code 2.1.346 (sandboxed git clone and init on macOS), OpenAI Codex CLI 0.177.2 and 0.177.3 ...",
-  "body": "",
-  "link": "https://vibepicks.dev/shipped/",
-  "sourceApp": "vibepicks.dev",
-  "createdAt": "2026-12-01T12:56:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-12-01T12:56:00Z",
-   "model": "exa-enrichment",
-   "title": "Shipped: New AI Developer Tool Releases (December 2026) | VibePicks",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "Short answer: Latest: Claude Code 2.1.346 (sandboxed git clone and init on macOS), OpenAI Codex CLI 0.177.2 and 0.177.3 ...",
-   "visibleText": "Shipped: New AI Developer Tool Releases (December 2026) | VibePicks"
-  }
- },
- {
-  "id": "7CB9F13A-B090-4485-8306-7BA70E7C8B2A",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Announcing Mastra Code: A coding agent that never compacts",
-  "label": "mastra.ai",
-  "windowTitle": "Announcing Mastra Code: A coding agent that never compacts",
-  "rationale": "#  An open-source TUI coding agent with observational memory that compresses context without losing it.",
-  "body": "",
-  "link": "https://mastra.ai/blog/announcing-mastra-code",
-  "sourceApp": "mastra.ai",
-  "createdAt": "2026-02-24T00:00:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-02-24T00:00:00Z",
-   "model": "exa-enrichment",
-   "title": "Announcing Mastra Code: A coding agent that never compacts",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "#  An open-source TUI coding agent with observational memory that compresses context without losing it.",
-   "visibleText": "Announcing Mastra Code: A coding agent that never compacts"
-  }
- },
- {
-  "id": "90992BE6-D079-4CBA-85DC-52D9DA39278B",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Agent Runners: Where AI development meets live infrastructure",
-  "label": "netlify.com",
-  "windowTitle": "Agent Runners: Where AI development meets live infrastructure",
-  "rationale": "#  Agent Runners brings AI coding agents directly to your Netlify project.",
-  "body": "",
-  "link": "https://www.netlify.com/blog/agent-runners-ai-development-meets-infrastructure/",
-  "sourceApp": "netlify.com",
-  "createdAt": "2025-10-01T15:45:30Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2025-10-01T15:45:30Z",
-   "model": "exa-enrichment",
-   "title": "Agent Runners: Where AI development meets live infrastructure",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "#  Agent Runners brings AI coding agents directly to your Netlify project.",
-   "visibleText": "Agent Runners: Where AI development meets live infrastructure"
-  }
- },
- {
-  "id": "4D7DFA2C-6AE6-43D8-A95B-2FDD90E1248C",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Developer Tool Launches & Demos — Startup Ideas",
-  "label": "startup-ideas.tech",
-  "windowTitle": "Developer Tool Launches & Demos — Startup Ideas",
-  "rationale": "# Developer Tool Launches Explore real developer tool launches, product demos and announcements from founders building coding tools, infrastructure, APIs, automation and developer productivity software.",
-  "body": "",
-  "link": "https://startup-ideas.tech/categories/developer-tools",
-  "sourceApp": "startup-ideas.tech",
-  "createdAt": "2026-11-28T12:59:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-28T12:59:00Z",
-   "model": "exa-enrichment",
-   "title": "Developer Tool Launches & Demos — Startup Ideas",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "# Developer Tool Launches Explore real developer tool launches, product demos and announcements from founders building coding tools, infrastructure, APIs, automation and developer productivity software.",
-   "visibleText": "Developer Tool Launches & Demos — Startup Ideas"
-  }
- },
- {
-  "id": "ED55FC74-C256-44A8-8F57-A3BDA5BC47D1",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Launch AI tools without storing API keys",
-  "label": "pydantic.dev",
-  "windowTitle": "Launch AI tools without storing API keys",
-  "rationale": "> By Jiri Kuncar · 2026-05-18 · Pydantic AI Gateway, Pydantic Logfire, Company, New Features, Announcements ...",
-  "body": "",
-  "link": "https://pydantic.dev/articles/logfire-gateway-launch.md",
-  "sourceApp": "pydantic.dev",
-  "createdAt": "2026-11-27T12:00:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-27T12:00:00Z",
-   "model": "exa-enrichment",
-   "title": "Launch AI tools without storing API keys",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "> By Jiri Kuncar · 2026-05-18 · Pydantic AI Gateway, Pydantic Logfire, Company, New Features, Announcements ...",
-   "visibleText": "Launch AI tools without storing API keys"
-  }
- },
- {
-  "id": "7BB5FD83-20DF-4229-BC99-9F0C82857F4D",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Deploy your own AI vibe coding platform — in one click!  | Cloudflare Blog",
-  "label": "blog.cloudflare.com",
-  "windowTitle": "Deploy your own AI vibe coding platform — in one click!  | Cloudflare Blog",
-  "rationale": "September 23, 2025 # Deploy your own AI vibe coding platform — in one click!",
-  "body": "",
-  "link": "https://blog.cloudflare.com/deploy-your-own-ai-vibe-coding-platform/",
-  "sourceApp": "blog.cloudflare.com",
-  "createdAt": "2025-09-23T14:00:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2025-09-23T14:00:00Z",
-   "model": "exa-enrichment",
-   "title": "Deploy your own AI vibe coding platform — in one click!  | Cloudflare Blog",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "September 23, 2025 # Deploy your own AI vibe coding platform — in one click!",
-   "visibleText": "Deploy your own AI vibe coding platform — in one click!  | Cloudflare Blog"
-  }
- },
- {
-  "id": "5B830A1E-109A-4C99-BEF4-F29CBC9CB164",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Tags · Information Services / DevOps / Experiments / rk725 Demo / Infrastructure · GitLab",
-  "label": "gitlab.developers.cam.ac.uk",
-  "windowTitle": "Tags · Information Services / DevOps / Experiments / rk725 Demo / Infrastructure · GitLab",
-  "rationale": "# Tags - ## 1.0.0 Copy tag name 6198ff9f · ci: tag testing · Oct 26, 2023 Release: 1.0.0 ``` 1.0.0 ``` Download - Download source code ...",
-  "body": "",
-  "link": "https://gitlab.developers.cam.ac.uk/uis/devops/experiments/rk725-demo/infrastructure/-/tags",
-  "sourceApp": "gitlab.developers.cam.ac.uk",
-  "createdAt": "2026-11-25T12:02:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-25T12:02:00Z",
-   "model": "exa-enrichment",
-   "title": "Tags · Information Services / DevOps / Experiments / rk725 Demo / Infrastructure · GitLab",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "# Tags - ## 1.0.0 Copy tag name 6198ff9f · ci: tag testing · Oct 26, 2023 Release: 1.0.0 ``` 1.0.0 ``` Download - Download source code ...",
-   "visibleText": "Tags · Information Services / DevOps / Experiments / rk725 Demo / Infrastructure · GitLab"
-  }
- },
- {
-  "id": "006204A4-2FDC-4AC9-9746-4A1884534F80",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "SemanticScuttle - klotz.me » Tags: infrastructure provisioning+video",
-  "label": "scuttle.klotz.me",
-  "windowTitle": "SemanticScuttle - klotz.me » Tags: infrastructure provisioning+video",
-  "rationale": "This blog post ... It also includes a video walk-through and requirements for a demo example where Terraform and Ansible are combined to create an AWS EC2 instance and deploy a Docker engine on it with Ansible, followed by launching a Jenkins container.",
-  "body": "",
-  "link": "https://scuttle.klotz.me/tags/infrastructure%20provisioning+video",
-  "sourceApp": "scuttle.klotz.me",
-  "createdAt": "2026-11-24T12:03:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-24T12:03:00Z",
-   "model": "exa-enrichment",
-   "title": "SemanticScuttle - klotz.me » Tags: infrastructure provisioning+video",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "This blog post ... It also includes a video walk-through and requirements for a demo example where Terraform and Ansible are combined to create an AWS EC2 instance and deploy a Docker engine on it with Ansible, followed by launching a Jenkins container.",
-   "visibleText": "SemanticScuttle - klotz.me » Tags: infrastructure provisioning+video"
-  }
- },
- {
-  "id": "44258EB1-6111-4EEE-B190-9B1E0D84F1B6",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "1Claw Contest",
-  "label": "contest.1claw.co",
-  "windowTitle": "1Claw Contest",
-  "rationale": "# Build. Share. Create. Win cash! Build projects with 1Claw, the secure infrastructure for AI agents, and share them on X, LinkedIn and YouTube.",
-  "body": "",
-  "link": "https://contest.1claw.co/",
-  "sourceApp": "contest.1claw.co",
-  "createdAt": "2026-11-23T12:04:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-23T12:04:00Z",
-   "model": "exa-enrichment",
-   "title": "1Claw Contest",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "# Build. Share. Create. Win cash! Build projects with 1Claw, the secure infrastructure for AI agents, and share them on X, LinkedIn and YouTube.",
-   "visibleText": "1Claw Contest"
-  }
- },
- {
-  "id": "3674249B-977F-4881-862B-83C28F3DD8A7",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Mastercard Opens Up AI Agent Payments With Early Access and Live Demo | Newsgather",
-  "label": "newsgather.com",
-  "windowTitle": "Mastercard Opens Up AI Agent Payments With Early Access and Live Demo | Newsgather",
-  "rationale": "A business gives an agent a task and a spending cap; when the agent hits a paid service that returns a “402 Payment Required” response, it generates a ...",
-  "body": "",
-  "link": "https://newsgather.com/news/mastercard-opens-up-ai-agent-payments-with-early-access-and-live-demo-350299dd3006a2fa81ca394f88825faa",
-  "sourceApp": "newsgather.com",
-  "createdAt": "2026-10-20T16:01:04Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-10-20T16:01:04Z",
-   "model": "exa-enrichment",
-   "title": "Mastercard Opens Up AI Agent Payments With Early Access and Live Demo | Newsgather",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "A business gives an agent a task and a spending cap; when the agent hits a paid service that returns a “402 Payment Required” response, it generates a ...",
-   "visibleText": "Mastercard Opens Up AI Agent Payments With Early Access and Live Demo | Newsgather"
-  }
- },
- {
-  "id": "04AB1B67-C5C1-48E2-B5B5-41E818FD901F",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "ROBOTIS trains AI Worker bimanual screw fastening on NVIDIA Isaac GR00T N1.7 with RL Tokens · AtomLog",
-  "label": "atomlog.ai",
-  "windowTitle": "ROBOTIS trains AI Worker bimanual screw fastening on NVIDIA Isaac GR00T N1.7 with RL Tokens · AtomLog",
-  "rationale": "The ... The company says contact-rich tasks like screw fastening need millimeter precision, and that end-to-end RL on a large VLA backbone is computationally expensive and prone to instability.",
-  "body": "",
-  "link": "https://atomlog.ai/flash/AL-F-261207-27",
-  "sourceApp": "atomlog.ai",
-  "createdAt": "2026-12-07T02:38:32Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-12-07T02:38:32Z",
-   "model": "exa-enrichment",
-   "title": "ROBOTIS trains AI Worker bimanual screw fastening on NVIDIA Isaac GR00T N1.7 with RL Tokens · AtomLog",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "The ... The company says contact-rich tasks like screw fastening need millimeter precision, and that end-to-end RL on a large VLA backbone is computationally expensive and prone to instability.",
-   "visibleText": "ROBOTIS trains AI Worker bimanual screw fastening on NVIDIA Isaac GR00T N1.7 with RL Tokens · AtomLog"
-  }
- },
- {
-  "id": "A342C1E1-7863-4627-AA8C-3424B1034AFE",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Integrate gitlab-ci/move-changelog-generator and 4 more (ce12aeb0) · Commits · SECO Northern Europe / Tools / guf-show-demo · GitLab",
-  "label": "git.seco.com",
-  "windowTitle": "Integrate gitlab-ci/move-changelog-generator and 4 more (ce12aeb0) · Commits · SECO Northern Europe / Tools / guf-show-demo · GitLab",
-  "rationale": "Commit ce12aeb0 Copy commit SHA authored May 20, 2022 by GitBot # Integrate gitlab-ci/move-changelog-generator and 4 more ``` -- Commit: seco-ne/yocto/infrastructure/gitlab-ci@aaac8d1c changelog_generator: Use logging instead of print, fix",
-  "body": "",
-  "link": "https://git.seco.com/seco-ne/tools/guf-show-demo/-/commit/ce12aeb0ded7eecbe78efb782a7baa3dfba935b6",
-  "sourceApp": "git.seco.com",
-  "createdAt": "2026-11-20T12:07:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-20T12:07:00Z",
-   "model": "exa-enrichment",
-   "title": "Integrate gitlab-ci/move-changelog-generator and 4 more (ce12aeb0) · Commits · SECO Northern Europe / Tools / guf-show-demo · GitLab",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "Commit ce12aeb0 Copy commit SHA authored May 20, 2022 by GitBot # Integrate gitlab-ci/move-changelog-generator and 4 more ``` -- Commit: seco-ne/yocto/infrastructure/gitlab-ci@aaac8d1c changelog_generator: Use logging instead of print, fix",
-   "visibleText": "Integrate gitlab-ci/move-changelog-generator and 4 more (ce12aeb0) · Commits · SECO Northern Europe / Tools / guf-show-demo · GitLab"
-  }
- },
- {
-  "id": "3DCAADF2-5599-4CDD-AE4D-90F596D9E427",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Tags · devops-bootcamp / 05-cloud-basics-and-Infrastructure-as-service / demo-project · GitLab",
-  "label": "gitlab.com",
-  "windowTitle": "Tags · devops-bootcamp / 05-cloud-basics-and-Infrastructure-as-service / demo-project · GitLab",
-  "rationale": "# Repository has no tags yet Use git tag command to add a new one: git tag -a v1.4 -m 'version 1.4' ...",
-  "body": "",
-  "link": "https://gitlab.com/devops-bootcamp-joby/05-cloud-basics-and-infrastructure-as-service/demo-project/-/tags",
-  "sourceApp": "gitlab.com",
-  "createdAt": "2026-11-19T12:08:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-19T12:08:00Z",
-   "model": "exa-enrichment",
-   "title": "Tags · devops-bootcamp / 05-cloud-basics-and-Infrastructure-as-service / demo-project · GitLab",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "# Repository has no tags yet Use git tag command to add a new one: git tag -a v1.4 -m 'version 1.4' ...",
-   "visibleText": "Tags · devops-bootcamp / 05-cloud-basics-and-Infrastructure-as-service / demo-project · GitLab"
-  }
- },
- {
-  "id": "D9FC4E0E-68BD-4FB8-AEAC-8E49975F7A58",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Your First Kafka Producer: Python, Java, and Go Examples | Conduktor",
-  "label": "conduktor.io",
-  "windowTitle": "Your First Kafka Producer: Python, Java, and Go Examples | Conduktor",
-  "rationale": "Stéphane Derosiaux January 28, 2025 3 min read Theme ...",
-  "body": "",
-  "link": "https://www.conduktor.io/blog/first-kafka-producer-python-java-go",
-  "sourceApp": "conduktor.io",
-  "createdAt": "2025-01-28T00:00:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2025-01-28T00:00:00Z",
-   "model": "exa-enrichment",
-   "title": "Your First Kafka Producer: Python, Java, and Go Examples | Conduktor",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "Stéphane Derosiaux January 28, 2025 3 min read Theme ...",
-   "visibleText": "Your First Kafka Producer: Python, Java, and Go Examples | Conduktor"
-  }
- },
- {
-  "id": "D2413800-B877-4498-BEE8-02BB3741868E",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "Labels · my-backstage-demo/backstage-infrastructure-provisioning-templates-workshop · GitHub",
-  "label": "github.com",
-  "windowTitle": "Labels · my-backstage-demo/backstage-infrastructure-provisioning-templates-workshop · GitHub",
-  "rationale": "- ### :bug: bug 🐛 bug Something isn't working - ### :coffin: wontfix ⚰️ wontfix This will not be worked on ...",
-  "body": "",
-  "link": "https://github.com/my-backstage-demo/backstage-infrastructure-provisioning-templates-workshop/labels",
-  "sourceApp": "github.com",
-  "createdAt": "2026-11-17T12:10:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-11-17T12:10:00Z",
-   "model": "exa-enrichment",
-   "title": "Labels · my-backstage-demo/backstage-infrastructure-provisioning-templates-workshop · GitHub",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "- ### :bug: bug 🐛 bug Something isn't working - ### :coffin: wontfix ⚰️ wontfix This will not be worked on ...",
-   "visibleText": "Labels · my-backstage-demo/backstage-infrastructure-provisioning-templates-workshop · GitHub"
-  }
- },
- {
-  "id": "0A157CE5-8727-4D5D-873E-B33E59B657E5",
-  "kind": "link",
-  "project": "Devtools",
-  "title": "SuperPlane 1.0: The Open Source Software Factory for Teams",
-  "label": "superplane.com",
-  "windowTitle": "SuperPlane 1.0: The Open Source Software Factory for Teams",
-  "rationale": "SuperPlane is an open source software factory for engineering teams.",
-  "body": "",
-  "link": "https://superplane.com/changelog/superplane-1-0-the-open-source-software-factory-for-teams/",
-  "sourceApp": "superplane.com",
-  "createdAt": "2026-10-27T00:00:00Z",
-  "tab": "Tool",
-  "tags": [],
-  "alternatives": "",
-  "seed": true,
-  "ai": {
-   "createdAt": "2026-10-27T00:00:00Z",
-   "model": "exa-enrichment",
-   "title": "SuperPlane 1.0: The Open Source Software Factory for Teams",
-   "topic": "Tool",
-   "tags": [
-    "tool"
-   ],
-   "seen": "SuperPlane is an open source software factory for engineering teams.",
-   "visibleText": "SuperPlane 1.0: The Open Source Software Factory for Teams"
   }
  },
  {
