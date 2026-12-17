@@ -1624,10 +1624,10 @@
   });
   async function tasteModule() {
     if (!TASTE.module) {
-      const [profile, model, feedback, actions] = await Promise.all([
-        import('./taste-profile.mjs'), import('./taste-model.mjs'), import('./taste-feedback.mjs'), import('./taste-actions.mjs'),
+      const [profile, model, feedback, actions, discovery] = await Promise.all([
+        import('./taste-profile.mjs'), import('./taste-model.mjs'), import('./taste-feedback.mjs'), import('./taste-actions.mjs'), import('./taste-discovery.mjs'),
       ]);
-      TASTE.module = { ...profile, ...model, ...feedback, ...actions };
+      TASTE.module = { ...profile, ...model, ...feedback, ...actions, ...discovery };
     }
     return TASTE.module;
   }
@@ -1806,6 +1806,30 @@
     return n;
   }
 
+  async function runTasteDiscovery(project, explicit = false) {
+    if (!settings.exaKey) return 0;
+    const context = captureTasteContext(project);
+    const taste = await tasteModule();
+    const record = await loadTaste(project, context);
+    const now = new Date();
+    if (!taste.shouldRunDiscovery(record.discovery, now, explicit)) return 0;
+    const def = { ...(listDef(project) || {}), since: sinceOf(project) || undefined };
+    const seen = context.entries.map((entry) => entry.link).filter(Boolean);
+    const request = taste.buildDiscoveryRequest(def, Object.values(record.examples || {}), seen, now);
+    if (!request) return 0;
+    const response = await exaPost('/search', request);
+    const count = addResults(project, response.results || [], null, 'Personalized discovery');
+    await queueTasteJob(context, async () => {
+      const latest = await loadTaste(project, context);
+      const updated = cloneTaste(latest);
+      updated.discovery = { ranAt: now.toISOString() };
+      const key = tasteKey(project, context);
+      await Store.kvSet(key, updated);
+      TASTE.records.set(key, updated);
+    });
+    return count;
+  }
+
   /* Pull a list's monitor runs into the list. */
   const synced = new Set();
   async function syncList(project, force) {
@@ -1830,6 +1854,7 @@
       if (done.length) Status.set(project, 'updating', { tip: 'Merging new results and refreshing the dashboard' });
       let n = 0;
       for (const r of done.slice().reverse()) n += addResults(project, runResults(r), r.completedAt, 'Monitor');
+      try { n += await runTasteDiscovery(project, Boolean(force)); } catch { /* monitor sync still succeeds */ }
       if (done.length) { saveDash(project); await Status.hold(); }
       Status.mark(project, done[0] && done[0].id);
       if (done[0]) ls.set(checkpointKey, done[0].id);
