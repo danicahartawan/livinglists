@@ -1593,14 +1593,22 @@
     };
   };
   const tasteKey = (p, context = captureTasteContext(p)) => `taste-profile:${context.sourceId}:${p}`;
-  const emptyTaste = () => ({ references: {}, entries: {}, profile: null });
+  const emptyTaste = () => ({ version: 2, examples: {}, entries: {}, model: { weights: Array(384).fill(0), bias: 0 }, trainedAt: null, discovery: null });
   const cloneTaste = (record) => ({
-    references: { ...(record.references || {}) },
+    version: 2,
+    examples: Object.fromEntries(Object.entries(record.examples || {}).map(([id, example]) => [id, { ...example, vector: [...example.vector] }])),
     entries: { ...(record.entries || {}) },
-    profile: record.profile ? [...record.profile] : null,
+    model: { weights: [...(record.model?.weights || [])], bias: record.model?.bias || 0 },
+    trainedAt: record.trainedAt || null,
+    discovery: record.discovery ? { ...record.discovery } : null,
   });
   async function tasteModule() {
-    if (!TASTE.module) TASTE.module = await import('./taste-profile.mjs');
+    if (!TASTE.module) {
+      const [profile, model, feedback] = await Promise.all([
+        import('./taste-profile.mjs'), import('./taste-model.mjs'), import('./taste-feedback.mjs'),
+      ]);
+      TASTE.module = { ...profile, ...model, ...feedback };
+    }
     return TASTE.module;
   }
   function queueTasteJob(context, work) {
@@ -1617,10 +1625,9 @@
     if (TASTE.records.has(key)) return TASTE.records.get(key);
     if (TASTE.loading.has(key)) return TASTE.loading.get(key);
     const loading = Store.kvGet(key).then(async (saved) => {
-      const record = saved && typeof saved === 'object' ? saved : emptyTaste();
-      record.references = record.references || {};
-      record.entries = record.entries || {};
-      if (record.profile) await tasteModule();
+      const taste = await tasteModule();
+      const record = taste.migrateTasteRecord(saved, ls.get(context.notesKey, []));
+      if (JSON.stringify(saved || null) !== JSON.stringify(record)) await Store.kvSet(key, record);
       TASTE.records.set(key, record);
       if (S.source === context.source && S.project === p && S.screen === 'project') renderView();
       return record;
@@ -1631,8 +1638,8 @@
   function rankForTaste(items, p = S.project) {
     const context = captureTasteContext(p);
     const record = TASTE.records.get(tasteKey(p, context));
-    if (!record?.profile || !TASTE.module) return items;
-    return TASTE.module.rankByTaste(items, record.profile, (item) => record.entries[item.id]);
+    if (!record || !Object.keys(record.examples || {}).length || !TASTE.module) return items;
+    return TASTE.module.rankByModel(items, record.model, (item) => record.entries[item.id]);
   }
   function tasteEntryText(entry) {
     return [displayTitle(entry), entry.rationale, entry.body, entry.ai && entry.ai.visibleText, entry.link]
@@ -1658,7 +1665,7 @@
     try {
       await queueTasteJob(context, async () => {
         const record = await loadTaste(p, context);
-        if (!record.profile) return;
+        if (!Object.keys(record.examples || {}).length) return;
         const draft = cloneTaste(record);
         await embedTasteEntries(draft, entries);
         const key = tasteKey(p, context);
@@ -1673,6 +1680,37 @@
     const note = notes.find((item) => item.id === noteId);
     if (note) Object.assign(note, patch);
     ls.set(context.notesKey, notes);
+  }
+  async function learnSignal(p, example) {
+    const context = captureTasteContext(p);
+    return queueTasteJob(context, async () => {
+      const record = await loadTaste(p, context);
+      const draft = cloneTaste(record);
+      const taste = await tasteModule();
+      let vector = example.vector || draft.entries[example.entryId];
+      if (!vector && example.text) [vector] = await taste.embedTexts([example.text]);
+      if (!vector) return record;
+      const updated = taste.retrainFeedback(taste.upsertFeedback(draft, { ...example, vector }));
+      await embedTasteEntries(updated, context.entries);
+      const key = tasteKey(p, context);
+      await Store.kvSet(key, updated);
+      TASTE.records.set(key, updated);
+      return updated;
+    });
+  }
+  const learnPositive = (p, example) => learnSignal(p, { ...example, label: 1 });
+  const learnNegative = (p, example) => learnSignal(p, { ...example, label: 0 });
+  async function forgetSignal(p, exampleId) {
+    const context = captureTasteContext(p);
+    return queueTasteJob(context, async () => {
+      const taste = await tasteModule();
+      const record = await loadTaste(p, context);
+      const updated = taste.retrainFeedback(taste.removeFeedback(record, exampleId));
+      const key = tasteKey(p, context);
+      await Store.kvSet(key, updated);
+      TASTE.records.set(key, updated);
+      return updated;
+    });
   }
   async function personalizeNote(p, note) {
     const context = captureTasteContext(p);
@@ -1689,13 +1727,13 @@
             updateManualNote(context, note.id, { status: 'learning', progress: Math.round(progress.progress) });
           }
         });
-        draft.references[note.id] = referenceVector;
-        draft.profile = taste.averageNormalized(Object.values(draft.references));
-
-        await embedTasteEntries(draft, context.entries);
+        const updated = taste.retrainFeedback(taste.upsertFeedback(draft, {
+          id: `note:${note.id}`, label: 1, vector: referenceVector, kind: 'manual-note',
+        }));
+        await embedTasteEntries(updated, context.entries);
         const key = tasteKey(p, context);
-        await Store.kvSet(key, draft);
-        TASTE.records.set(key, draft);
+        await Store.kvSet(key, updated);
+        TASTE.records.set(key, updated);
       });
       updateManualNote(context, note.id, { status: 'ready', progress: 100 });
     } catch (error) {
