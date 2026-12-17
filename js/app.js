@@ -152,7 +152,7 @@
     $('#welcome').hidden = true;
     $('#app').hidden = false;
     const last = ls.get('project', null);
-    if (last && projectNames().includes(last)) go('project', last); else if (projectNames().includes('Media coverage')) go('project', 'Media coverage'); else go('home');
+    if (last && projectNames().includes(last)) go('project', last); else go('home');
   }
 
   function projectNames() {
@@ -1538,18 +1538,6 @@
     },
   };
   const LIST_DEFS = {
-    'Media coverage': {
-      sub: 'Substantive independent coverage of the company, products and executives.',
-      query: 'English-language independent reporting, editorial analysis, newsletters, podcasts, or interviews that make Exa, the Exa Search API, Websets, Monitors, Decisions, Snapshot, or an Exa executive a central subject. Require substantive reporting, original analysis, a direct interview, or concrete product evidence. Exclude passing mentions, generic search-API comparisons, scraped pricing pages, directories, press-release rewrites, duplicate syndication, and SEO summaries.',
-      period: '6h', numResults: 50, contents: { highlights: true }, outputSchema: STRUCTURED_RUN_OUTPUT,
-      metadata: { intent: 'press-editorial-coverage', listSlug: 'examediacoverage', configVersion: 3 },
-    },
-    'Customer stories': {
-      sub: 'Products and projects with evidence that they actually use Exa.',
-      query: 'English-language first-person evidence of a real product, application, open-source project, tutorial, demo, or launch that actually uses Exa or the Exa Search API. Require implementation evidence such as source code, architecture, API calls, workflow details, screenshots, or a working demo. Prioritize the builder’s own post or repository. Exclude generic directories, affiliate pages, pricing summaries, API comparisons, copied tutorials, and articles that only mention Exa.',
-      period: '1d', numResults: 25, contents: { highlights: true }, outputSchema: STRUCTURED_RUN_OUTPUT,
-      metadata: { intent: 'customer-implementation', listSlug: 'examcustomerstories', configVersion: 3 },
-    },
     'Portfolios': {
       sub: 'Personal sites with memorable craft, storytelling and interaction design.',
       query: 'Recently published or meaningfully updated English-language personal portfolio websites by product designers, design engineers, creative technologists, and independent makers. Find direct personal sites with original visual systems, detailed case studies, thoughtful interaction design, and real shipped work. Exclude template galleries, portfolio roundups, agency directories, inspiration lists, and sites without substantive project detail.',
@@ -2014,15 +2002,9 @@
   /* ---------- New list: a chat that sets up an Exa monitor one question at a time ---------- */
 
   const NL_TRACK = {
-    'Media coverage': (c) => `news articles mentioning ${c}, its products or its executives`,
-    'Customer stories': (c) => `people building with ${c}’s products: blog posts, tutorials, demos, launch posts and social posts about apps that use ${c}`,
-    'Competitors': (c) => `news about ${c}’s competitors and alternatives to ${c}: launches, funding, pricing and comparisons`,
     'Hiring news': (c) => `${c} hiring news: open roles, new executives, team growth and layoffs`,
   };
   const NL_SUB = {
-    'Media coverage': 'Articles mentioning their company, products or executives.',
-    'Customer stories': 'Organic mentions of people building with their products.',
-    'Competitors': 'What their competitors launch, raise and charge.',
     'Hiring news': 'Roles, leadership moves and team changes.',
   };
   const NL_PLAT = { 'News': null, 'X': ['x.com', 'twitter.com'], 'LinkedIn': ['linkedin.com'], 'Reddit': ['reddit.com'], 'Hacker News': ['news.ycombinator.com'],
@@ -2300,7 +2282,7 @@
 
   /* ---------- share: the list's living dashboard ---------- */
 
-  const DASH_SLUGS = { 'Media coverage': 'examediacoverage', 'Customer stories': 'examcustomerstories' };
+  const DASH_SLUGS = {};
   const dashSlug = (p) => DASH_SLUGS[p] || 'exa' + (String(p).toLowerCase().replace(/[^a-z0-9]+/g, '') || 'list');
   const dashUrl = (p) => location.origin + '/' + dashSlug(p);
   /* Same shape as scripts/dashboards-from-archive.mjs: one "run" per day with articles. Saved in this
@@ -2368,8 +2350,6 @@
       top[2] ? sourceThought(top[2], 2, 'For another useful angle, keep') : '',
     ].filter(Boolean).join(' ') : 'Nothing useful has landed yet. New Exa results will appear here when the monitor finds them.';
     const guidance = {
-      'Media coverage': 'Read the independent reporting first, then compare how the same claim changes across sources.',
-      'Customer stories': 'Look for code, screenshots, or workflow details before treating it as a genuine customer example.',
       'Portfolios': 'Pay attention to how the work is explained, not only how the homepage looks.',
       'Models worth trying': 'Check whether the reported benchmark, code, and weights are available before deciding what to test.',
       'Devtools': 'Open the release notes and try the smallest working example before investing more time.',
@@ -2378,8 +2358,6 @@
     }[p] || 'Start with the strongest source, verify its evidence, and save only what changes your understanding.';
     const agentNote = top.length ? `I’d begin with <b>${esc(displayTitle(top[0]))}</b> ${cite(top[0], 0)} ${guidance}${articles.length > 3 ? ` The first three sources are enough for a quick read; the other ${articles.length - 3} are there when you want more depth.` : ''}` : 'I’m waiting for a strong source before recommending a next read.';
     const nextSteps = {
-      'Media coverage': ['Open the strongest independent story and check what it says about Exa', 'Write down one signal that should change how you position Living List', 'Send the one article Danica or the team should not miss'],
-      'Customer stories': ['Pick one customer workflow you could adapt for Living List', 'Save the clearest screenshot or proof of real usage', 'Write one question you would ask that customer'],
       'Portfolios': ['Choose one portfolio whose structure fits how you want to present your work', 'Save one interaction or layout detail worth borrowing', 'Write a sharper one-line description for one of your own projects'],
       'Models worth trying': ['Choose one model you can realistically test today', 'Run it on one Living List or Exa task you already care about', 'Note whether its result is better, faster, or cheaper than your current model'],
       'Devtools': ['Pick one tool that could remove friction from your current build', 'Try its smallest example inside a throwaway branch', 'Keep it only if it saves you time today'],

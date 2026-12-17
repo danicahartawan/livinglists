@@ -61,14 +61,13 @@ test('list synchronization checkpoints runs and paginates until caught up', () =
   assert.doesNotMatch(syncList, /\/runs\?limit=1(?:[&`])/);
 });
 
-test('browser defaults match the production monitor policies', () => {
+test('browser defaults contain only generic curiosity lists', () => {
   const source = readFileSync('js/app.js', 'utf8');
   const definitions = source.slice(source.indexOf('const LIST_DEFS'), source.indexOf('const listDef'));
 
-  assert.match(definitions, /period: '6h'/);
-  assert.match(definitions, /numResults: 50/);
   assert.match(definitions, /period: '1d'/);
   assert.match(definitions, /numResults: 25/);
+  assert.doesNotMatch(definitions, /Media coverage|Customer stories|Competitors/);
 });
 
 test('timeline entries use monitor highlights as their rationale', () => {
