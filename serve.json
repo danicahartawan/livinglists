@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/",
-      "destination": "/margin.html"
+      "destination": "/index.html"
     },
     {
       "source": "/.env",
@@ -26,15 +26,6 @@
   "headers": [
     {
       "source": "**/*.html",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-cache"
-        }
-      ]
-    },
-    {
-      "source": "margin",
       "headers": [
         {
           "key": "Cache-Control",

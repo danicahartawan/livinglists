@@ -195,3 +195,12 @@ test('handoff language is Codex-specific and overview details are bounded', () =
   assert.match(app, /detail\.length > 220/);
   assert.match(app, /Posted on/);
 });
+
+test('the app canonicalizes legacy margin URLs to the site root', () => {
+  const html = readFileSync('margin.html', 'utf8');
+  const serve = readFileSync('serve.json', 'utf8');
+  const notFound = readFileSync('404.html', 'utf8');
+  assert.match(html, /history\.replaceState\(null, '', '\/'\)/);
+  assert.match(serve, /"destination": "\/index\.html"/);
+  assert.doesNotMatch(notFound, /href="\/margin/);
+});

@@ -4,6 +4,6 @@
 <body><main id="app"><div class="hero"><p class="asof">Loading…</p></div></main>
 <script>
   // Lists made with New list get a dashboard at /exa<name>; any other missing page is just "Not found".
-  if (!/^\/exa[a-z0-9]+\/?$/.test(location.pathname)) document.getElementById('app').innerHTML = '<div class="hero"><h1>Not found</h1><p class="sub"><a href="/margin">Back to Living List</a></p></div>';
+  if (!/^\/exa[a-z0-9]+\/?$/.test(location.pathname)) document.getElementById('app').innerHTML = '<div class="hero"><h1>Not found</h1><p class="sub"><a href="/">Back to Living List</a></p></div>';
   else document.write('<script src="/dash/dashboard.js?v=10"><\/script>');
 </script></body></html>
