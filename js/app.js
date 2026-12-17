@@ -2348,15 +2348,18 @@
       return detail.replace(/[.!?]+$/, '');
     };
     const lowerFirst = (s) => s ? s[0].toLowerCase() + s.slice(1) : '';
-    const sourceThought = (e, i, lead) => {
+    const named = (e) => `<b>${esc(displayTitle(e))}</b>`;
+    const described = (e) => {
       const detail = detailOf(e);
-      return `${lead} <b>${esc(displayTitle(e))}</b>${detail ? `: ${esc(lowerFirst(detail))}` : ''}.`;
+      return detail ? esc(lowerFirst(detail)) : 'it feels especially relevant to what you are exploring';
     };
-    const overview = top.length ? [
-      sourceThought(top[0], 0, 'The strongest lead is'),
-      top[1] ? sourceThought(top[1], 1, 'I’d also look at') : '',
-      top[2] ? sourceThought(top[2], 2, 'For another useful angle, keep') : '',
-    ].filter(Boolean).join(' ') : 'This list is empty for now. Add a source or training example to get it started.';
+    const overview = !top.length
+      ? 'This list is empty for now. Add something you like and I’ll start learning what belongs here.'
+      : p === 'Models worth trying'
+        ? `I think ${named(top[0])} is the one I’d try first. It stands out because it’s about ${described(top[0])}. ${top[1] ? `${named(top[1])} also feels worth testing, especially if you want to compare a different approach to ${esc(top[1].tab || 'the same problem')}.` : ''} ${top[2] ? `I’d keep ${named(top[2])} nearby too for ${esc(lowerFirst(top[2].tab || 'local experiments'))}.` : ''}`
+        : p === 'Cool companies'
+          ? `I’d start with ${named(top[0])} because it’s ${described(top[0])}. ${top[1] && top[2] ? `${named(top[1])} and ${named(top[2])} are the other two I’d keep open—they take the idea in pretty different directions.` : top[1] ? `${named(top[1])} is the other one I’d keep open.` : ''}`
+          : `I’d start with ${named(top[0])} because it’s ${described(top[0])}. ${top[1] ? `${named(top[1])} is the next one I’d open.` : ''} ${top[2] ? `${named(top[2])} gives you a useful third angle.` : ''}`;
     const guidance = {
       'Portfolios': 'Pay attention to how the work is explained, not only how the homepage looks.',
       'Models worth trying': 'Check whether the reported benchmark, code, and weights are available before deciding what to test.',
@@ -2364,7 +2367,7 @@
       'People to follow': 'Start with the post containing the clearest experiment, metric, or operating lesson.',
       'Berkeley food reviews': 'Use the dish-level details, price, and atmosphere to decide whether the place fits what you want.',
     }[p] || 'Start with the strongest source, verify its evidence, and save only what changes your understanding.';
-    const agentNote = top.length ? `I’d begin with <b>${esc(displayTitle(top[0]))}</b>. ${guidance}${articles.length > 3 ? ` The first three sources are enough for a quick read; the other ${articles.length - 3} are there when you want more depth.` : ''}` : 'I’m waiting for a strong source before recommending a next read.';
+    const agentNote = top.length ? `${guidance}${articles.length > 3 ? ` I’d read the first three now and leave the other ${articles.length - 3} for later.` : ''}` : 'Add one example you genuinely like and I’ll have something concrete to work from.';
     const notesKey = captureTasteContext(p).notesKey;
     const manualNotes = ls.get(notesKey, []);
     const manualSources = manualNotes.map((note) => {
