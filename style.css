@@ -1,4 +1,4 @@
-/* Margin for the web, on the Mac app's design system (Sources/Margin/Views/Theme.swift):
+/* Living Lists visual system:
    a white light table with ink controls. Neutral greys only (R = G = B), no accent:
    the captures bring the colour. Mona Sans for the interface and your words,
    Geist Mono for data. Rounded UI, square captures. A 4 pt grid. */
@@ -200,15 +200,15 @@ textarea.input { height: auto; min-height: 56px; padding: 6px 10px; resize: vert
 .slider.dragging .sl-handle { transition: none; }
 .slider.dragging { cursor: ns-resize; }
 .timeline { transform-origin: var(--line-x) 32px; will-change: transform, opacity; }
-::view-transition-old(margin-timeline), ::view-transition-new(margin-timeline) { animation-duration: 220ms; animation-timing-function: cubic-bezier(.22,1,.36,1); }
-::view-transition-old(margin-timeline) { animation-name: margin-zoom-out; }
-::view-transition-new(margin-timeline) { animation-name: margin-zoom-in; }
-@keyframes margin-zoom-out { to { opacity: 0; filter: blur(1px); } }
-@keyframes margin-zoom-in { from { opacity: 0; filter: blur(1px); } }
+::view-transition-old(living-lists-timeline), ::view-transition-new(living-lists-timeline) { animation-duration: 220ms; animation-timing-function: cubic-bezier(.22,1,.36,1); }
+::view-transition-old(living-lists-timeline) { animation-name: living-lists-zoom-out; }
+::view-transition-new(living-lists-timeline) { animation-name: living-lists-zoom-in; }
+@keyframes living-lists-zoom-out { to { opacity: 0; filter: blur(1px); } }
+@keyframes living-lists-zoom-in { from { opacity: 0; filter: blur(1px); } }
 @media (prefers-reduced-motion: reduce) { .slider.settling .sl-handle { transition: none; } }
 .slider.hide { visibility: hidden; }
 
-.view { flex: 1; overflow: auto; position: relative; scrollbar-width: thin; view-transition-name: margin-timeline; }
+.view { flex: 1; overflow: auto; position: relative; scrollbar-width: thin; view-transition-name: living-lists-timeline; }
 .empty { color: var(--ink3); text-align: center; padding: 120px 20px; font-size: 13px; }
 
 /* timeline: dates left of one line, the work right of it */

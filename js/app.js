@@ -1,6 +1,4 @@
-/* Margin for the web: everything but capture, laid out like the Mac app
-   (Sources/Margin/Views: RepoView, TimeZoom, ClusterCanvas, FocusView,
-   HandoverView, HomeView, Sidebar). */
+/* Living Lists: timeline, local preference learning, and Exa discovery. */
 (() => {
   'use strict';
 
@@ -83,8 +81,8 @@
   const isChineseEntry = (e) => containsChinese([e.title, e.windowTitle, e.rationale, e.body, e.ai && e.ai.visibleText].filter(Boolean).join(' '));
   const byId = (id) => S.entries.find((e) => e.id === id);
   const ls = {
-    get(k, d) { try { const v = localStorage.getItem('margin-web:' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
-    set(k, v) { try { localStorage.setItem('margin-web:' + k, JSON.stringify(v)); } catch { /* private mode */ } },
+    get(k, d) { try { const v = localStorage.getItem('living-lists:' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem('living-lists:' + k, JSON.stringify(v)); } catch { /* private mode */ } },
   };
   const settings = {
     get provider() { return ls.get('ai-provider', 'agent'); }, set provider(v) { ls.set('ai-provider', v); },
@@ -161,7 +159,6 @@
     for (const p of S.extraProjects || []) set.add(p);
     const last = {};
     for (const e of S.entries) if (!last[e.project] || e.createdAt > last[e.project]) last[e.project] = e.createdAt;
-    if (S.source && S.source.key === 'demo') for (const p of HIDDEN_DEMO) set.delete(p);
     const pinned = Object.keys(LIST_DEFS).filter((p) => set.has(p));
     return [...pinned, ...[...set].filter((p) => !LIST_DEFS[p]).sort((a, b) => (last[b] || '').localeCompare(last[a] || ''))];
   }
@@ -181,7 +178,7 @@
   $('#open-demo').onclick = () => open(new Store.DemoSource());
   $('#open-folder').onclick = async () => {
     try {
-      const handle = await window.showDirectoryPicker({ id: 'margin-archive', mode: 'readwrite' });
+      const handle = await window.showDirectoryPicker({ id: 'living-lists-archive', mode: 'readwrite' });
       await checkArchive(handle);
       await Store.rememberFolder(handle);
       open(new Store.FolderSource(handle));
@@ -196,14 +193,14 @@
   $('#pick-files').onchange = (ev) => {
     const files = [...ev.target.files];
     if (!files.length) return;
-    if (!files.some((f) => f.webkitRelativePath.split('/').slice(1).join('/') === 'entries.json')) return toast('That folder has no entries.json. Pick Margin’s Archive folder.');
+    if (!files.some((f) => f.webkitRelativePath.split('/').slice(1).join('/') === 'entries.json')) return toast('That folder has no entries.json. Pick a Living Lists archive folder.');
     open(new Store.FilesSource(files));
   };
   async function checkArchive(handle) {
     try { await handle.getFileHandle('entries.json'); } catch {
       let inner = false;
       try { await (await handle.getDirectoryHandle('Archive')).getFileHandle('entries.json'); inner = true; } catch { /* not there either */ }
-      throw new Error(inner ? 'Pick the Archive folder inside it.' : 'That folder has no entries.json. Pick Margin’s Archive folder.');
+      throw new Error(inner ? 'Pick the Archive folder inside it.' : 'That folder has no entries.json. Pick a Living Lists archive folder.');
     }
   }
 
@@ -546,7 +543,7 @@
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   }
 
-  /* A period's headline: the one you wrote, else Margin's story line whose
+  /* A period's headline: the one you wrote, else the generated story line whose
      captures it holds most of, else the map's headline. */
   function headlineFor(key, entries) {
     const mine = ls.get(`headline:${S.source.key}:${S.project}:${S.scale}:${key}`, null);
@@ -665,14 +662,14 @@
       el.addEventListener('auxclick', (ev) => { const e = byId(el.dataset.id), url = e && linkOf(e); if (ev.button === 1 && url) { ev.preventDefault(); window.open(url, '_blank', 'noopener'); } });
       el.addEventListener('dragstart', (ev) => {
         const ids = S.selection.has(el.dataset.id) ? [...S.selection] : [el.dataset.id];
-        ev.dataTransfer.setData('application/x-margin-ids', JSON.stringify(ids));
+        ev.dataTransfer.setData('application/x-living-lists-ids', JSON.stringify(ids));
         ev.dataTransfer.effectAllowed = 'move';
       });
     }
     hydrate(root);
   }
-  const isInternal = (ev) => ev.dataTransfer.types.includes('application/x-margin-ids');
-  const dragIds = (ev) => { try { return JSON.parse(ev.dataTransfer.getData('application/x-margin-ids')); } catch { return []; } };
+  const isInternal = (ev) => ev.dataTransfer.types.includes('application/x-living-lists-ids');
+  const dragIds = (ev) => { try { return JSON.parse(ev.dataTransfer.getData('application/x-living-lists-ids')); } catch { return []; } };
   function renderSelection() {
     $('#selection-bar').hidden = !S.selection.size;
     $('#selection-count').textContent = `${S.selection.size} selected`;
@@ -1377,7 +1374,7 @@
       <label class="field"><span>API key</span><input class="input" id="set-key" type="password" value="${esc(settings.key)}" placeholder="Optional for connected agents" autocomplete="off"></label>
       <label class="field"><span>Model</span><input class="input" id="set-model" value="${esc(settings.model)}" placeholder="Use the provider default"></label>
       ${S.source && !S.source.writable ? `<div class="field"><span>Edits</span><div style="display:flex;gap:8px"><button class="btn" id="dl-entries">Download entries.json</button><button class="btn" id="reset-edits">Discard my edits</button></div>
-        <p class="hint" style="margin:0">This archive is read-only here, so edits live in this browser. Download entries.json to put them back in the Archive folder (quit Margin first).</p></div>` : ''}
+        <p class="hint" style="margin:0">This archive is read-only here, so edits live in this browser. Download entries.json to put them back in the archive folder.</p></div>` : ''}
       <div class="actions"><button class="btn ink" id="set-save">Done</button></div></div>`;
     overlay.hidden = false;
     $('[data-close]', overlay).onclick = closeOverlay;
@@ -1525,7 +1522,6 @@
 
   /* ---------- Exa lists: monitors that feed a list, and new lists made by chat ---------- */
 
-  const HIDDEN_DEMO = new Set(['Margin', 'Umbrella']);
   const STRUCTURED_RUN_OUTPUT = {
     type: 'object',
     properties: {
@@ -1537,38 +1533,7 @@
       notableQuote: { type: 'string', description: 'A short directly supported quote from the strongest result, or an empty string.' },
     },
   };
-  const LIST_DEFS = {
-    'Portfolios': {
-      sub: 'Personal sites with memorable craft, storytelling and interaction design.',
-      query: 'Recently published or meaningfully updated English-language personal portfolio websites by product designers, design engineers, creative technologists, and independent makers. Find direct personal sites with original visual systems, detailed case studies, thoughtful interaction design, and real shipped work. Exclude template galleries, portfolio roundups, agency directories, inspiration lists, and sites without substantive project detail.',
-      period: '1d', numResults: 20, contents: { highlights: true }, outputSchema: STRUCTURED_RUN_OUTPUT,
-      metadata: { intent: 'portfolio-inspiration', listSlug: 'portfolios', configVersion: 2 },
-    },
-    'Models worth trying': {
-      sub: 'Emerging models and AI systems with concrete evidence worth testing.',
-      query: 'Newly published or materially updated English-language experimental AI models, inference runtimes, multimodal adapters, datasets, or open-source model systems that an engineer can test. Look for primary arXiv papers newly listed or revised, GitHub releases or substantive commits, model weights, training resources, and live demos. Prioritize surprising measured capabilities, small or local models, on-device inference, voice and multimodal systems, novel agent architectures, and credible comparisons. Require a concrete development date, measurable result, accessible artifact, and practical reason to test it. Exclude generic vendor model catalogs, evergreen lineup pages, recycled launch coverage, rumors, SEO pages, and benchmark claims with no code, weights, data, or reproducible artifact.',
-      period: '1d', numResults: 30, contents: { highlights: true }, outputSchema: STRUCTURED_RUN_OUTPUT,
-      metadata: { intent: 'emerging-ai-technology-radar', listSlug: 'models-worth-trying', configVersion: 2 },
-    },
-    'Cool companies': {
-      sub: 'Early-stage teams building thoughtful AI products for real workflows.',
-      query: 'Recently launched or meaningfully updated early-stage AI companies building technically ambitious products for real human workflows. Prioritize primary launch posts, technical writing, working products, credible funding announcements, and evidence of thoughtful product engineering. Exclude generic directories, affiliate lists, copied funding summaries, and companies with no concrete product evidence.',
-      period: '1d', numResults: 25, contents: { highlights: true }, outputSchema: STRUCTURED_RUN_OUTPUT,
-      metadata: { intent: 'cool-companies', listSlug: 'cool-companies', configVersion: 1 },
-    },
-    'People to follow': {
-      sub: 'High-signal voices in growth, product and company building.',
-      query: 'Recent English-language original writing by experienced product leaders, growth practitioners, and startup founders containing a concrete framework, experiment, metric, postmortem, or operating lesson. Find the author’s own essay, newsletter, or post and favor evidence from real company-building work. Exclude profiles, influencer roundups, thought-leader lists, generic advice, quote collections, and follower-count rankings.',
-      period: '7d', numResults: 25, contents: { highlights: true }, outputSchema: STRUCTURED_RUN_OUTPUT,
-      metadata: { intent: 'people-to-follow', listSlug: 'people-to-follow', configVersion: 2 },
-    },
-    'Berkeley food reviews': {
-      sub: 'Current, specific reviews of restaurants, cafés and dishes around Berkeley.',
-      query: 'Recent English-language first-person reviews of a specific restaurant, cafe, bakery, food truck, or dish located in Berkeley, California. Prioritize local critics and credible diners who describe what they ordered, taste, price, atmosphere, and who the place is best for. Exclude broad East Bay guides, directories, SEO listicles, Michelin directory pages, undated lists, and places outside Berkeley.',
-      period: '1d', numResults: 25, contents: { highlights: true }, outputSchema: STRUCTURED_RUN_OUTPUT,
-      metadata: { intent: 'berkeley-food', listSlug: 'berkeley-food-reviews', configVersion: 2 },
-    },
-  };
+  const LIST_DEFS = {};
   const listDef = (p) => LIST_DEFS[p] || ls.get('list-def:' + p, null);
   const listMon = (p) => ls.get('list-monitor:' + p, null);
   const setListMon = (p, id) => ls.set('list-monitor:' + p, id);
@@ -2307,7 +2272,7 @@
   }
   function dashEdits(p) {
     let e = null;
-    try { e = JSON.parse(localStorage.getItem('margin-web:dash-edits:' + dashSlug(p)) || 'null'); } catch { /* none */ }
+    try { e = JSON.parse(localStorage.getItem('living-lists:dash-edits:' + dashSlug(p)) || 'null'); } catch { /* none */ }
     if (!e) return null;
     if (!e.showTodos) { e = { ...e }; delete e.todos; delete e.memo; }
     return e;
@@ -2355,18 +2320,8 @@
     };
     const overview = !top.length
       ? 'This list is empty for now. Add something you like and I’ll start learning what belongs here.'
-      : p === 'Models worth trying'
-        ? `I think ${named(top[0])} is the one I’d try first. It stands out because it’s about ${described(top[0])}. ${top[1] ? `${named(top[1])} also feels worth testing, especially if you want to compare a different approach to ${esc(top[1].tab || 'the same problem')}.` : ''} ${top[2] ? `I’d keep ${named(top[2])} nearby too for ${esc(lowerFirst(top[2].tab || 'local experiments'))}.` : ''}`
-        : p === 'Cool companies'
-          ? `I’d start with ${named(top[0])} because it’s ${described(top[0])}. ${top[1] && top[2] ? `${named(top[1])} and ${named(top[2])} are the other two I’d keep open—they take the idea in pretty different directions.` : top[1] ? `${named(top[1])} is the other one I’d keep open.` : ''}`
-          : `I’d start with ${named(top[0])} because it’s ${described(top[0])}. ${top[1] ? `${named(top[1])} is the next one I’d open.` : ''} ${top[2] ? `${named(top[2])} gives you a useful third angle.` : ''}`;
-    const guidance = {
-      'Portfolios': 'Pay attention to how the work is explained, not only how the homepage looks.',
-      'Models worth trying': 'Check whether the reported benchmark, code, and weights are available before deciding what to test.',
-      'Cool companies': 'Start with the teams whose product direction overlaps most with the work you want to do.',
-      'People to follow': 'Start with the post containing the clearest experiment, metric, or operating lesson.',
-      'Berkeley food reviews': 'Use the dish-level details, price, and atmosphere to decide whether the place fits what you want.',
-    }[p] || 'Start with the strongest source, verify its evidence, and save only what changes your understanding.';
+      : `I’d start with ${named(top[0])} because it’s ${described(top[0])}. ${top[1] ? `${named(top[1])} is the next one I’d open.` : ''} ${top[2] ? `${named(top[2])} gives you a useful third angle.` : ''}`;
+    const guidance = 'Start with the strongest source, verify its evidence, and save only what changes your understanding.';
     const agentNote = top.length ? `${guidance}${articles.length > 3 ? ` I’d read the first three now and leave the other ${articles.length - 3} for later.` : ''}` : 'Add one example you genuinely like and I’ll have something concrete to work from.';
     const notesKey = captureTasteContext(p).notesKey;
     const manualNotes = ls.get(notesKey, []);
@@ -2406,7 +2361,7 @@
     const p = Object.keys(DASH_SLUGS).concat(projectNames()).find((x) => dashSlug(x) === ev.data.slug);
     if (p) saveDash(p);
   });
-  function saveDash(p) { try { localStorage.setItem('margin-web:dash:' + dashSlug(p), JSON.stringify(dashSnapshot(p))); } catch { /* full or private */ } }
+  function saveDash(p) { try { localStorage.setItem('living-lists:dash:' + dashSlug(p), JSON.stringify(dashSnapshot(p))); } catch { /* full or private */ } }
   const sharePop = $('#share-pop'), shareBtn = $('#share-btn');
   function closeShare() { sharePop.hidden = true; shareBtn.classList.remove('on'); shareBtn.setAttribute('aria-expanded', 'false'); }
   function openShare() {

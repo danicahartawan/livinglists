@@ -12,17 +12,16 @@
   <div class="welcome-card">
     <div class="mark big" aria-hidden="true"><i></i><b></b></div>
     <h1>Living List</h1>
-    <p class="lede">Your design process, on the web. Open the archive the Mac app keeps, or look around the demo.</p>
+    <p class="lede">Create a list, add what you like, and teach a tiny local model what belongs.</p>
     <div class="welcome-actions">
-      <button id="open-demo" class="btn ink">Open the demo</button>
+      <button id="open-demo" class="btn ink">Start a list</button>
       <button id="open-folder" class="btn">Open my archive…</button>
       <button id="reopen-folder" class="btn" hidden>Reopen last archive</button>
       <label class="btn" id="pick-files-label">Open read-only…
         <input id="pick-files" type="file" webkitdirectory multiple hidden>
       </label>
     </div>
-    <p class="hint">Your archive is in <span class="mono">~/Library/Application Support/Margin/Archive</span>.
-      In the folder picker, press ⌘⇧G and paste that path. Nothing leaves your computer.</p>
+    <p class="hint">You can also open a compatible archive folder. Your data and learned preferences stay in your browser.</p>
     <p class="hint" id="readonly-note" hidden>This browser can't save into a folder, so the archive opens read-only and edits stay in the browser. Chrome, Edge or Arc can save straight into it.</p>
   </div>
 </div>
@@ -30,7 +29,6 @@
 <div id="app" class="app" hidden>
   <aside class="sidebar" id="sidebar">
     <div class="side-head"><span>Living List</span></div>
-    <div id="pullcord" class="pullcord"></div>
     <button class="side-row" id="side-home"><span class="side-ic" data-icon="grid"></span><span class="side-name">All lists</span></button>
     <div class="side-label">Lists</div>
     <nav id="projects" class="projects"></nav>
@@ -81,6 +79,5 @@
 <script src="js/zip.js"></script>
 <script src="js/project-ui.js?v=sidebar-art-7"></script>
 <script src="js/app.js?v=taste-2"></script>
-<script src="js/pullcord.js?v=3"></script>
 </body>
 </html>

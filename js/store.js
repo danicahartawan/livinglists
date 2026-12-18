@@ -1,16 +1,15 @@
-/* Margin for the web: the archive.
-   Reads and writes the same files the Mac app keeps in
-   ~/Library/Application Support/Margin/Archive:
-     entries.json   every capture (Entry in Sources/Margin/Model/Entry.swift)
+/* Living Lists archive storage.
+   Reads and writes a portable folder containing:
+     entries.json   every saved item
      images/        pictures and recordings the entries point to
      projects.json  a line about each project
-     summaries.json story headlines Margin wrote
+     summaries.json generated story headlines
    Three ways in: the bundled demo, a folder opened read/write (Chrome, Edge,
    Arc: File System Access API), or a folder picked read-only (Safari, Firefox),
    where edits are kept in this browser. */
 
 const Store = (() => {
-  const DB_NAME = 'margin-web';
+  const DB_NAME = 'living-lists';
   let dbp = null;
 
   function db() {
@@ -42,8 +41,7 @@ const Store = (() => {
   const fileGet = (k) => idb('files', 'readonly', (s) => s.get(k));
   const fileSet = (k, v) => idb('files', 'readwrite', (s) => s.put(v, k));
 
-  /* Swift's JSONDecoder with .iso8601 refuses fractional seconds, so dates go
-     back without milliseconds: 2026-03-03T17:05:00Z. */
+  /* Keep exported timestamps stable and portable by omitting milliseconds. */
   function isoDate(d) {
     return new Date(d).toISOString().replace(/\.\d{3}Z$/, 'Z');
   }
@@ -53,7 +51,7 @@ const Store = (() => {
       return (c === 'x' ? r : (r & 3) | 8).toString(16);
     })).toUpperCase();
   }
-  /* Same order and indentation as the Mac app's encoder (sortedKeys, prettyPrinted). */
+  /* Stable key order keeps exported archives reviewable in version control. */
   function sortKeys(v) {
     if (Array.isArray(v)) return v.map(sortKeys);
     if (v && typeof v === 'object') {

@@ -18,4 +18,4 @@ function scaleBetween(stops, origin, position) {
 
 const api = { clampPosition, interpolateStops, scaleBetween };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
-if (typeof window !== 'undefined') window.MarginZoom = api;
+if (typeof window !== 'undefined') window.LivingListsZoom = api;

@@ -16,4 +16,4 @@ function scaleBetween(stops, origin, position) {
   return interpolateStops(stops, position) / interpolateStops(stops, origin);
 }
 
-window.MarginZoom = { clampPosition, interpolateStops, scaleBetween };
+window.LivingListsZoom = { clampPosition, interpolateStops, scaleBetween };

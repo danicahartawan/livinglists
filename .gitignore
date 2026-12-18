@@ -6,3 +6,8 @@ node_modules/
 .DS_Store
 # licensed component, not redistributable
 js/pullcord.js
+case-study/
+case-study-draft/
+next-assets/
+output/
+rachel-exact/
