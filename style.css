@@ -227,6 +227,17 @@ textarea.input { height: auto; min-height: 56px; padding: 6px 10px; resize: vert
 .headline.none { height: 0; margin: 0 0 4px; }
 .row { display: flex; flex-wrap: wrap; gap: 16px 12px; align-items: flex-start; }
 .cap { position: relative; cursor: pointer; flex: none; }
+.cap.has-tab { width: calc(var(--h) * 1.33); border-radius: 9px 9px 2px 2px; background: var(--paper); box-shadow: 0 0 0 1px var(--hair), 0 6px 18px rgb(0 0 0 / .055); overflow: hidden; }
+.timeline-tab-chrome { height: 30px; display: flex; align-items: center; gap: 7px; padding: 0 8px; background: color-mix(in srgb, var(--fill) 72%, var(--paper)); border-bottom: 1px solid var(--hair); }
+.timeline-tab-favicon { width: 16px; height: 16px; border-radius: 4px; display: grid; place-items: center; flex: none; background: var(--paper); box-shadow: 0 0 0 1px var(--hair); color: var(--ink2); font: 500 9px/1 var(--sans); text-transform: uppercase; }
+.timeline-tab-copy { min-width: 0; display: flex; align-items: baseline; gap: 6px; flex: 1; }
+.timeline-tab-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font: 500 10px/1.2 var(--sans); }
+.timeline-tab-host { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink3); font: 9px/1.2 var(--mono); }
+.timeline-tab-close { color: var(--ink3); font: 13px/1 var(--sans); flex: none; }
+.cap.has-tab .pic { width: 100%; height: calc(var(--h) - 30px); box-shadow: none; }
+.cap.has-tab .pic img { width: 100%; height: 100%; object-fit: contain; }
+.cap.has-tab:hover { box-shadow: 0 0 0 1px var(--ink3), 0 9px 24px rgb(0 0 0 / .08); transform: translateY(-1px); }
+.cap.has-tab.sel { box-shadow: 0 0 0 2px var(--ink), 0 9px 24px rgb(0 0 0 / .08); }
 .cap .pic { display: block; height: var(--h); background: var(--fill); box-shadow: 0 0 0 1px var(--hair); overflow: hidden; position: relative; }
 .cap .pic img { height: 100%; width: auto; display: block; }
 .cap .pic img:not([src]) { width: calc(var(--h) * 1.33); }

@@ -567,6 +567,12 @@
   /* Items found on the web open their page directly; captures without a URL open the focus panel. */
   const linkOf = (e) => (typeof e.link === 'string' && /^https?:\/\//i.test(e.link) ? e.link : '');
   function capHTML(e, h, notes) {
+    const url = linkOf(e);
+    const tabChrome = url && h > 60 ? `<span class="timeline-tab-chrome">
+      <span class="timeline-tab-favicon" aria-hidden="true">${esc(hostOf(url).slice(0, 1).toUpperCase())}</span>
+      <span class="timeline-tab-copy"><span class="timeline-tab-title">${esc(displayTitle(e))}</span><span class="timeline-tab-host">${esc(hostOf(url))}</span></span>
+      <span class="timeline-tab-close" aria-hidden="true">×</span>
+    </span>` : '';
     const pic = e.imageFile
       ? `<span class="pic">${imgTag(e.imageFile, displayTitle(e))}</span>`
       : `<span class="pic txt"><b>${esc(displayTitle(e))}</b>${esc(trim(e.rationale) || trim(e.body).slice(0, 200))}</span>`;
@@ -574,9 +580,8 @@
     const frames = e.frames && e.frames.length > 1 && h > 60 ? `<span class="frames">${e.frames.length}</span>` : '';
     const star = e.favorite && h > 60 ? '<span class="star">★</span>' : '';
     const note = notes ? `<div class="note"><div class="t">${esc(displayTitle(e))}</div>${trim(e.rationale) ? `<div class="w">${esc(e.rationale)}</div>` : ''}</div>` : '';
-    const url = linkOf(e);
     const go = url && h > 60 ? `<span class="go" aria-hidden="true">↗</span><button class="info" data-info="${e.id}" title="Details (⌥-click)" aria-label="Details">i</button>` : '';
-    return `<div class="cap ${url ? 'linked' : ''} ${isAutomatic(e) ? 'auto' : ''} ${S.selection.has(e.id) ? 'sel' : ''}" data-id="${e.id}" draggable="true" title="${notes ? '' : esc(displayTitle(e)) + (url ? ' — opens ' + esc(hostOf(url)) : '')}">${pic}${badge}${frames}${star}${go}${note}</div>`;
+    return `<div class="cap ${url ? 'linked has-tab' : ''} ${isAutomatic(e) ? 'auto' : ''} ${S.selection.has(e.id) ? 'sel' : ''}" data-id="${e.id}" draggable="true" title="${notes ? '' : esc(displayTitle(e)) + (url ? ' — opens ' + esc(hostOf(url)) : '')}">${tabChrome}${pic}${badge}${frames}${star}${go}${note}</div>`;
   }
 
   /* The two Exa lists open on what the monitors cover (Dec 1 onward); older items stay one click away. */
